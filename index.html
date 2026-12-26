@@ -153,14 +153,14 @@ html[data-theme="dark"] .budget-bar .b50{background:#10b981}
 html[data-theme="dark"] .budget-bar .b30{background:#f59e0b}
 html[data-theme="dark"] .budget-bar .b20{background:#38bdf8}
 .budget-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.budget-box{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:10px 9px;min-width:0}
+.budget-box{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:14px;padding:10px 9px;min-width:0}
 .budget-pct{display:inline-block;font-size:.72rem;font-weight:900;padding:2px 7px;border-radius:999px;margin-bottom:4px}
 .budget-box.needs .budget-pct{background:#e6f4f1;color:#065f46}
 .budget-box.wants .budget-pct{background:#fef3c7;color:#92400e}
-.budget-box.save .budget-pct{background:#e0f2fe;color:#075985}
+.budget-box.savings .budget-pct{background:#e0f2fe;color:#075985}
 html[data-theme="dark"] .budget-box.needs .budget-pct{background:#123c30;color:#6ee7b7}
 html[data-theme="dark"] .budget-box.wants .budget-pct{background:#4a3510;color:#fde68a}
-html[data-theme="dark"] .budget-box.save .budget-pct{background:#0c354c;color:#7dd3fc}
+html[data-theme="dark"] .budget-box.savings .budget-pct{background:#0c354c;color:#7dd3fc}
 .budget-box .b-title{display:block;font-size:.82rem;font-weight:800;margin-bottom:3px}
 .budget-box .b-val{display:block;font-size:.96rem;font-weight:900;overflow-wrap:anywhere}
 .budget-box .b-actual{display:block;font-size:.72rem;color:var(--muted);margin-top:4px;line-height:1.4}
@@ -655,7 +655,7 @@ function renderBudgetRule(inc,exp,allCommitEss,goalsSaved,paidDebts){
    <span class="b-val">${fmt(b30)}</span>
    ${status(exp,b30,false)}
   </div>
-  <div class="budget-box save">
+  <div class="budget-box savings">
    <span class="budget-pct">20%</span>
    <span class="b-title">المدخرات والاستثمار</span>
    <span class="b-val">${fmt(b20)}</span>
