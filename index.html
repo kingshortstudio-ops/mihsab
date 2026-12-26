@@ -71,6 +71,17 @@ progress{width:100%;height:10px;accent-color:#065f46}
 .info-box a{color:var(--brand);font-weight:800;overflow-wrap:anywhere}
 .info-updated{color:var(--muted);font-size:.85rem}
 .info-close{position:sticky;bottom:0;width:100%;border:0;border-radius:12px;background:#065f46;color:#fff;padding:13px;font-weight:900;cursor:pointer;margin-top:20px;min-height:48px}
+.warn-box{background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:12px;padding:10px 12px;font-size:.9rem;line-height:1.7;margin:12px 0}
+.support-link{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:#065f46;color:#fff!important;text-decoration:none;font-weight:900;padding:12px;margin-top:14px}
+#suggestDlg,#notesDlg{width:min(94vw,620px);max-height:88vh}
+.dialog-box{padding:20px;overflow:auto;max-height:88vh;line-height:1.75}
+.dialog-box h2{margin:0 0 4px;color:var(--brand);font-size:1.3rem}
+.dialog-box form{padding:0}
+.note-item{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:12px;margin:10px 0}
+.note-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.note-item h3{margin:0;font-size:1rem;overflow-wrap:anywhere}
+.note-item p{margin:7px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.note-del{flex:none;border:1px solid var(--border);background:var(--surface);color:var(--danger);border-radius:10px;min-width:44px;min-height:44px;font-weight:800}
 .toast{position:fixed;bottom:76px;right:50%;transform:translateX(50%) translateY(20px);background:#12312c;color:#fff;border-radius:999px;padding:12px 18px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:92vw;text-align:center;box-shadow:0 8px 24px #0003}
 .toast.show{opacity:1;transform:translateX(50%) translateY(0)}
 .confirm-box{padding:20px;line-height:1.7}.confirm-box h3{margin-top:0}
@@ -122,6 +133,9 @@ progress{width:100%;height:10px;accent-color:#065f46}
   <button type="button" data-info="privacy">الخصوصية وحماية البيانات</button>
   <button type="button" data-info="terms">شروط الاستخدام</button>
   <button type="button" data-info="security">الأمن</button>
+  <button type="button" data-info="support">الدعم والتواصل</button>
+  <button type="button" id="suggestOpen">الاقتراحات</button>
+  <button type="button" id="notesOpen">ملاحظاتي</button>
  </div>
  <p class="small">مِحساب — النسخة الثانية التجريبية. بياناتك المالية تبقى في جهازك، ومواعيد الجهات تقديرية والمرجع إعلان الجهة الرسمي.</p>
 </footer>
@@ -164,6 +178,34 @@ progress{width:100%;height:10px;accent-color:#065f46}
   <h3 id="confirmTitle">تأكيد</h3>
   <p id="confirmText"></p>
   <div class="form-actions"><button type="button" class="cancel" id="confirmNo">إلغاء</button><button type="button" class="save" id="confirmYes">تأكيد</button></div>
+ </div>
+</dialog>
+
+<dialog id="suggestDlg" aria-labelledby="suggestTitle">
+ <div class="dialog-box">
+  <h2 id="suggestTitle">💡 الاقتراحات</h2>
+  <p class="small">اقترح ميزة أو تحسينًا أو بلّغ عن خطأ. عند الضغط على «إرسال الاقتراح» ستفتح صفحة GitHub معبأة مسبقًا، والإرسال النهائي يتم بضغط <b>Submit</b> هناك ويتطلب حساب GitHub.</p>
+  <div class="warn-box">⚠️ صفحة GitHub <b>عامة</b> ويراها الجميع، فلا تكتب بيانات مالية أو شخصية أو أرقام هوية أو حسابات أو كلمات مرور أو رموز تحقق.</div>
+  <form id="suggestForm" method="dialog" novalidate>
+   <label for="s-type">نوع الاقتراح</label>
+   <select id="s-type"><option value="ميزة جديدة">ميزة جديدة</option><option value="تحسين">تحسين</option><option value="إصلاح خطأ">إصلاح خطأ</option></select>
+   <label for="s-title">عنوان الاقتراح</label><input id="s-title" required maxlength="120" placeholder="مثال: تصنيفات للمصاريف">
+   <label for="s-details">تفاصيل الاقتراح</label><textarea id="s-details" rows="5" maxlength="2000" required placeholder="اشرح الفكرة أو المشكلة والخطوات التي حدثت معك"></textarea>
+   <div class="form-actions"><button type="button" class="cancel" id="suggestCancel">إلغاء</button><button class="save" type="submit">إرسال الاقتراح</button></div>
+  </form>
+ </div>
+</dialog>
+
+<dialog id="notesDlg" aria-labelledby="notesTitle">
+ <div class="dialog-box">
+  <h2 id="notesTitle">📝 ملاحظاتي</h2>
+  <p class="small">ملاحظاتك شخصية ومحلية فقط: تُحفظ في متصفح جهازك ولا تُرسل لأي خادم. مسح بيانات المتصفح يحذفها، وتدخل في النسخة الاحتياطية JSON عند تصديرها.</p>
+  <form id="noteForm" method="dialog" novalidate>
+   <label for="n-title">عنوان الملاحظة</label><input id="n-title" required maxlength="120" placeholder="مثال: مراجعة مصاريف الشهر">
+   <label for="n-text">نص الملاحظة</label><textarea id="n-text" rows="4" maxlength="2000" required placeholder="اكتب ملاحظتك"></textarea>
+   <div class="form-actions"><button type="button" class="cancel" id="notesClose">إغلاق</button><button class="save" type="submit">+ إضافة ملاحظة</button></div>
+  </form>
+  <div id="notesList"></div>
  </div>
 </dialog>
 
@@ -210,7 +252,7 @@ progress{width:100%;height:10px;accent-color:#065f46}
   <li>لا نبيع بياناتك ولا نشاركها، لأنها أصلًا لا تصل إلينا.</li>
  </ul>
  <h3>أين تُحفظ بياناتك؟</h3>
- <p>البيانات التي تدخلها بنفسك — مثل المصاريف والدخل والديون والالتزامات والأهداف والمخالفات والمواعيد والملاحظات — تُحفظ محليًا في متصفح جهازك فقط عبر تقنية <b>localStorage</b>. لا تُرسل إلى المطور ولا يستطيع الاطلاع عليها أو استرجاعها.</p>
+ <p>البيانات التي تدخلها بنفسك — مثل المصاريف والدخل والديون والالتزامات والأهداف والمخالفات والمواعيد — وملاحظاتك في خانة «ملاحظاتي» تُحفظ محليًا في متصفح جهازك فقط عبر تقنية <b>localStorage</b>. لا تُرسل إلى المطور ولا يستطيع الاطلاع عليها أو استرجاعها.</p>
  <h3>الاستضافة والبيانات التقنية</h3>
  <p>يستضيف GitHub Pages ملفات التطبيق الثابتة فقط (الصفحة والشعار وملفات التشغيل). وكأي مزود استضافة، قد يعالج GitHub بيانات تقنية لازمة لعرض الموقع وحمايته، مثل عنوان IP وسجلات الوصول ونوع المتصفح، وفق سياسة الخصوصية الخاصة به. هذه البيانات التقنية لا تتضمن بياناتك المالية التي تدخلها داخل التطبيق، لأنها تبقى في جهازك ولا تُرسل مع طلبات الصفحة.</p>
  <h3>حقوقك العملية</h3>
@@ -220,6 +262,8 @@ progress{width:100%;height:10px;accent-color:#065f46}
   <li><b>النقل والنسخ:</b> لأن البيانات في جهازك، يمكنك تصدير نسخة احتياطية JSON من داخل التطبيق واستيرادها على جهازك؛ حذف بيانات المتصفح أو تغيير الجهاز دون نسخة احتياطية قد يفقدك البيانات نهائيًا.</li>
   <li>بما أن المطور لا يملك بياناتك، لا يستطيع تصحيحها أو حذفها أو استرجاعها نيابة عنك.</li>
  </ul>
+ <h3>الدعم والاقتراحات عبر GitHub</h3>
+ <p>خانتا «الدعم والتواصل» و«الاقتراحات» لا ترسلان شيئًا من داخل التطبيق؛ هما تفتحان صفحة مشروع مِحساب في GitHub، وهي صفحة <b>عامة</b> يراها الجميع. ما تكتبه وتنشره هناك يخضع لسياسة خصوصية GitHub وشروطه، فلا تكتب بيانات مالية أو شخصية أو كلمات مرور. أما «ملاحظاتي» فتبقى محلية في جهازك ولا تُنشر ولا تُرسل.</p>
  <h3>تنبيه مهم</h3>
  <p>لا تدخل أرقام الهوية أو أرقام الحسابات أو البطاقات البنكية أو كلمات المرور أو رموز التحقق؛ مِحساب لا يحتاجها أبدًا. اكتفِ بأسماء ومبالغ وتواريخ تنظيمية.</p>
  <h3>تحديث السياسة</h3>
@@ -275,6 +319,23 @@ progress{width:100%;height:10px;accent-color:#065f46}
  <p>تأكد من عنوان الموقع قبل إدخال أي بيانات، ولا تثق برسائل أو صفحات تطلب كلمة مرور أو رمز تحقق باسم مِحساب؛ لن نطلبها أبدًا.</p>
  <h3>الإبلاغ عن ثغرة</h3>
  <p>إذا اكتشفت ثغرة أمنية، بلّغ عبر صفحة مستودع المشروع في GitHub دون نشر تفاصيل قابلة للاستغلال علنًا قبل إصلاحها:<br><a href="https://github.com/kingshortstudio-ops/mihsab/issues" target="_blank" rel="noopener noreferrer">الإبلاغ عبر GitHub</a></p>
+</template>
+<template id="info-support">
+ <h2>الدعم والتواصل</h2>
+ <p class="info-updated">آخر تحديث: 26 ديسمبر 2026</p>
+ <h3>أسئلة شائعة</h3>
+ <h3>أين تُحفظ بياناتي؟</h3>
+ <p>في متصفح جهازك فقط عبر localStorage، ولا تُرسل لأي خادم ولا يراها المطور. ملاحظاتك في «ملاحظاتي» محلية أيضًا بالطريقة نفسها.</p>
+ <h3>كيف أنسخ احتياطيًا؟</h3>
+ <p>من «نظرة عامة» اضغط «تصدير نسخة JSON» واحفظ الملف في مكان آمن، وعند الحاجة اضغط «استيراد نسخة JSON». تشمل النسخة بياناتك وملاحظاتك، والمطور لا يستطيع استرجاع بيانات حُذفت من جهازك دون نسخة.</p>
+ <h3>كيف أثبّت التطبيق؟</h3>
+ <p>افتح الموقع في متصفح جوالك واضغط زر «📲 ثبّت التطبيق على جهازك» إن ظهر، أو من قائمة المتصفح ⋮ اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p>
+ <h3>هل مواعيد السعودية مؤكدة؟</h3>
+ <p>لا، هي تقديرية وفق القواعد الشهرية العامة وقد تتقدم أو تتأخر بسبب العطل والإجازات؛ إعلان الجهة الرسمي الصارفة هو المرجع النهائي.</p>
+ <h3>التواصل</h3>
+ <p>للدعم أو الإبلاغ عن مشكلة، تواصل عبر صفحة المشروع في GitHub. المشروع تجريبي ويُطوَّر تدريجيًا، فالرد ليس فوريًا وقد يتأخر.</p>
+ <div class="warn-box">⚠️ صفحة GitHub <b>عامة</b> ويراها الجميع، فلا تكتب بيانات مالية أو شخصية أو أرقام هوية أو حسابات أو كلمات مرور أو رموز تحقق. اكتفِ بوصف المشكلة أو الاقتراح.</div>
+ <a class="support-link" href="https://github.com/kingshortstudio-ops/mihsab/issues/new?title=%D8%B7%D9%84%D8%A8%20%D8%AF%D8%B9%D9%85%3A%20" target="_blank" rel="noopener noreferrer">تواصل عبر GitHub</a>
 </template>
 <script>
 const KEY='mihsab-v1';
@@ -501,10 +562,10 @@ document.querySelectorAll('.expand').forEach(b=>b.onclick=()=>{
 });
 document.getElementById('resetBtn').onclick=async()=>{
  if(await askConfirm('تصفير كل البيانات؟ سيُحذف كل ما سجلته في هذا الجهاز ولا يمكن التراجع.','تصفير البيانات')){
-  db=empty();save();renderAll();toast('تم تصفير كل البيانات ✅');
+  db=empty();save();notes=[];saveNotes();renderNotes();renderAll();toast('تم تصفير كل البيانات ✅');
  }};
 document.getElementById('exportBtn').onclick=()=>{
- const payload={app:'mihsab',version:2,exportedAt:new Date().toISOString(),data:db};
+ const payload={app:'mihsab',version:2,exportedAt:new Date().toISOString(),data:db,notes:notes};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
  a.download='mihsab-backup-'+new Date().toISOString().slice(0,10)+'.json';
@@ -534,15 +595,29 @@ function sanitizeImported(raw){
  }
  return out;
 }
+function sanitizeNotes(raw){
+ if(!raw||typeof raw!=='object'||!('notes' in raw))return null;
+ if(!Array.isArray(raw.notes))throw new Error('bad');
+ return raw.notes.map(x=>{
+  if(!x||typeof x!=='object')throw new Error('bad');
+  const title=String(x.title??'').trim(),text=String(x.text??'').trim();
+  if(!title||!text)throw new Error('bad');
+  const createdAt=typeof x.createdAt==='string'&&!isNaN(new Date(x.createdAt))?x.createdAt:new Date().toISOString();
+  return {id:String(x.id||Date.now().toString(36)+Math.random().toString(36).slice(2,8)),title:title.slice(0,120),text:text.slice(0,2000),createdAt};
+ }).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+}
 document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
 document.getElementById('importFile').addEventListener('change',async e=>{
  const file=e.target.files[0];e.target.value='';if(!file)return;
- let imported;
- try{imported=sanitizeImported(JSON.parse(await file.text()))}
+ let imported,importedNotes;
+ try{const parsed=JSON.parse(await file.text());imported=sanitizeImported(parsed);importedNotes=sanitizeNotes(parsed)}
  catch(err){toast('الملف غير صالح، لم تُستبدل بياناتك');return}
  const count=Object.values(imported).reduce((s,a)=>s+a.length,0);
- if(await askConfirm('سيتم استبدال بياناتك الحالية في هذا الجهاز ببيانات الملف ('+count+' بندًا). هل تريد المتابعة؟','استيراد نسخة احتياطية')){
-  db=imported;save();renderAll();toast('تم استيراد النسخة الاحتياطية ✅');
+ const notesText=importedNotes===null?'الملف قديم ولا يحتوي ملاحظات، فستبقى ملاحظاتك الحالية كما هي.':'وسيتم استبدال ملاحظاتك بملاحظات الملف ('+importedNotes.length+' ملاحظة).';
+ if(await askConfirm('سيتم استبدال بياناتك الحالية في هذا الجهاز ببيانات الملف ('+count+' بندًا). '+notesText+' هل تريد المتابعة؟','استيراد نسخة احتياطية')){
+  db=imported;save();
+  if(importedNotes!==null){notes=importedNotes;saveNotes();renderNotes()}
+  renderAll();toast('تم استيراد النسخة الاحتياطية ✅');
  }
 });
 const themeBtn=document.getElementById('themeBtn');
@@ -577,6 +652,54 @@ document.querySelectorAll('[data-info]').forEach(b=>b.onclick=()=>{
 });
 document.getElementById('infoClose').onclick=()=>infoDlg.close();
 infoDlg.addEventListener('click',e=>{if(e.target===infoDlg)infoDlg.close()});
+const NOTES_KEY='mihsab-notes-v1';
+let notes; try{notes=JSON.parse(localStorage.getItem(NOTES_KEY))||[]}catch(e){notes=[]}
+if(!Array.isArray(notes))notes=[];
+notes=notes.filter(x=>x&&String(x.title??'').trim()&&String(x.text??'').trim())
+ .sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0));
+const saveNotes=()=>{try{localStorage.setItem(NOTES_KEY,JSON.stringify(notes))}catch(e){}};
+function renderNotes(){
+ const el=document.getElementById('notesList');
+ el.innerHTML=notes.length?notes.map(x=>`<div class="note-item"><div class="note-head"><div><h3>${esc(x.title)}</h3><span class="small">${x.createdAt?dateText(new Date(x.createdAt)):''}</span></div><button type="button" class="note-del" data-note-del="${esc(x.id)}" aria-label="حذف الملاحظة">حذف</button></div><p>${esc(x.text)}</p></div>`).join('')
+ :'<div class="empty">لا ملاحظات بعد. أضف أول ملاحظة من الأعلى.</div>';
+ el.querySelectorAll('[data-note-del]').forEach(b=>b.onclick=async()=>{
+  if(await askConfirm('حذف هذه الملاحظة نهائيًا من هذا الجهاز؟','حذف ملاحظة')){
+   notes=notes.filter(x=>x.id!==b.dataset.noteDel);saveNotes();renderNotes();toast('تم حذف الملاحظة');
+  }});
+}
+document.getElementById('notesOpen').onclick=()=>{renderNotes();document.getElementById('notesDlg').showModal();setTimeout(()=>document.getElementById('n-title').focus(),50)};
+document.getElementById('notesClose').onclick=()=>document.getElementById('notesDlg').close();
+document.getElementById('notesDlg').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
+document.getElementById('noteForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const title=document.getElementById('n-title').value.trim();
+ const text=document.getElementById('n-text').value.trim();
+ if(!title){toast('اكتب عنوانًا للملاحظة، لا تُقبل المسافات فقط');document.getElementById('n-title').focus();return}
+ if(!text){toast('اكتب نص الملاحظة، لا تُقبل المسافات فقط');document.getElementById('n-text').focus();return}
+ notes.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),title,text,createdAt:new Date().toISOString()});
+ saveNotes();renderNotes();
+ document.getElementById('n-title').value='';document.getElementById('n-text').value='';
+ toast('تمت إضافة الملاحظة 📝');
+});
+function suggestionUrl(type,title,details){
+ const fullTitle='اقتراح ('+type+'): '+title;
+ const body='**النوع:** '+type+'\n\n**التفاصيل:**\n'+details+'\n\n---\nأُرسل من تطبيق مِحساب. تنبيه: هذه الصفحة عامة، فلا تضف بيانات مالية أو شخصية.';
+ return 'https://github.com/kingshortstudio-ops/mihsab/issues/new?title='+encodeURIComponent(fullTitle)+'&body='+encodeURIComponent(body);
+}
+document.getElementById('suggestOpen').onclick=()=>{document.getElementById('suggestDlg').showModal();setTimeout(()=>document.getElementById('s-title').focus(),50)};
+document.getElementById('suggestCancel').onclick=()=>document.getElementById('suggestDlg').close();
+document.getElementById('suggestDlg').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
+document.getElementById('suggestForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const type=document.getElementById('s-type').value;
+ const title=document.getElementById('s-title').value.trim();
+ const details=document.getElementById('s-details').value.trim();
+ if(!title){toast('اكتب عنوان الاقتراح، لا تُقبل المسافات فقط');document.getElementById('s-title').focus();return}
+ if(!details){toast('اكتب تفاصيل الاقتراح، لا تُقبل المسافات فقط');document.getElementById('s-details').focus();return}
+ window.open(suggestionUrl(type,title,details),'_blank','noopener');
+ toast('فتحنا GitHub لإتمام الإرسال بضغط Submit');
+});
+renderNotes();
 setInterval(renderHome,60000);
 renderAll();
 </script>
