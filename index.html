@@ -41,6 +41,18 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #cbdcd6;border-ra
 .save{background:#065f46;color:#fff}.cancel{background:#eef3f1}
 .danger{width:100%;border:1px solid #fecaca;background:#fff1f2;color:#be123c;border-radius:12px;padding:12px;font-weight:800;cursor:pointer;margin-top:18px}
 progress{width:100%;height:10px;accent-color:#065f46}
+.footer{margin-top:26px;padding-top:16px;border-top:1px solid #dbe7e2;text-align:center}
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.footer-links button{border:1px solid #cbdcd6;background:#fff;color:#065f46;border-radius:999px;padding:9px 13px;font:inherit;font-size:.88rem;font-weight:800;cursor:pointer}
+.footer p{margin:12px 0 0}
+#infoDlg{width:min(94vw,680px);max-height:88vh}
+.info-box{padding:20px;overflow:auto;max-height:88vh;line-height:1.85}
+.info-box h2{margin:0 0 4px;color:#064e3b;font-size:1.35rem}
+.info-box h3{margin:20px 0 6px;color:#065f46;font-size:1.02rem}
+.info-box p{margin:7px 0}.info-box ul{margin:7px 0;padding-right:22px}.info-box li{margin:5px 0}
+.info-box a{color:#065f46;font-weight:800;overflow-wrap:anywhere}
+.info-updated{color:#5b716b;font-size:.85rem}
+.info-close{position:sticky;bottom:0;width:100%;border:0;border-radius:12px;background:#065f46;color:#fff;padding:13px;font:inherit;font-weight:900;cursor:pointer;margin-top:20px}
 @media(max-width:380px){.square{padding:10px}.mini{font-size:.79rem}header h1{font-size:1.35rem}}
 </style>
 </head>
@@ -68,6 +80,16 @@ progress{width:100%;height:10px;accent-color:#065f46}
 <section id="tab-essentials" class="section"></section>
 <section id="tab-goals" class="section"></section>
 <section id="tab-violations" class="section"></section>
+
+<footer class="footer" aria-label="روابط معلومات مِحساب">
+ <div class="footer-links">
+  <button type="button" data-info="about">من نحن</button>
+  <button type="button" data-info="privacy">الخصوصية وحماية البيانات</button>
+  <button type="button" data-info="terms">شروط الاستخدام</button>
+  <button type="button" data-info="security">الأمن</button>
+ </div>
+ <p class="small">مِحساب — نسخة أولى تجريبية. بياناتك المالية تبقى في جهازك، ومواعيد الجهات تقديرية والمرجع إعلان الجهة الرسمي.</p>
+</footer>
 </main>
 
 <nav class="tabs" id="tabs">
@@ -93,6 +115,118 @@ progress{width:100%;height:10px;accent-color:#065f46}
 <label>ملاحظة (اختياري)</label><textarea id="f-note" rows="2"></textarea>
 <div class="form-actions"><button type="button" class="cancel" id="cancelBtn">إلغاء</button><button class="save" value="save">حفظ</button></div>
 </form></dialog>
+
+<dialog id="infoDlg" aria-label="معلومات مِحساب">
+ <article class="info-box">
+  <div id="infoContent"></div>
+  <button type="button" class="info-close" id="infoClose">إغلاق</button>
+ </article>
+</dialog>
+
+<template id="info-about">
+ <h2>من نحن</h2>
+ <p class="info-updated">آخر تحديث: 26 ديسمبر 2026</p>
+ <h3>فكرة مِحساب</h3>
+ <p>مِحساب مشروع عربي بسيط وُلد من مشكلة يومية: المصاريف والالتزامات والديون والأهداف ومواعيد نزول الدعم أو الراتب متفرقة، فيصعب معرفة ما القادم وما المتبقي. يجمعها مِحساب في مكان واحد خفيف يعمل من الجوال، دون حسابات ودون تعقيد.</p>
+ <h3>ماذا يقدم؟</h3>
+ <ul>
+  <li>تسجيل المصاريف والدخل والالتزامات الشهرية والمستلزمات.</li>
+  <li>متابعة الديون والمخالفات وأهداف الادخار، مع أولويات وترتيب تلقائي.</li>
+  <li>بطاقة مواعيدك الشخصية بعدّاد أيام، وبطاقة مواعيد مالية عامة في السعودية مثل ساند وحساب المواطن والضمان والدعم السكني والرواتب.</li>
+  <li>حفظ البيانات في جهازك فقط، وإمكانية تثبيت التطبيق على الشاشة الرئيسية.</li>
+ </ul>
+ <h3>مرحلة التطوير</h3>
+ <p>هذه نسخة أولى تجريبية للتجربة وجمع الملاحظات وتحسين التجربة. قد تتغير المزايا أو طريقة العرض مع التطوير، ولا توجد وعود مؤكدة بمزايا مستقبلية بعينها.</p>
+ <h3>اتجاه التطوير المستقبلي</h3>
+ <p>الاتجاه المخطط له هو تحسين التذكيرات والتقارير والنسخ الاحتياطي وتصدير البيانات وتجربة الاستخدام، مع بقاء الخصوصية أساسًا. أي إضافة جوهرية مثل الحسابات أو المزامنة أو الاشتراكات ستُعلن بوضوح قبل تفعيلها، وستُحدّث سياسة الخصوصية والشروط عندها.</p>
+ <h3>حدود مهمة</h3>
+ <ul>
+  <li>مِحساب ليس بنكًا ولا جهة حكومية ولا جهة صرف، ولا يرتبط بالبنوك أو الجهات الحكومية.</li>
+  <li>لا يقدم استشارة مالية أو قانونية؛ هو أداة تنظيم وتذكير فقط.</li>
+  <li>مواعيد الجهات المعروضة تقديرية وفق القواعد الشهرية العامة، وقد تتقدم أو تتأخر بسبب العطل والإجازات؛ إعلان الجهة الرسمي الصارفة هو المرجع النهائي.</li>
+ </ul>
+</template>
+
+<template id="info-privacy">
+ <h2>الخصوصية وحماية البيانات</h2>
+ <p class="info-updated">آخر تحديث: 26 ديسمبر 2026</p>
+ <p>صيغت هذه السياسة بلغة مبسطة وبما يتوافق مع مبادئ نظام حماية البيانات الشخصية السعودي (PDPL)، مثل تقليل جمع البيانات والشفافية وحقوق صاحب البيانات.</p>
+ <h3>ما الذي لا نجمعه؟</h3>
+ <ul>
+  <li>لا توجد حسابات ولا تسجيل دخول ولا كلمات مرور.</li>
+  <li>لا يجمع التطبيق بياناتك الشخصية أو المالية على خادم تابع للمطور.</li>
+  <li>لا توجد إعلانات ولا أدوات تتبع أو تحليلات داخل التطبيق.</li>
+  <li>لا نبيع بياناتك ولا نشاركها، لأنها أصلًا لا تصل إلينا.</li>
+ </ul>
+ <h3>أين تُحفظ بياناتك؟</h3>
+ <p>البيانات التي تدخلها بنفسك — مثل المصاريف والدخل والديون والالتزامات والأهداف والمخالفات والمواعيد والملاحظات — تُحفظ محليًا في متصفح جهازك فقط عبر تقنية <b>localStorage</b>. لا تُرسل إلى المطور ولا يستطيع الاطلاع عليها أو استرجاعها.</p>
+ <h3>الاستضافة والبيانات التقنية</h3>
+ <p>يستضيف GitHub Pages ملفات التطبيق الثابتة فقط (الصفحة والشعار وملفات التشغيل). وكأي مزود استضافة، قد يعالج GitHub بيانات تقنية لازمة لعرض الموقع وحمايته، مثل عنوان IP وسجلات الوصول ونوع المتصفح، وفق سياسة الخصوصية الخاصة به. هذه البيانات التقنية لا تتضمن بياناتك المالية التي تدخلها داخل التطبيق، لأنها تبقى في جهازك ولا تُرسل مع طلبات الصفحة.</p>
+ <h3>حقوقك العملية</h3>
+ <ul>
+  <li><b>الوصول والتعديل:</b> يمكنك رؤية كل بياناتك وتعديلها من داخل التطبيق في أي وقت.</li>
+  <li><b>الحذف:</b> يمكنك حذف أي بند، أو حذف كل شيء بزر «تصفير كل البيانات»، أو مسح بيانات المتصفح من إعدادات جهازك.</li>
+  <li><b>النقل والنسخ:</b> لأن البيانات في جهازك، يمكنك الاحتفاظ بنسختك الاحتياطية بنفسك عند توفر أدوات التصدير مستقبلًا؛ حذف بيانات المتصفح أو تغيير الجهاز دون نسخة احتياطية قد يفقدك البيانات نهائيًا.</li>
+  <li>بما أن المطور لا يملك بياناتك، لا يستطيع تصحيحها أو حذفها أو استرجاعها نيابة عنك.</li>
+ </ul>
+ <h3>تنبيه مهم</h3>
+ <p>لا تدخل أرقام الهوية أو أرقام الحسابات أو البطاقات البنكية أو كلمات المرور أو رموز التحقق؛ مِحساب لا يحتاجها أبدًا. اكتفِ بأسماء ومبالغ وتواريخ تنظيمية.</p>
+ <h3>تحديث السياسة</h3>
+ <p>إذا أضفنا مستقبلًا حسابات أو مزامنة سحابية أو إعلانات أو أي جمع للبيانات، سنحدّث هذه السياسة قبل تفعيل ذلك ونوضح ما يُجمع ولماذا وأين يُحفظ وحقوقك، مع تغيير تاريخ آخر تحديث.</p>
+ <h3>المرجع الرسمي</h3>
+ <p>للاطلاع على نظام حماية البيانات الشخصية من مصدره الرسمي لدى سدايا:<br><a href="https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL" target="_blank" rel="noopener noreferrer">نظام حماية البيانات الشخصية — سدايا</a></p>
+</template>
+
+<template id="info-terms">
+ <h2>شروط الاستخدام</h2>
+ <p class="info-updated">آخر تحديث: 26 ديسمبر 2026</p>
+ <p>باستخدامك مِحساب فأنت توافق على هذه الشروط. إذا لم توافق عليها، توقف عن استخدام التطبيق واحذف بياناتك من جهازك.</p>
+ <h3>الاستخدام المسموح</h3>
+ <ul>
+  <li>التطبيق مخصص للاستخدام الشخصي المشروع لتنظيم المصاريف والالتزامات والأهداف والمواعيد.</li>
+  <li>أنت مسؤول عن صحة ودقة البيانات التي تدخلها وعن مراجعة حساباتك ومواعيدك من مصادرها الرسمية.</li>
+  <li>يُمنع إساءة استخدام الموقع أو محاولة اختراقه أو تعطيله أو الوصول غير المشروع إلى أنظمته، بما يخالف نظام مكافحة الجرائم المعلوماتية والأنظمة السعودية ذات العلاقة.</li>
+ </ul>
+ <h3>المواعيد والمحتوى</h3>
+ <ul>
+  <li>مواعيد الجهات السعودية المعروضة تقديرية وفق قواعد شهرية عامة، وقد تتغير بسبب العطل والإجازات وقرارات الجهات؛ إعلان الجهة الرسمي الصارفة هو المرجع النهائي.</li>
+  <li>مِحساب ليس بنكًا ولا جهة حكومية، ولا ينفذ مدفوعات أو تحويلات، ولا يقدم استشارة مالية أو قانونية.</li>
+  <li>قراراتك المالية مسؤوليتك، وتحقق دائمًا من البنك أو الجهة الرسمية قبل الدفع أو الاعتماد على موعد.</li>
+ </ul>
+ <h3>حدود المسؤولية</h3>
+ <p>يُقدم التطبيق في مرحلته التجريبية «كما هو» دون ضمان خلوه من الأخطاء أو استمراره دون انقطاع. لا يتحمل المطور مسؤولية خسائر ناتجة عن بيانات مدخلة خطأ، أو اعتماد على موعد تقديري، أو فقدان بيانات محلية بسبب حذف بيانات المتصفح أو عطل الجهاز، وذلك كله بحدود ما تسمح به الأنظمة السعودية؛ ولا يُقصد بهذه الشروط إعفاء أي طرف من مسؤولية لا يجيز النظام الإعفاء منها.</p>
+ <h3>الملكية الفكرية</h3>
+ <p>اسم «مِحساب» وشعاره وتصميم التطبيق ومحتواه مملوكة لصاحب المشروع، ولا يجوز نسخها أو استخدامها تجاريًا أو نسبتها لغير صاحبها دون إذن. بياناتك التي تدخلها تبقى لك وحدك.</p>
+ <h3>التعديل والإيقاف والخدمات المدفوعة مستقبلًا</h3>
+ <ul>
+  <li>قد نعدّل المزايا أو نضيفها أو نوقف الخدمة أو أجزاء منها أثناء التطوير، وسنحدّث هذه الشروط عند التغييرات الجوهرية.</li>
+  <li>النسخة الحالية مجانية ولا تتضمن بيعًا أو اشتراكات. أي بيع أو اشتراك مستقبلي سيخضع لمتطلبات نظام التجارة الإلكترونية ونظام حماية المستهلك والأنظمة ذات العلاقة، مع إفصاح واضح عن السعر والشروط وسياسة الإلغاء والاسترداد قبل الشراء.</li>
+ </ul>
+ <h3>القانون المطبق</h3>
+ <p>تخضع هذه الشروط والعلاقة الناشئة عن استخدام التطبيق لأنظمة المملكة العربية السعودية.</p>
+</template>
+
+<template id="info-security">
+ <h2>الأمن</h2>
+ <p class="info-updated">آخر تحديث: 26 ديسمبر 2026</p>
+ <h3>كيف يحمي مِحساب بياناتك؟</h3>
+ <ul>
+  <li>يُعرض الموقع عبر اتصال مشفر HTTPS عند نشره على GitHub Pages.</li>
+  <li>بياناتك المالية تُحفظ محليًا في متصفح جهازك ولا تُرسل إلى خادم، فلا توجد قاعدة بيانات مركزية يمكن تسريبها.</li>
+  <li>لا توجد حسابات أو كلمات مرور داخل التطبيق، ولا نطلب رموز تحقق أبدًا.</li>
+ </ul>
+ <h3>مسؤوليتك عن جهازك</h3>
+ <ul>
+  <li>فعّل قفل الشاشة والبصمة أو رمزًا قويًا، وحدّث نظام جهازك ومتصفحك.</li>
+  <li>من يصل إلى جهازك ومتصفحك وهو مفتوح قد يرى بياناتك المحلية؛ استخدم زر التصفير أو امسح بيانات المتصفح عند بيع الجهاز أو إعارته.</li>
+  <li>احتفظ بنسخة احتياطية آمنة إن توفر التصدير مستقبلًا، لأن المطور لا يستطيع استرجاع بيانات محذوفة من جهازك.</li>
+  <li>لا تدخل أرقام هوية أو حسابات بنكية أو كلمات مرور أو رموز تحقق داخل التطبيق.</li>
+ </ul>
+ <h3>احذر الروابط المقلدة</h3>
+ <p>تأكد من عنوان الموقع قبل إدخال أي بيانات، ولا تثق برسائل أو صفحات تطلب كلمة مرور أو رمز تحقق باسم مِحساب؛ لن نطلبها أبدًا.</p>
+ <h3>الإبلاغ عن ثغرة</h3>
+ <p>إذا اكتشفت ثغرة أمنية، بلّغ عبر صفحة مستودع المشروع في GitHub دون نشر تفاصيل قابلة للاستغلال علنًا قبل إصلاحها:<br><a href="https://github.com/kingshortstudio-ops/mihsab/issues" target="_blank" rel="noopener noreferrer">الإبلاغ عبر GitHub</a></p>
+</template>
 
 <script>
 const KEY='mihsab-v1';
@@ -215,6 +349,16 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;
  document.getElementById('installHelp').style.display='none';});
 document.getElementById('installBtn').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;document.getElementById('installBtn').style.display='none'};
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
+const infoDlg=document.getElementById('infoDlg');
+document.querySelectorAll('[data-info]').forEach(b=>b.onclick=()=>{
+ const tpl=document.getElementById('info-'+b.dataset.info);
+ if(!tpl)return;
+ document.getElementById('infoContent').innerHTML=tpl.innerHTML;
+ infoDlg.showModal();
+ infoDlg.querySelector('.info-box').scrollTop=0;
+});
+document.getElementById('infoClose').onclick=()=>infoDlg.close();
+infoDlg.addEventListener('click',e=>{if(e.target===infoDlg)infoDlg.close()});
 setInterval(renderHome,60000);
 renderAll();
 </script>
