@@ -17,11 +17,23 @@
 html[data-theme="dark"]{--bg:#0c1714;--surface:#14231f;--surface2:#1b2f29;--text:#e7f2ee;--muted:#b7cdc5;--border:#2b443c;--brand:#34d399;--brand2:#064e3b;--danger:#fda4af;--danger-bg:#3a1720;--warn-bg:#33270f;--warn-border:#8a6d2f;--income:#6ee7b7;--expense:#fda4af;--shadow:0 2px 10px #0006;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
 button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-header{background:linear-gradient(135deg,#065f46,#064e3b);color:#fff;padding:20px 16px 17px;text-align:center;position:relative}
-header h1{margin:0;font-size:1.55rem}header p{margin:6px 0 0;opacity:.94;font-size:.95rem}
-.brand{display:flex;align-items:center;justify-content:center;gap:12px}.brand img{border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.22)}
-.theme-btn{position:absolute;top:14px;inset-inline-end:14px;min-width:44px;min-height:44px;border:1px solid #ffffff2e;border-radius:12px;background:#ffffff1a;color:#fff;font-size:1.1rem}
-main{max-width:760px;margin:auto;padding:14px 12px 104px}
+header{position:sticky;top:0;z-index:12;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);color:var(--text)}
+html[data-theme="dark"] header{background:rgba(20,35,31,.92)}
+.header-inner{max-width:760px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;text-align:start}
+.brand img{width:42px;height:42px;border-radius:12px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(6,78,59,.1);flex:none}
+.brand-text{min-width:0}
+.brand-row{display:flex;align-items:center;gap:7px;flex-wrap:nowrap}
+header h1{margin:0;font-size:1.22rem;line-height:1.15;color:var(--brand2);font-weight:900}
+html[data-theme="dark"] header h1{color:var(--text)}
+.local-pill{display:inline-flex;align-items:center;gap:3px;font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:999px;background:#e6f4f1;color:#065f46;white-space:nowrap}
+html[data-theme="dark"] .local-pill{background:#123c30;color:#a7f3d0}
+header p{margin:2px 0 0;color:var(--muted);font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-actions{display:flex;align-items:center;gap:7px;flex:none}
+.icon-btn{min-width:44px;min-height:44px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);color:var(--brand);display:inline-flex;align-items:center;justify-content:center;padding:0;transition:background .15s,border-color .15s}
+.icon-btn:hover{border-color:var(--brand)}
+.icon-btn svg{width:20px;height:20px}
+main{max-width:760px;margin:auto;padding:14px 12px 118px}
 .install-wrap{display:none;gap:8px;margin-bottom:12px}.install-wrap.show{display:flex}
 .install{flex:1;border:0;border-radius:14px;background:#f59e0b;color:#231600;font-weight:800;padding:13px;font-size:1rem;min-height:48px}
 .install-close{width:48px;min-height:48px;border:1px solid var(--warn-border);border-radius:14px;background:var(--warn-bg);color:var(--text);font-size:1.1rem}
@@ -37,8 +49,26 @@ html[data-theme="dark"] .count.late,html[data-theme="dark"] .late-badge{backgrou
 .panel{display:none;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:12px;margin:10px auto 0;max-width:640px}.panel.open{display:block}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}.row:last-child{border:0}.row-main{min-width:0;overflow-wrap:anywhere}.row-side{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none}
 .small{color:var(--muted);font-size:.86rem}.amount{font-weight:800;white-space:nowrap}
-.tabs{position:fixed;bottom:0;right:0;left:0;background:var(--surface);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(7,1fr);z-index:5;padding-bottom:env(safe-area-inset-bottom)}
-.tabs button{min-width:0;border:0;background:var(--surface);padding:7px 1px 6px;font-size:.66rem;line-height:1.25;cursor:pointer;color:var(--muted);min-height:58px;overflow-wrap:anywhere}.tabs button .ico{display:block;font-size:1.05rem;line-height:1.2}.tabs button.active{color:var(--brand);font-weight:900;box-shadow:inset 0 3px 0 var(--brand)}
+/* Floating Bottom Dock (5 clean SVG tabs) */
+.tabs{position:fixed;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(calc(100% - 20px),560px);background:rgba(255,255,255,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:22px;padding:6px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;z-index:15;box-shadow:0 10px 28px rgba(6,78,59,.14)}
+html[data-theme="dark"] .tabs{background:rgba(20,35,31,.95);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.tabs button{min-width:0;border:0;background:transparent;border-radius:16px;padding:6px 2px;font-size:.72rem;font-weight:700;line-height:1.2;cursor:pointer;color:var(--muted);min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;white-space:nowrap;transition:background .15s,color .15s}
+.tabs button svg{width:20px;height:20px;flex:none}
+.tabs button.active{background:#e6f4f1;color:#065f46;font-weight:900}
+html[data-theme="dark"] .tabs button.active{background:#123c30;color:#6ee7b7}
+/* More Sheet Backdrop & Menu */
+.more-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.38);z-index:16;display:none;align-items:flex-end;justify-content:center;padding:12px 12px calc(82px + env(safe-area-inset-bottom))}
+.more-backdrop.open{display:flex}
+.more-sheet{width:min(100%,480px);background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:14px;box-shadow:0 16px 40px rgba(0,0,0,.22)}
+.more-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding:0 4px}
+.more-head h3{margin:0;font-size:.98rem;color:var(--text)}
+.more-close{min-width:44px;min-height:44px;border:0;border-radius:12px;background:var(--surface2);color:var(--text);font-size:1rem;font-weight:800}
+.more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.more-item{border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:16px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:84px;font-weight:800;font-size:.86rem;transition:border-color .15s,background .15s}
+.more-item svg{width:24px;height:24px;color:var(--brand)}
+.more-item.active{border-color:var(--brand);background:#e6f4f1;color:#065f46}
+html[data-theme="dark"] .more-item.active{background:#123c30;color:#6ee7b7}
+.more-count{font-size:.72rem;font-weight:700;color:var(--muted)}
 .section{display:none}.section.active{display:block}.section>h2{margin:8px 0}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;margin:12px 0}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.stat{background:var(--surface);border-radius:16px;padding:13px;border:1px solid var(--border);min-width:0}.stat b{font-size:1.13rem;display:block;overflow-wrap:anywhere}
@@ -59,10 +89,13 @@ input,select,textarea{width:100%;padding:11px;border:1px solid var(--border);bor
 .danger{width:100%;border:1px solid #fecaca;background:var(--danger-bg);color:var(--danger);border-radius:12px;padding:12px;font-weight:800;cursor:pointer;margin-top:12px;min-height:48px}
 .backup{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.backup button{min-height:48px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font-weight:800;padding:10px}
 progress{width:100%;height:10px;accent-color:#065f46}
-.footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--border);text-align:center}
-.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.footer-links button{border:1px solid var(--border);background:var(--surface);color:var(--brand);border-radius:999px;padding:10px 13px;font-size:.88rem;font-weight:800;cursor:pointer;min-height:44px}
-.footer p{margin:12px 0 0}
+/* Quiet Minimal Footer */
+.footer{margin-top:24px;padding:14px 6px 4px;border-top:1px solid var(--border);text-align:center}
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px}
+.footer-links button{border:0;background:transparent;color:var(--muted);border-radius:8px;padding:8px 9px;font-size:.82rem;font-weight:700;cursor:pointer;min-height:40px;transition:color .15s,background .15s}
+.footer-links button:hover{color:var(--brand);background:var(--surface2)}
+.footer-sep{color:var(--border);user-select:none;font-weight:900}
+.footer p{margin:6px 0 0;font-size:.78rem;line-height:1.6}
 #infoDlg{width:min(94vw,680px);max-height:88vh}
 .info-box{padding:20px;overflow:auto;max-height:88vh;line-height:1.85}
 .info-box h2{margin:0 0 4px;color:var(--brand);font-size:1.35rem}
@@ -82,19 +115,34 @@ progress{width:100%;height:10px;accent-color:#065f46}
 .note-item h3{margin:0;font-size:1rem;overflow-wrap:anywhere}
 .note-item p{margin:7px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .note-del{flex:none;border:1px solid var(--border);background:var(--surface);color:var(--danger);border-radius:10px;min-width:44px;min-height:44px;font-weight:800}
-.toast{position:fixed;bottom:76px;right:50%;transform:translateX(50%) translateY(20px);background:#12312c;color:#fff;border:1px solid #2b6a5c;border-radius:14px;padding:12px 18px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:92vw;text-align:center;box-shadow:0 8px 24px #0003}
+.toast{position:fixed;bottom:88px;right:50%;transform:translateX(50%) translateY(20px);background:#12312c;color:#fff;border:1px solid #2b6a5c;border-radius:14px;padding:12px 18px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:92vw;text-align:center;box-shadow:0 8px 24px #0003}
 html[data-theme="dark"] .toast{background:#e7f2ee;color:#12312c;border-color:#d4af37}
 .toast.show{opacity:1;transform:translateX(50%) translateY(0)}
 .confirm-box{padding:20px;line-height:1.7}.confirm-box h3{margin-top:0}
-@media(max-width:430px){.square{padding:10px;min-height:188px}.mini{font-size:.79rem}.mini b{font-size:.84rem}header h1{font-size:1.35rem}.summary{grid-template-columns:1fr 1fr 1fr;gap:6px}.summary .stat{padding:9px}.summary b{font-size:.9rem}.tabs button{font-size:.68rem}}
+@media(max-width:430px){.square{padding:10px;min-height:188px}.mini{font-size:.79rem}.mini b{font-size:.84rem}.summary{grid-template-columns:1fr 1fr 1fr;gap:6px}.summary .stat{padding:9px}.summary b{font-size:.9rem}.tabs button{font-size:.7rem}}
 @media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 <header>
- <button id="themeBtn" class="theme-btn" type="button" aria-label="تبديل الوضع الداكن والفاتح">🌙</button>
- <div class="brand"><img src="icon.svg?v=5" alt="شعار مِحساب" width="54" height="54"><h1>مِحساب</h1></div>
- <p>تتبع مصاريفك وأهدافك ومدخراتك — بياناتك في جهازك فقط</p>
+ <div class="header-inner">
+  <div class="brand">
+   <img src="icon.svg?v=5" alt="شعار مِحساب" width="42" height="42">
+   <div class="brand-text">
+    <div class="brand-row">
+     <h1>مِحساب</h1>
+     <span class="local-pill">محلي 🔒</span>
+    </div>
+    <p>إدارة مصاريفك وأهدافك بخصوصية</p>
+   </div>
+  </div>
+  <div class="header-actions">
+   <button id="notesOpen" class="icon-btn" type="button" aria-label="ملاحظاتي" title="ملاحظاتي">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+   </button>
+   <button id="themeBtn" class="icon-btn" type="button" aria-label="تبديل الوضع الداكن والفاتح" title="تبديل المظهر"></button>
+  </div>
+ </div>
 </header>
 <main>
 <div id="installWrap" class="install-wrap">
@@ -130,26 +178,64 @@ html[data-theme="dark"] .toast{background:#e7f2ee;color:#12312c;border-color:#d4
 
 <footer class="footer" aria-label="روابط معلومات مِحساب">
  <div class="footer-links">
-  <button type="button" data-info="about">من نحن</button>
-  <button type="button" data-info="privacy">الخصوصية وحماية البيانات</button>
-  <button type="button" data-info="terms">شروط الاستخدام</button>
-  <button type="button" data-info="security">الأمن</button>
-  <button type="button" data-info="support">الدعم والتواصل</button>
+  <button type="button" data-info="about">من نحن</button><span class="footer-sep" aria-hidden="true">·</span>
+  <button type="button" data-info="privacy">الخصوصية</button><span class="footer-sep" aria-hidden="true">·</span>
+  <button type="button" data-info="terms">الشروط</button><span class="footer-sep" aria-hidden="true">·</span>
+  <button type="button" data-info="security">الأمن</button><span class="footer-sep" aria-hidden="true">·</span>
+  <button type="button" data-info="support">الدعم</button><span class="footer-sep" aria-hidden="true">·</span>
   <button type="button" id="suggestOpen">الاقتراحات</button>
-  <button type="button" id="notesOpen">ملاحظاتي</button>
  </div>
- <p class="small">مِحساب — النسخة الثانية التجريبية. بياناتك المالية تبقى في جهازك، ومواعيد الجهات تقديرية والمرجع إعلان الجهة الرسمي.</p>
+ <p class="small">مِحساب — بياناتك المالية تبقى في جهازك، ومواعيد الجهات تقديرية والمرجع إعلان الجهة الرسمي.</p>
 </footer>
 </main>
 
+<div class="more-backdrop" id="moreBackdrop" aria-hidden="true">
+ <div class="more-sheet" role="dialog" aria-modal="true" aria-labelledby="moreTitle">
+  <div class="more-head">
+   <h3 id="moreTitle">أقسام أخرى</h3>
+   <button type="button" class="more-close" id="moreClose" aria-label="إغلاق القائمة">✕</button>
+  </div>
+  <div class="more-grid">
+   <button type="button" class="more-item" id="tabbtn-debts" data-more-tab="debts">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>
+    <span>الديون</span>
+    <span class="more-count" id="moreCount-debts"></span>
+   </button>
+   <button type="button" class="more-item" id="tabbtn-essentials" data-more-tab="essentials">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21 8H7"/></svg>
+    <span>المستلزمات</span>
+    <span class="more-count" id="moreCount-essentials"></span>
+   </button>
+   <button type="button" class="more-item" id="tabbtn-violations" data-more-tab="violations">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.2-6.2A2 2 0 0 1 9.1 9h5.8a2 2 0 0 1 1.9 1.8L18 17"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M12 3v3"/></svg>
+    <span>المخالفات</span>
+    <span class="more-count" id="moreCount-violations"></span>
+   </button>
+  </div>
+ </div>
+</div>
+
 <nav class="tabs" id="tabs" role="tablist" aria-label="أقسام مِحساب">
-<button id="tabbtn-home" data-tab="home" class="active" type="button" role="tab" aria-selected="true" aria-controls="tab-home"><span class="ico">🏠</span>الرئيسية</button>
-<button id="tabbtn-transactions" data-tab="transactions" type="button" role="tab" aria-selected="false" aria-controls="tab-transactions"><span class="ico">🧾</span>الحركات</button>
-<button id="tabbtn-commitments" data-tab="commitments" type="button" role="tab" aria-selected="false" aria-controls="tab-commitments"><span class="ico">📌</span>الالتزامات</button>
-<button id="tabbtn-debts" data-tab="debts" type="button" role="tab" aria-selected="false" aria-controls="tab-debts"><span class="ico">💳</span>الديون</button>
-<button id="tabbtn-essentials" data-tab="essentials" type="button" role="tab" aria-selected="false" aria-controls="tab-essentials"><span class="ico">🛒</span>المستلزمات</button>
-<button id="tabbtn-goals" data-tab="goals" type="button" role="tab" aria-selected="false" aria-controls="tab-goals"><span class="ico">🎯</span>الأهداف</button>
-<button id="tabbtn-violations" data-tab="violations" type="button" role="tab" aria-selected="false" aria-controls="tab-violations"><span class="ico">🚗</span>المخالفات</button>
+ <button id="tabbtn-home" data-tab="home" class="active" type="button" role="tab" aria-selected="true" aria-controls="tab-home">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+  <span>الرئيسية</span>
+ </button>
+ <button id="tabbtn-transactions" data-tab="transactions" type="button" role="tab" aria-selected="false" aria-controls="tab-transactions">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16V4m0 0-3 3m3-3 3 3M17 8v12m0 0 3-3m-3 3-3-3"/></svg>
+  <span>الحركات</span>
+ </button>
+ <button id="tabbtn-commitments" data-tab="commitments" type="button" role="tab" aria-selected="false" aria-controls="tab-commitments">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+  <span>الالتزامات</span>
+ </button>
+ <button id="tabbtn-goals" data-tab="goals" type="button" role="tab" aria-selected="false" aria-controls="tab-goals">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+  <span>الأهداف</span>
+ </button>
+ <button id="tabbtn-more" data-more="true" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="moreBackdrop">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>
+  <span id="moreBtnLabel">المزيد</span>
+ </button>
 </nav>
 
 <dialog id="dlg" aria-labelledby="formTitle"><form id="form" method="dialog" novalidate>
@@ -550,12 +636,54 @@ document.getElementById('form').addEventListener('submit',e=>{
  if(id){const i=db[key].findIndex(x=>x.id===id);db[key][i]={...db[key][i],...item}}else db[key].push(item);
  save();renderAll();document.getElementById('dlg').close();toast('تم الحفظ ✅');
 });
+const MORE_TABS={debts:'الديون',essentials:'المستلزمات',violations:'المخالفات'};
+const moreBackdrop=document.getElementById('moreBackdrop');
+const moreBtn=document.getElementById('tabbtn-more');
+const moreLabel=document.getElementById('moreBtnLabel');
+function updateMoreCounts(){
+ ['debts','essentials','violations'].forEach(k=>{
+  const el=document.getElementById('moreCount-'+k);if(!el)return;
+  const openCount=(db[k]||[]).filter(x=>!x.paid).length;
+  el.textContent=openCount?(openCount+' غير مسدد'):'فارغ';
+ });
+}
+function closeMore(){
+ moreBackdrop.classList.remove('open');
+ moreBackdrop.setAttribute('aria-hidden','true');
+ moreBtn.setAttribute('aria-expanded','false');
+}
+function openMore(){
+ updateMoreCounts();
+ moreBackdrop.classList.add('open');
+ moreBackdrop.setAttribute('aria-hidden','false');
+ moreBtn.setAttribute('aria-expanded','true');
+}
+function switchTab(tab){
+ const isMore=tab in MORE_TABS;
+ document.querySelectorAll('#tabs button[data-tab]').forEach(x=>{
+  const on=x.dataset.tab===tab;
+  x.classList.toggle('active',on);
+  x.setAttribute('aria-selected',on?'true':'false');
+ });
+ moreBtn.classList.toggle('active',isMore);
+ moreLabel.textContent=isMore?MORE_TABS[tab]:'المزيد';
+ document.querySelectorAll('.more-item').forEach(x=>x.classList.toggle('active',x.dataset.moreTab===tab));
+ document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id==='tab-'+tab));
+ closeMore();
+ window.scrollTo({top:0});
+}
 document.getElementById('tabs').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
- document.querySelectorAll('.tabs button').forEach(x=>{const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-selected',on?'true':'false')});
- document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id==='tab-'+b.dataset.tab));
- window.scrollTo({top:0});
+ if(b.dataset.more){moreBackdrop.classList.contains('open')?closeMore():openMore();return}
+ switchTab(b.dataset.tab);
 });
+moreBackdrop.addEventListener('click',e=>{
+ if(e.target===moreBackdrop){closeMore();return}
+ const item=e.target.closest('[data-more-tab]');
+ if(item)switchTab(item.dataset.moreTab);
+});
+document.getElementById('moreClose').onclick=closeMore;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&moreBackdrop.classList.contains('open'))closeMore()});
 document.querySelectorAll('.expand').forEach(b=>b.onclick=()=>{
  const p=document.getElementById(b.dataset.panel),open=p.classList.toggle('open');
  b.textContent=open?'إغلاق ▴':'توسيع ▾';
@@ -622,7 +750,15 @@ document.getElementById('importFile').addEventListener('change',async e=>{
  }
 });
 const themeBtn=document.getElementById('themeBtn');
-function paintTheme(){const dark=document.documentElement.dataset.theme==='dark';themeBtn.textContent=dark?'☀️':'🌙';themeBtn.setAttribute('aria-label',dark?'التبديل إلى الوضع الفاتح':'التبديل إلى الوضع الداكن')}
+const MOON_ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>';
+const SUN_ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+function paintTheme(){
+ const dark=document.documentElement.dataset.theme==='dark';
+ themeBtn.innerHTML=dark?SUN_ICO:MOON_ICO;
+ themeBtn.setAttribute('aria-label',dark?'التبديل إلى الوضع الفاتح':'التبديل إلى الوضع الداكن');
+ const meta=document.querySelector('meta[name="theme-color"]');
+ if(meta)meta.setAttribute('content',dark?'#14231f':'#ffffff');
+}
 themeBtn.onclick=()=>{
  const dark=document.documentElement.dataset.theme!=='dark';
  document.documentElement.dataset.theme=dark?'dark':'light';
