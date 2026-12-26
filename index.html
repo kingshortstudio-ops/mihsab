@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#065f46">
+<meta name="description" content="تطبيق عربي بسيط لتتبع المصاريف والأهداف والمدخرات، وبياناتك محفوظة في جهازك فقط.">
+<title>مِحساب | تتبع مصاريفك وأهدافك ومدخراتك</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f3f7f5;color:#12312c}
+header{background:linear-gradient(135deg,#065f46,#064e3b);color:#fff;padding:22px 16px 18px;text-align:center}
+header h1{margin:0;font-size:1.55rem}header p{margin:6px 0 0;opacity:.92;font-size:.95rem}
+main{max-width:760px;margin:auto;padding:14px 12px 90px}
+.install{display:none;width:100%;border:0;border-radius:14px;background:#f59e0b;color:#231600;font-weight:800;padding:14px;font-size:1rem;margin-bottom:12px;cursor:pointer}
+.install-help{background:#fff7e6;border:1px solid #f3d38a;border-radius:14px;padding:10px 12px;font-size:.9rem;margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.square{aspect-ratio:1/1;background:#fff;border:1px solid #dbe7e2;border-radius:18px;padding:12px;display:flex;flex-direction:column;box-shadow:0 2px 10px #0000000d;overflow:hidden}
+.square h2{font-size:1.02rem;margin:0 0 8px}.mini{font-size:.86rem;line-height:1.45}.mini b{display:block;font-size:.92rem}
+.count{display:inline-block;background:#e6f4f1;color:#065f46;border-radius:999px;padding:1px 8px;font-weight:700;font-size:.78rem}
+.expand{margin-top:auto;border:0;background:#065f46;color:#fff;border-radius:10px;padding:9px;font-weight:700;cursor:pointer}
+.panel{display:none;background:#fff;border:1px solid #dbe7e2;border-radius:16px;padding:12px;margin-top:10px}.panel.open{display:block}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #edf2f0}.row:last-child{border:0}
+.small{color:#5b716b;font-size:.85rem}.amount{font-weight:800;white-space:nowrap}
+.tabs{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid #dbe7e2;display:flex;overflow-x:auto;z-index:5}
+.tabs button{flex:1;min-width:78px;border:0;background:#fff;padding:10px 4px;font-size:.82rem;cursor:pointer;color:#41615a}.tabs button.active{color:#065f46;font-weight:900;border-top:3px solid #065f46}
+.section{display:none}.section.active{display:block}
+.card{background:#fff;border:1px solid #dbe7e2;border-radius:16px;padding:14px;margin:12px 0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.stat{background:#fff;border-radius:16px;padding:14px;border:1px solid #dbe7e2}.stat b{font-size:1.2rem;display:block}
+.add{width:100%;border:0;border-radius:12px;background:#065f46;color:#fff;padding:12px;font-weight:800;cursor:pointer}
+.item{display:flex;justify-content:space-between;gap:8px;background:#fff;border:1px solid #dbe7e2;border-radius:14px;padding:12px;margin:9px 0}
+.badge{background:#fef3c7;color:#92400e;border-radius:999px;padding:1px 8px;font-size:.75rem;font-weight:800}
+.actions button{border:1px solid #cfded9;background:#fff;border-radius:9px;padding:6px 9px;cursor:pointer}
+.empty{text-align:center;color:#6b817b;padding:24px 10px}
+dialog{border:0;border-radius:18px;padding:0;width:min(92vw,430px)}dialog::backdrop{background:#0008}
+form{padding:18px}label{display:block;margin:11px 0 4px;font-weight:700;font-size:.92rem}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbdcd6;border-radius:10px;font:inherit}
+.form-actions{display:flex;gap:8px;margin-top:16px}.form-actions button{flex:1;padding:12px;border-radius:10px;border:0;font-weight:800;cursor:pointer}
+.save{background:#065f46;color:#fff}.cancel{background:#eef3f1}
+.danger{width:100%;border:1px solid #fecaca;background:#fff1f2;color:#be123c;border-radius:12px;padding:12px;font-weight:800;cursor:pointer;margin-top:18px}
+progress{width:100%;height:10px;accent-color:#065f46}
+@media(max-width:380px){.square{padding:10px}.mini{font-size:.79rem}header h1{font-size:1.35rem}}
+</style>
+</head>
+<body>
+<header><div style="display:flex;align-items:center;justify-content:center;gap:12px"><img src="icon.svg" alt="شعار مِحساب" width="54" height="54" style="border-radius:14px"><h1>مِحساب</h1></div><p>تتبع مصاريفك وأهدافك ومدخراتك — بياناتك في جهازك فقط</p></header>
+<main>
+<button id="installBtn" class="install">📲 ثبّت التطبيق على جهازك</button>
+<div id="installHelp" class="install-help">للتثبيت من المتصفح: افتح قائمة ⋮ ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</div>
+
+<section id="tab-home" class="section active">
+ <div class="grid2">
+  <article class="square"><h2>في السعودية 🇸🇦</h2><div id="saudiMini"></div><button class="expand" data-panel="saudiPanel">توسيع ▾</button></article>
+  <article class="square"><h2>📅 مواعيدي</h2><div id="myMini"></div><button class="expand" data-panel="myPanel">توسيع ▾</button></article>
+ </div>
+ <div id="saudiPanel" class="panel"></div>
+ <div id="myPanel" class="panel"></div>
+ <div class="stats" id="stats"></div>
+ <div class="card"><b>🔒 خصوصيتك</b><p class="small">هذه نسخة عامة فارغة. ما تدخله ينحفظ في متصفح جهازك فقط ولا يُرسل لأي خادم.</p></div>
+ <button class="danger" id="resetBtn">🗑️ تصفير كل البيانات</button>
+</section>
+
+<section id="tab-transactions" class="section"></section>
+<section id="tab-commitments" class="section"></section>
+<section id="tab-debts" class="section"></section>
+<section id="tab-essentials" class="section"></section>
+<section id="tab-goals" class="section"></section>
+<section id="tab-violations" class="section"></section>
+</main>
+
+<nav class="tabs" id="tabs">
+<button data-tab="home" class="active">🏠<br>نظرة عامة</button>
+<button data-tab="transactions">🧾<br>الحركات</button>
+<button data-tab="commitments">📌<br>الالتزامات</button>
+<button data-tab="debts">💳<br>الديون</button>
+<button data-tab="essentials">🛒<br>المستلزمات</button>
+<button data-tab="goals">🎯<br>الأهداف</button>
+<button data-tab="violations">🚗<br>المخالفات</button>
+</nav>
+
+<dialog id="dlg"><form id="form" method="dialog">
+<h3 id="formTitle"></h3>
+<input type="hidden" id="f-id">
+<div id="f-type-wrap"><label>النوع</label><select id="f-type"><option value="expense">مصروف</option><option value="income">دخل</option></select></div>
+<label>الاسم</label><input id="f-title" required placeholder="اكتب الاسم">
+<label id="amountLabel">المبلغ (ريال)</label><input id="f-amount" type="number" min="0" step="0.01" required>
+<div id="saved-wrap"><label>المبلغ المدخر حتى الآن (ريال)</label><input id="f-saved" type="number" min="0" step="0.01" value="0"></div>
+<div id="date-wrap"><label>التاريخ</label><input id="f-date" type="date"></div>
+<div id="day-wrap"><label>يوم الاستحقاق كل شهر</label><input id="f-day" type="number" min="1" max="31" placeholder="مثال: 25"></div>
+<div id="priority-wrap"><label>الأولوية</label><select id="f-priority"><option value="">بدون أولوية</option></select></div>
+<label>ملاحظة (اختياري)</label><textarea id="f-note" rows="2"></textarea>
+<div class="form-actions"><button type="button" class="cancel" id="cancelBtn">إلغاء</button><button class="save" value="save">حفظ</button></div>
+</form></dialog>
+
+<script>
+const KEY='mihsab-v1';
+const empty=()=>({transactions:[],commitments:[],debts:[],essentials:[],goals:[],violations:[]});
+let db; try{db=JSON.parse(localStorage.getItem(KEY))||empty()}catch(e){db=empty()}
+for(const k in empty()) if(!Array.isArray(db[k])) db[k]=[];
+const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
+const fmt=n=>Number(n||0).toLocaleString('ar-SA',{minimumFractionDigits:0,maximumFractionDigits:2})+' ر.س';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const daysTo=d=>Math.round((d-today())/86400000);
+const countText=n=>n===0?'اليوم':n===1?'غدًا':n>1?'بعد '+n+' يوم':'فات من '+Math.abs(n)+' يوم';
+const dateText=d=>d.toLocaleDateString('ar-SA',{day:'numeric',month:'long',year:'numeric'});
+function nextMonthly(day){const t=today();let d=new Date(t.getFullYear(),t.getMonth(),Math.min(day,new Date(t.getFullYear(),t.getMonth()+1,0).getDate()));if(d<t)d=new Date(t.getFullYear(),t.getMonth()+1,Math.min(day,new Date(t.getFullYear(),t.getMonth()+2,0).getDate()));return d}
+const SAUDI=[
+ ['🛟','ساند',1,'بداية الشهر'],['🤝','الضمان الاجتماعي المطور',1,'أول الشهر'],
+ ['👴','معاشات التقاعد',1,'أول الشهر'],['👨‍👩‍👧','حساب المواطن',10,'يوم 10'],
+ ['🏠','الدعم السكني',24,'يوم 24'],['♿','التأهيل الشامل',26,'يوم 26'],
+ ['💼','رواتب موظفي الدولة',27,'يوم 27'],['✅','أهلية الضمان الاجتماعي',27,'يوم 27']
+].map(([icon,name,day,rule])=>({icon,name,rule,date:nextMonthly(day)})).sort((a,b)=>a.date-b.date);
+
+function myDates(){
+ const out=[];
+ const add=(icon,name,date,amount)=>{if(date&&!isNaN(date))out.push({icon,name,date,amount})};
+ db.commitments.forEach(x=>x.day&&add('📌',x.title,nextMonthly(+x.day),x.amount));
+ db.debts.forEach(x=>x.day&&add('💳',x.title,nextMonthly(+x.day),x.amount));
+ db.violations.forEach(x=>x.date&&add('🚗',x.title,new Date(x.date+'T00:00:00'),x.amount));
+ db.goals.forEach(x=>x.date&&add('🎯',x.title,new Date(x.date+'T00:00:00'),x.amount));
+ return out.sort((a,b)=>a.date-b.date);
+}
+function mini(el,list,emptyText){
+ el.innerHTML=list.length?list.slice(0,2).map(x=>`<div class="mini"><b>${x.icon} ${esc(x.name)}</b>${dateText(x.date)} <span class="count">${countText(daysTo(x.date))}</span></div>`).join(''):`<div class="mini">${emptyText}</div>`;
+}
+function renderHome(){
+ mini(document.getElementById('saudiMini'),SAUDI,'');
+ const mine=myDates();
+ mini(document.getElementById('myMini'),mine,'لا مواعيد بعد.<br>أضف التزامًا أو دينًا وسيظهر هنا.');
+ document.getElementById('saudiPanel').innerHTML='<b>🇸🇦 مواعيد السعودية</b>'+SAUDI.map(x=>`<div class="row"><span>${x.icon} ${esc(x.name)}<br><span class="small">${x.rule} • ${dateText(x.date)}</span></span><span class="count">${countText(daysTo(x.date))}</span></div>`).join('')+'<p class="small">⚠️ الموعد المتوقع قد يتغير مع العطل والإجازات، وإعلان الجهة الرسمي هو المرجع.</p>';
+ document.getElementById('myPanel').innerHTML='<b>📅 مواعيدي</b>'+(mine.length?mine.map(x=>`<div class="row"><span>${x.icon} ${esc(x.name)}<br><span class="small">${dateText(x.date)}</span></span><span><span class="amount">${fmt(x.amount)}</span><br><span class="count">${countText(daysTo(x.date))}</span></span></div>`).join(''):'<div class="empty">لا مواعيد مسجلة بعد</div>');
+ const inc=db.transactions.filter(x=>x.type==='income').reduce((s,x)=>s+ +x.amount,0);
+ const exp=db.transactions.filter(x=>x.type==='expense').reduce((s,x)=>s+ +x.amount,0);
+ const debts=db.debts.reduce((s,x)=>s+ +x.amount,0)+db.violations.reduce((s,x)=>s+ +x.amount,0);
+ const goals=db.goals.reduce((s,x)=>s+ +(x.saved||0),0);
+ document.getElementById('stats').innerHTML=[['💵 الدخل',inc],['🧾 المصاريف',exp],['💳 الديون والمخالفات',debts],['🎯 مدخرات الأهداف',goals]].map(([t,v])=>`<div class="stat"><span class="small">${t}</span><b>${fmt(v)}</b></div>`).join('');
+}
+const SECTIONS={
+ transactions:{title:'🧾 المصاريف والدخل',add:'+ إضافة حركة',type:true,date:true},
+ commitments:{title:'📌 الالتزامات الشهرية',add:'+ إضافة التزام',day:true,priority:true},
+ debts:{title:'💳 الديون',add:'+ إضافة دين',day:true,priority:true},
+ essentials:{title:'🛒 المستلزمات الشهرية',add:'+ إضافة مستلزم'},
+ goals:{title:'🎯 أهداف الادخار',add:'+ إضافة هدف',date:true,priority:true,saved:true,amountLabel:'مبلغ الهدف (ريال)'},
+ violations:{title:'🚗 المخالفات',add:'+ إضافة مخالفة',date:true,priority:true}
+};
+const sorted=list=>[...list].sort((a,b)=>(a.priority||999)-(b.priority||999));
+function renderSection(key){
+ const cfg=SECTIONS[key],el=document.getElementById('tab-'+key),list=cfg.priority?sorted(db[key]):db[key];
+ const total=db[key].reduce((s,x)=>s+ +x.amount,0);
+ el.innerHTML=`<h2>${cfg.title}</h2><p class="small">المجموع: <b>${fmt(total)}</b></p><button class="add" onclick="openForm('${key}')">${cfg.add}</button>`+
+ (list.length?list.map(x=>`<div class="item"><div><b>${key==='transactions'?(x.type==='income'?'💵 ':'🧾 '):''}${esc(x.title)}</b> ${x.priority?`<span class="badge">الأولوية ${x.priority}</span>`:''}<br><span class="small">${x.date?dateText(new Date(x.date+'T00:00:00')):''}${x.day?'يوم '+x.day+' من كل شهر':''}${x.note?' • '+esc(x.note):''}</span>${key==='goals'?`<br><span class="small">ادخرت ${fmt(x.saved||0)} من ${fmt(x.amount)}</span><progress max="${x.amount||1}" value="${x.saved||0}"></progress>`:''}</div><div style="text-align:left"><div class="amount">${fmt(x.amount)}</div><div class="actions"><button onclick="openForm('${key}','${x.id}')">تعديل</button> <button onclick="delItem('${key}','${x.id}')">حذف</button></div></div></div>`).join(''):'<div class="empty">لا شيء هنا بعد. اضغط زر الإضافة للبدء.</div>');
+}
+function renderAll(){renderHome();Object.keys(SECTIONS).forEach(renderSection)}
+let currentKey=null;
+window.openForm=(key,id)=>{
+ currentKey=key;const cfg=SECTIONS[key],x=db[key].find(i=>i.id===id)||{};
+ document.getElementById('formTitle').textContent=(id?'تعديل: ':'إضافة: ')+cfg.title;
+ document.getElementById('f-id').value=id||'';
+ document.getElementById('f-title').value=x.title||'';
+ document.getElementById('f-amount').value=x.amount??'';
+ document.getElementById('amountLabel').textContent=cfg.amountLabel||'المبلغ (ريال)';
+ document.getElementById('f-type').value=x.type||'expense';
+ document.getElementById('f-date').value=x.date||new Date().toISOString().slice(0,10);
+ document.getElementById('f-day').value=x.day||'';
+ document.getElementById('f-saved').value=x.saved||0;
+ document.getElementById('f-note').value=x.note||'';
+ document.getElementById('f-type-wrap').style.display=cfg.type?'':'none';
+ document.getElementById('date-wrap').style.display=cfg.date?'':'none';
+ document.getElementById('day-wrap').style.display=cfg.day?'':'none';
+ document.getElementById('saved-wrap').style.display=cfg.saved?'':'none';
+ document.getElementById('priority-wrap').style.display=cfg.priority?'':'none';
+ const sel=document.getElementById('f-priority');
+ sel.innerHTML='<option value="">بدون أولوية</option>'+Array.from({length:db[key].length+1},(_,i)=>`<option value="${i+1}">الأولوية ${i+1}</option>`).join('');
+ sel.value=x.priority||'';
+ document.getElementById('dlg').showModal();
+};
+window.delItem=(key,id)=>{if(confirm('حذف هذا البند؟')){db[key]=db[key].filter(x=>x.id!==id);save();renderAll()}};
+document.getElementById('cancelBtn').onclick=()=>document.getElementById('dlg').close();
+document.getElementById('form').addEventListener('submit',e=>{
+ e.preventDefault();const key=currentKey,cfg=SECTIONS[key],id=document.getElementById('f-id').value;
+ const item={id:id||Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+  title:document.getElementById('f-title').value.trim(),
+  amount:+document.getElementById('f-amount').value||0,
+  note:document.getElementById('f-note').value.trim()};
+ if(cfg.type)item.type=document.getElementById('f-type').value;
+ if(cfg.date)item.date=document.getElementById('f-date').value;
+ if(cfg.day)item.day=+document.getElementById('f-day').value||null;
+ if(cfg.saved)item.saved=+document.getElementById('f-saved').value||0;
+ if(cfg.priority){const p=+document.getElementById('f-priority').value||null;
+  if(p){db[key].filter(x=>x.id!==id&&x.priority>=p).forEach(x=>x.priority++)}
+  item.priority=p;}
+ if(id){const i=db[key].findIndex(x=>x.id===id);db[key][i]={...db[key][i],...item}}else db[key].push(item);
+ save();renderAll();document.getElementById('dlg').close();
+});
+document.getElementById('tabs').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));
+ document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id==='tab-'+b.dataset.tab));
+ window.scrollTo({top:0});
+});
+document.querySelectorAll('.expand').forEach(b=>b.onclick=()=>{
+ const p=document.getElementById(b.dataset.panel),open=p.classList.toggle('open');
+ b.textContent=open?'إغلاق ▴':'توسيع ▾';
+});
+document.getElementById('resetBtn').onclick=()=>{
+ if(confirm('تصفير كل البيانات؟ سيُحذف كل ما سجلته في هذا الجهاز ولا يمكن التراجع.')){
+  db=empty();save();renderAll();alert('تم تصفير كل البيانات ✅');
+ }};
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;
+ document.getElementById('installBtn').style.display='block';
+ document.getElementById('installHelp').style.display='none';});
+document.getElementById('installBtn').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;document.getElementById('installBtn').style.display='none'};
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
+setInterval(renderHome,60000);
+renderAll();
+</script>
+</body>
+</html>

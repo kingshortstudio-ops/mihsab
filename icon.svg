@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="شعار مِحساب">
+  <rect width="512" height="512" rx="112" fill="#064e3b"/>
+  <rect x="118" y="132" width="276" height="272" rx="40" fill="none" stroke="#ffffff" stroke-width="26"/>
+  <path d="M118 208h276" stroke="#d4af37" stroke-width="26"/>
+  <path d="M178 104v62M334 104v62" stroke="#d4af37" stroke-width="30" stroke-linecap="round"/>
+  <!-- حرف م هندسي: رأس دائري وساق نازلة -->
+  <circle cx="256" cy="286" r="52" fill="none" stroke="#ffffff" stroke-width="34"/>
+  <path d="M256 338v58" stroke="#ffffff" stroke-width="34" stroke-linecap="round"/>
+  <!-- علامة صح ذهبية داخل رأس الميم -->
+  <path d="M232 288l18 18 34-38" fill="none" stroke="#d4af37" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
