@@ -115,9 +115,28 @@ progress{width:100%;height:10px;accent-color:#065f46}
 .note-item h3{margin:0;font-size:1rem;overflow-wrap:anywhere}
 .note-item p{margin:7px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .note-del{flex:none;border:1px solid var(--border);background:var(--surface);color:var(--danger);border-radius:10px;min-width:44px;min-height:44px;font-weight:800}
-.toast{position:fixed;bottom:88px;right:50%;transform:translateX(50%) translateY(20px);background:#12312c;color:#fff;border:1px solid #2b6a5c;border-radius:14px;padding:12px 18px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:92vw;text-align:center;box-shadow:0 8px 24px #0003}
+.toast{position:fixed;bottom:148px;right:50%;transform:translateX(50%) translateY(20px);background:#12312c;color:#fff;border:1px solid #2b6a5c;border-radius:14px;padding:12px 18px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:92vw;text-align:center;box-shadow:0 8px 24px #0003}
 html[data-theme="dark"] .toast{background:#e7f2ee;color:#12312c;border-color:#d4af37}
 .toast.show{opacity:1;transform:translateX(50%) translateY(0)}
+.fab{position:fixed;bottom:calc(86px + env(safe-area-inset-bottom));inset-inline-end:max(14px,calc(50% - 366px));z-index:14;display:inline-flex;align-items:center;gap:7px;min-height:50px;padding:0 18px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:linear-gradient(135deg,#065f46,#047857);color:#fff;font-weight:900;font-size:.92rem;box-shadow:0 8px 22px rgba(6,78,59,.32);transition:transform .15s,box-shadow .15s}
+.fab:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(6,78,59,.38)}
+.fab:active{transform:scale(.97)}
+.fab svg{width:20px;height:20px;flex:none}
+html[data-theme="dark"] .fab{background:linear-gradient(135deg,#10b981,#059669);color:#04241a;border-color:rgba(255,255,255,.22);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#whatsNewDlg{width:min(92vw,460px);border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.wn-box{padding:20px}
+.wn-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.wn-head h2{margin:0;font-size:1.22rem;color:var(--brand)}
+.wn-ver{font-size:.74rem;font-weight:800;padding:3px 9px;border-radius:999px;background:#e6f4f1;color:#065f46;white-space:nowrap}
+html[data-theme="dark"] .wn-ver{background:#123c30;color:#6ee7b7}
+.wn-sub{margin:0 0 14px;color:var(--muted);font-size:.86rem}
+.wn-list{display:flex;flex-direction:column;gap:9px;margin:0 0 18px;padding:0;list-style:none}
+.wn-item{display:flex;align-items:flex-start;gap:10px;background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:11px 12px}
+.wn-ico{width:34px;height:34px;border-radius:10px;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center;font-size:1.05rem;flex:none}
+.wn-item b{display:block;font-size:.9rem;margin-bottom:2px}
+.wn-item span{display:block;font-size:.82rem;color:var(--muted);line-height:1.5}
+.wn-btn{width:100%;min-height:48px;border:0;border-radius:12px;background:#065f46;color:#fff;font-weight:900;font-size:.96rem;cursor:pointer}
+html[data-theme="dark"] .wn-btn{background:#10b981;color:#04241a}
 .confirm-box{padding:20px;line-height:1.7}.confirm-box h3{margin-top:0}
 @media(max-width:430px){.square{padding:10px;min-height:188px}.mini{font-size:.79rem}.mini b{font-size:.84rem}.summary{grid-template-columns:1fr 1fr 1fr;gap:6px}.summary .stat{padding:9px}.summary b{font-size:.9rem}.tabs button{font-size:.7rem}}
 @media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
@@ -238,6 +257,11 @@ html[data-theme="dark"] .toast{background:#e7f2ee;color:#12312c;border-color:#d4
  </button>
 </nav>
 
+<button id="fabAddTx" class="fab" type="button" aria-label="إضافة حركة مالية جديدة">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+ <span>حركة جديدة</span>
+</button>
+
 <dialog id="dlg" aria-labelledby="formTitle"><form id="form" method="dialog" novalidate>
 <h3 id="formTitle"></h3>
 <input type="hidden" id="f-id">
@@ -301,6 +325,17 @@ html[data-theme="dark"] .toast{background:#e7f2ee;color:#12312c;border-color:#d4
   <div id="infoContent"></div>
   <button type="button" class="info-close" id="infoClose">إغلاق</button>
  </article>
+</dialog>
+<dialog id="whatsNewDlg" aria-labelledby="wnTitle">
+ <div class="wn-box">
+  <div class="wn-head">
+   <h2 id="wnTitle"></h2>
+   <span class="wn-ver" id="wnVer"></span>
+  </div>
+  <p class="wn-sub" id="wnSub"></p>
+  <ul class="wn-list" id="wnList"></ul>
+  <button type="button" class="wn-btn" id="whatsNewClose">رائع، فهمت</button>
+ </div>
 </dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -836,9 +871,39 @@ document.getElementById('suggestForm').addEventListener('submit',e=>{
  window.open(suggestionUrl(type,title,details),'_blank','noopener');
  toast('فتحنا GitHub لإتمام الإرسال بضغط Submit');
 });
+document.getElementById('fabAddTx').onclick=()=>{closeMore();openForm('transactions')};
+/* التحديثات المهمة: غيّر رقم version فقط عند كل تحديث مهم لتظهر النافذة مرة واحدة للمستخدم */
+const APP_UPDATE={
+ version:'2.3',
+ title:'✨ جديد مِحساب',
+ subtitle:'تحديث مهم لتحسين السرعة وسهولة الاستخدام',
+ items:[
+  {icon:'➕',title:'زر «حركة جديدة» عائم',desc:'أضف أي مصروف أو دخل بضغطة واحدة من أي صفحة في التطبيق.'},
+  {icon:'🎨',title:'واجهة فنتك عصرية وشعار جديد',desc:'هيدر أخف وأوضح، وشريط تنقل سفلي عائم بأيقونات نظيفة.'},
+  {icon:'✅',title:'تم السداد والإيداع السريع',desc:'علّم الالتزامات والديون كمسددة، وأودِع في أهدافك بضغطة واحدة.'},
+  {icon:'🌙',title:'الوضع الداكن والنسخ الاحتياطي',desc:'تبديل فوري للوضع الداكن وتصدير/استيراد بياناتك محليًا بملف JSON.'}
+ ]
+};
+const SEEN_UPDATE_KEY='mihsab-seen-update';
+const whatsNewDlg=document.getElementById('whatsNewDlg');
+function markUpdateSeen(){try{localStorage.setItem(SEEN_UPDATE_KEY,APP_UPDATE.version)}catch(e){}}
+function closeWhatsNew(){markUpdateSeen();if(whatsNewDlg.open)whatsNewDlg.close()}
+document.getElementById('whatsNewClose').onclick=closeWhatsNew;
+whatsNewDlg.addEventListener('cancel',markUpdateSeen);
+whatsNewDlg.addEventListener('click',e=>{if(e.target===whatsNewDlg)closeWhatsNew()});
+function maybeShowWhatsNew(){
+ let seen='';try{seen=localStorage.getItem(SEEN_UPDATE_KEY)||''}catch(e){}
+ if(seen===APP_UPDATE.version)return;
+ document.getElementById('wnTitle').textContent=APP_UPDATE.title;
+ document.getElementById('wnVer').textContent='الإصدار '+APP_UPDATE.version;
+ document.getElementById('wnSub').textContent=APP_UPDATE.subtitle;
+ document.getElementById('wnList').innerHTML=APP_UPDATE.items.map(x=>`<li class="wn-item"><span class="wn-ico" aria-hidden="true">${x.icon}</span><div><b>${esc(x.title)}</b><span>${esc(x.desc)}</span></div></li>`).join('');
+ setTimeout(()=>{if(!document.querySelector('dialog[open]'))whatsNewDlg.showModal()},320);
+}
 renderNotes();
 setInterval(renderHome,60000);
 renderAll();
+maybeShowWhatsNew();
 </script>
 </body>
 </html>
