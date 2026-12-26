@@ -82,10 +82,11 @@ progress{width:100%;height:10px;accent-color:#065f46}
 .note-item h3{margin:0;font-size:1rem;overflow-wrap:anywhere}
 .note-item p{margin:7px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .note-del{flex:none;border:1px solid var(--border);background:var(--surface);color:var(--danger);border-radius:10px;min-width:44px;min-height:44px;font-weight:800}
-.toast{position:fixed;bottom:76px;right:50%;transform:translateX(50%) translateY(20px);background:#12312c;color:#fff;border-radius:999px;padding:12px 18px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:92vw;text-align:center;box-shadow:0 8px 24px #0003}
+.toast{position:fixed;bottom:76px;right:50%;transform:translateX(50%) translateY(20px);background:#12312c;color:#fff;border:1px solid #2b6a5c;border-radius:14px;padding:12px 18px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:92vw;text-align:center;box-shadow:0 8px 24px #0003}
+html[data-theme="dark"] .toast{background:#e7f2ee;color:#12312c;border-color:#d4af37}
 .toast.show{opacity:1;transform:translateX(50%) translateY(0)}
 .confirm-box{padding:20px;line-height:1.7}.confirm-box h3{margin-top:0}
-@media(max-width:430px){.square{padding:10px;min-height:188px}.mini{font-size:.79rem}.mini b{font-size:.84rem}header h1{font-size:1.35rem}.summary{grid-template-columns:1fr 1fr 1fr;gap:6px}.summary .stat{padding:9px}.summary b{font-size:.9rem}.tabs button{font-size:.62rem}}
+@media(max-width:430px){.square{padding:10px;min-height:188px}.mini{font-size:.79rem}.mini b{font-size:.84rem}header h1{font-size:1.35rem}.summary{grid-template-columns:1fr 1fr 1fr;gap:6px}.summary .stat{padding:9px}.summary b{font-size:.9rem}.tabs button{font-size:.68rem}}
 @media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -142,7 +143,7 @@ progress{width:100%;height:10px;accent-color:#065f46}
 </main>
 
 <nav class="tabs" id="tabs" role="tablist" aria-label="أقسام مِحساب">
-<button id="tabbtn-home" data-tab="home" class="active" type="button" role="tab" aria-selected="true" aria-controls="tab-home"><span class="ico">🏠</span>نظرة عامة</button>
+<button id="tabbtn-home" data-tab="home" class="active" type="button" role="tab" aria-selected="true" aria-controls="tab-home"><span class="ico">🏠</span>الرئيسية</button>
 <button id="tabbtn-transactions" data-tab="transactions" type="button" role="tab" aria-selected="false" aria-controls="tab-transactions"><span class="ico">🧾</span>الحركات</button>
 <button id="tabbtn-commitments" data-tab="commitments" type="button" role="tab" aria-selected="false" aria-controls="tab-commitments"><span class="ico">📌</span>الالتزامات</button>
 <button id="tabbtn-debts" data-tab="debts" type="button" role="tab" aria-selected="false" aria-controls="tab-debts"><span class="ico">💳</span>الديون</button>
