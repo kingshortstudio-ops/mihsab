@@ -232,6 +232,30 @@ html[data-theme="dark"] .b-wants{--b-accent:#f59e0b;--b-pill-bg:#4a3510;--b-pill
  .tabs button{font-size:.7rem}
 }
 .confirm-box{padding:20px;line-height:1.7}.confirm-box h3{margin-top:0}
+/* Smart Bank SMS Reader & Auto-Tracking Modal */
+#smsDlg{width:min(94vw,520px);max-height:88vh;border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.sms-tabs{display:flex;gap:6px;margin:10px 0 12px;background:var(--surface2);padding:4px;border-radius:12px;border:1px solid var(--border)}
+.sms-tabs button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-weight:800;font-size:.82rem;padding:6px 8px}
+.sms-tabs button.active{background:var(--surface);color:var(--brand);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.sms-pane{display:none}.sms-pane.active{display:block}
+.sms-tools{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.sms-tools button{min-height:38px;padding:6px 11px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:.8rem;font-weight:800}
+.sms-prev-list{display:flex;flex-direction:column;gap:7px;margin:10px 0}
+.sms-prev-item{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:9px 11px}
+.sms-prev-item .meta{min-width:0;flex:1}
+.sms-prev-item b{display:block;font-size:.88rem;overflow-wrap:anywhere}
+.sms-prev-item span{font-size:.76rem;color:var(--muted)}
+.sms-prev-item .rm{min-width:34px;min-height:34px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--danger);font-weight:800}
+.auto-card{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:10px}
+.auto-card h4{margin:0 0 6px;font-size:.9rem;color:var(--brand);display:flex;align-items:center;gap:6px}
+.auto-card ol{margin:0 0 8px;padding-right:18px;font-size:.8rem;line-height:1.7;color:var(--muted)}
+.auto-card li b{color:var(--text)}
+.url-copy{display:flex;gap:6px;align-items:center}
+.url-copy code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;padding:8px 10px;border-radius:9px;background:var(--surface);border:1px solid var(--border);font-size:.74rem;direction:ltr;text-align:left;color:var(--text)}
+.url-copy button{flex:none;min-height:38px;padding:6px 12px;border:0;border-radius:9px;background:#065f46;color:#fff;font-size:.78rem;font-weight:800}
+html[data-theme="dark"] .url-copy button{background:#10b981;color:#04241a}
+.tx-add-row{display:grid;grid-template-columns:1fr auto;gap:8px}
+.sms-quick-btn{min-height:48px;padding:0 13px;border:1px solid var(--brand);border-radius:12px;background:var(--surface);color:var(--brand);font-weight:800;font-size:.85rem;white-space:nowrap}
 @media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -441,6 +465,70 @@ html[data-theme="dark"] .b-wants{--b-accent:#f59e0b;--b-pill-bg:#4a3510;--b-pill
    <div class="form-actions"><button type="button" class="cancel" id="notesClose">إغلاق</button><button class="save" type="submit">+ إضافة ملاحظة</button></div>
   </form>
   <div id="notesList"></div>
+ </div>
+</dialog>
+
+<dialog id="smsDlg" aria-labelledby="smsTitle">
+ <div class="dialog-box">
+  <h2 id="smsTitle">⚡ قارئ رسائل البنك والتلقائي</h2>
+  <p class="small">سجّل مصاريفك بدون كتابة: الصق رسالة البنك (أو عدة رسائل معًا)، أو فعّل التسجيل التلقائي لحظة السحب عبر اختصارات الجوال. التحليل يتم <b>محليًا في جهازك فقط</b>.</p>
+  <div class="sms-tabs" role="tablist" aria-label="طرق التسجيل السريع">
+   <button type="button" class="active" data-smstab="paste" role="tab" aria-selected="true">📋 لصق رسالة بنك</button>
+   <button type="button" data-smstab="auto" role="tab" aria-selected="false">🤖 التسجيل التلقائي</button>
+  </div>
+  <div id="smsPane-paste" class="sms-pane active">
+   <div class="sms-tools">
+    <button type="button" id="smsPasteBtn">📋 لصق من الحافظة</button>
+    <button type="button" id="smsSampleBtn">✨ تجربة مثال</button>
+    <button type="button" id="smsClearBtn">مسح</button>
+   </div>
+   <label for="smsInput" style="margin-top:4px">نص رسالة البنك (يدعم الراجحي، الأهلي، الإنماء، الرياض، الأول، STC Bank وغيرها)</label>
+   <textarea id="smsInput" rows="4" placeholder="الصق رسالة واحدة أو عدة رسائل مفصولة بسطر فارغ...&#10;مثال: شراء عبر مدى بمبلغ 24.50 SAR لدى STARBUCKS"></textarea>
+   <div id="smsPreview" class="sms-prev-list"></div>
+   <div class="form-actions">
+    <button type="button" class="cancel" id="smsClose">إغلاق</button>
+    <button type="button" class="save" id="smsSaveBtn" disabled>حفظ العمليات</button>
+   </div>
+  </div>
+  <div id="smsPane-auto" class="sms-pane">
+   <div class="auto-card">
+    <h4>🍎 آيفون — تلقائي مع Apple Pay (الأسرع والأدق)</h4>
+    <ol>
+     <li>افتح تطبيق <b>الاختصارات (Shortcuts)</b> ← <b>التحكم التلقائي</b> ← <b>+</b> ← اختر <b>المعاملة (Transaction)</b> وحدد بطاقاتك ثم <b>تشغيل فوري</b>.</li>
+     <li>أضف إجراء <b>نص (Text)</b> والصق الرابط أدناه، ثم استبدل <code>AMOUNT</code> بمتغير <b>المبلغ</b> و<code>MERCHANT</code> بمتغير <b>التاجر</b>.</li>
+     <li>أضف إجراء <b>فتح عنوان URL</b> لتمرير النص إلى مِحساب وسيسجل العملية فورًا!</li>
+    </ol>
+    <div class="url-copy">
+     <code id="urlApplePay">https://kingshortstudio-ops.github.io/mihsab/?auto=1&amp;amount=AMOUNT&amp;title=MERCHANT</code>
+     <button type="button" data-copy-el="urlApplePay">نسخ</button>
+    </div>
+   </div>
+   <div class="auto-card">
+    <h4>💬 آيفون — تلقائي من رسائل البنك SMS</h4>
+    <ol>
+     <li>من <b>الاختصارات</b> ← <b>التحكم التلقائي</b> ← <b>+</b> ← اختر <b>رسالة (Message)</b> واكتب كلمة تحتوي «<b>شراء</b>» أو «<b>مدى</b>» (أو اسم البنك).</li>
+     <li>أضف إجراء <b>ترميز URL (URL Encode)</b> على <b>إدخال الاختصار</b> (محتوى الرسالة).</li>
+     <li>أضف إجراء <b>فتح عنوان URL</b> بالرابط أدناه متبوعًا بـ <b>النص المرمّز</b>، وسيقرأ مِحساب الرسالة تلقائيًا!</li>
+    </ol>
+    <div class="url-copy">
+     <code id="urlSms">https://kingshortstudio-ops.github.io/mihsab/?sms=</code>
+     <button type="button" data-copy-el="urlSms">نسخ</button>
+    </div>
+   </div>
+   <div class="auto-card">
+    <h4>🤖 أندرويد — تلقائي عبر MacroDroid</h4>
+    <ol>
+     <li>ثبّت <b>MacroDroid</b> ← أنشئ Macro جديد ← <b>Trigger: SMS Received</b> (أو إشعار تطبيق البنك).</li>
+     <li>أضف <b>Action: Open Website</b> والصق الرابط أدناه.</li>
+     <li>عند كل سحب، يُفتح مِحساب تلقائيًا ويقرأ المبلغ والمتجر ويسجّلها مع منع التكرار.</li>
+    </ol>
+    <div class="url-copy">
+     <code id="urlAndroid">https://kingshortstudio-ops.github.io/mihsab/?sms=[sms_message]</code>
+     <button type="button" data-copy-el="urlAndroid">نسخ</button>
+    </div>
+   </div>
+   <button type="button" class="info-close" id="smsCloseAuto" style="margin-top:6px">إغلاق</button>
+  </div>
  </div>
 </dialog>
 
@@ -924,7 +1012,10 @@ function renderSection(key){
  }else if(key==='goals'){
   header=`<p class="small">إجمالي الأهداف: <b>${fmt(sum(db.goals))}</b> • المدخر: <b>${fmt(sum(db.goals,x=>+x.saved||0))}</b></p>`;
  }
- el.innerHTML=`<h2>${cfg.title}</h2>${header}<button class="add" type="button" onclick="openForm('${key}')">${cfg.add}</button>`+
+ const addBar=key==='transactions'
+  ?`<div class="tx-add-row"><button class="add" type="button" onclick="openForm('${key}')">${cfg.add}</button><button class="sms-quick-btn" type="button" onclick="openSmsModal()">⚡ رسالة بنكية</button></div>`
+  :`<button class="add" type="button" onclick="openForm('${key}')">${cfg.add}</button>`;
+ el.innerHTML=`<h2>${cfg.title}</h2>${header}${addBar}`+
  (list.length?list.map(x=>{
   const isTx=key==='transactions',sign=isTx?(x.type==='income'?'+ ':'− '):'',cls=isTx?(x.type==='income'?'income':'expense'):'';
   return `<div class="item${x.paid?' paid':''}"><div class="item-main"><b>${isTx?(x.type==='income'?'💵 ':'🧾 '):''}${esc(x.title)}</b> ${x.priority?`<span class="badge">الأولوية ${x.priority}</span>`:''} ${x.paid?'<span class="badge paid-badge">تم السداد ✓</span>':''}<br><span class="small">${x.date?dateText(new Date(x.date+'T00:00:00')):''}${x.day?'يوم '+x.day+' من كل شهر':''}${x.note?' • '+esc(x.note):''}</span>${key==='goals'?`<br><span class="small">ادخرت ${fmt(x.saved||0)} من ${fmt(x.amount)}</span><progress max="${x.amount||1}" value="${Math.min(x.saved||0,x.amount||0)}"></progress>`:''}</div><div class="item-side"><div class="amount ${cls}">${sign}${fmt(x.amount)}</div><div class="actions">${cfg.paid?`<button type="button" onclick="togglePaid('${key}','${x.id}')">${x.paid?'↩ تراجع':'✓ تم السداد'}</button>`:''}${key==='goals'?`<button type="button" onclick="openDeposit('${x.id}')">+ إيداع</button>`:''}<button type="button" onclick="openForm('${key}','${x.id}')">تعديل</button><button type="button" onclick="delItem('${key}','${x.id}')">حذف</button></div></div></div>`;
@@ -1249,15 +1340,217 @@ if(budgetGuideBtn){
   budgetGuideBtn.setAttribute('aria-expanded',open?'true':'false');
  };
 }
+/* ⚡ قارئ رسائل البنوك السعودية والتسجيل التلقائي (محلي 100%) */
+function normalizeDigits(s){
+ return String(s??'')
+  .replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,'')
+  .replace(/[٠-٩]/g,d=>'0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)])
+  .replace(/[۰-۹]/g,d=>'0123456789'['۰۱۲۳۴۵۶۷۸۹'.indexOf(d)])
+  .replace(/٫/g,'.').replace(/٬/g,',');
+}
+function cleanNum(s){
+ const n=parseFloat(normalizeDigits(s).replace(/[^\d.]/g,''));
+ return isFinite(n)&&n>0&&n<=MAX_AMOUNT?Math.round(n*100)/100:0;
+}
+function extractSmsDate(txt){
+ const t=normalizeDigits(txt);
+ let m=t.match(/\b(20\d{2})[-\/](\d{1,2})[-\/](\d{1,2})\b/);
+ if(m){const d=`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;if(!isNaN(new Date(d+'T00:00:00')))return d}
+ m=t.match(/\b(\d{1,2})[-\/](\d{1,2})[-\/](20\d{2})\b/);
+ if(m){const d=`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;if(!isNaN(new Date(d+'T00:00:00')))return d}
+ return new Date().toISOString().slice(0,10);
+}
+function parseBankSms(raw){
+ const full=normalizeDigits(raw).trim();
+ if(!full||full.length<4)return null;
+ // استبعاد جزء الرصيد المتبقي حتى لا يُقرأ كمبلغ العملية
+ const noBal=full.replace(/(?:الرصيد(?:\s+المتاح)?|المتبقي|balance|avail(?:able)?\s*bal(?:ance)?)[\s:]*[^\n]*/gi,' ');
+ const isIncome=/(?:إيداع|ايداع|حوالة\s*(?:محلية\s*)?واردة|وارد(?:ة)?(?:\s|$)|راتب|استرداد|مرتجع|كاش\s*باك|deposit|credited|credit\b|refund|salary|received)/i.test(noBal)
+  && !/(?:شراء|سحب|خصم|حوالة\s*صادرة|دفع|سداد|purchase|debit|pos\b)/i.test(noBal.slice(0,60));
+ const type=isIncome?'income':'expense';
+
+ // استخراج المبلغ بدقة
+ let amount=0;
+ const amtPatterns=[
+  /(?:المبلغ|مبلغ|بمبلغ|بقيمة|قيمة|amount|purchase\s+of|spent|paid)\s*:?\s*(?:SAR|SR|ريال|ر\.س)?\s*([\d,]+(?:\.\d{1,2})?)/i,
+  /(?:SAR|SR|ريال|ر\.س)\s*:?\s*([\d,]+(?:\.\d{1,2})?)/i,
+  /([\d,]+(?:\.\d{1,2})?)\s*(?:SAR|SR|ريال|ر\.س)/i,
+  /(?:بـ|ب\s)\s*([\d,]+(?:\.\d{1,2})?)/i
+ ];
+ for(const rx of amtPatterns){
+  const m=noBal.match(rx);
+  if(m){const val=parseFloat(m[1].replace(/,/g,''));if(isFinite(val)&&val>0&&val<=MAX_AMOUNT){amount=Math.round(val*100)/100;break}}
+ }
+ if(!amount)return null;
+
+ // استخراج اسم المتجر أو الجهة
+ let title='';
+ const merchPatterns=[
+  /(?:لدى|المتجر|التاجر|من\s+متجر|لصالح|المستفيد|merchant)\s*:?\s*([^\n،,•|]{2,48})/i,
+  /(?:^|\s)(?:في|\bat\b)\s*:?\s*([^\n،,•|]{2,48})/i,
+  /(?:^|\s)(?:من|\bfrom\b)\s*:?\s*([^\n،,•|]{2,48})/i
+ ];
+ for(const rx of merchPatterns){
+  const m=noBal.match(rx);
+  if(m){
+   let c=m[1].replace(/(?:بطاقة|حساب|مدى|بتاريخ|تاريخ|الوقت|وقت|في\s+\d|عبر|بواسطة|via|card|on\s+\d|using|mada|\*\d{3,4}).*$/i,'').replace(/^[:\-\s]+|[:\-\s\.]+$/g,'').trim();
+   if(c.length>=2&&!/^\d{2,4}[-\/]\d{1,2}/.test(c)&&!/^(?:نقطة بيع|نقاط البيع|انترنت|الإنترنت|حسابك|محفظتك|بطاقتك|التطبيق|الصراف)$/i.test(c)){
+    title=c.slice(0,80);break;
+   }
+  }
+ }
+ if(!title){
+  if(isIncome){
+   title=/راتب|salary/i.test(noBal)?'راتب':(/استرداد|مرتجع|refund/i.test(noBal)?'استرداد مبلغ':'حوالة واردة / إيداع');
+  }else if(/سداد|فاتورة|bill/i.test(noBal))title='سداد فاتورة';
+  else if(/سحب\s*نقدي|atm|صراف/i.test(noBal))title='سحب نقدي';
+  else if(/حوالة|transfer/i.test(noBal))title='حوالة صادرة';
+  else if(/ابل\s*باي|apple\s*pay/i.test(noBal))title='شراء Apple Pay';
+  else title='عملية شراء مدى';
+ }
+ return {type,amount,title,date:extractSmsDate(full),note:'رسالة بنكية'};
+}
+function parseBankBatch(text){
+ const cleaned=normalizeDigits(text).trim();
+ if(!cleaned)return [];
+ // تقسيم على سطر فارغ أولًا (يحافظ على رسائل الراجحي/الإنماء متعددة الأسطر)
+ const blocks=cleaned.split(/\n\s*\n+/).map(b=>b.trim()).filter(Boolean);
+ const out=[];
+ for(const block of blocks){
+  const lines=block.split(/\n/).map(l=>l.trim()).filter(Boolean);
+  if(lines.length>1){
+   const perLine=lines.map(parseBankSms).filter(Boolean);
+   // إذا كانت أغلب الأسطر رسائل مستقلة (كل سطر فيه مبلغ) نأخذها كعمليات منفصلة
+   if(perLine.length>=2){out.push(...perLine);continue}
+  }
+  const single=parseBankSms(block);
+  if(single)out.push(single);
+ }
+ return out;
+}
+function isRecentDuplicate(tx){
+ const now=Date.now();
+ return db.transactions.some(x=>
+  x.type===tx.type && Math.abs((+x.amount||0)-tx.amount)<0.005 &&
+  x.title===tx.title && x.date===tx.date &&
+  x.autoTs && (now-x.autoTs)<120000
+ );
+}
+const smsDlg=document.getElementById('smsDlg');
+const smsInput=document.getElementById('smsInput');
+const smsPreview=document.getElementById('smsPreview');
+const smsSaveBtn=document.getElementById('smsSaveBtn');
+let smsParsed=[];
+function renderSmsPreview(){
+ if(!smsParsed.length){
+  smsPreview.innerHTML=smsInput.value.trim()?'<div class="small" style="color:var(--danger)">لم يتم العثور على مبلغ واضح في النص — تأكد من وجود رقم المبلغ مع العملة (ريال أو SAR).</div>':'';
+  smsSaveBtn.disabled=true;
+  smsSaveBtn.textContent='حفظ العمليات';
+  return;
+ }
+ smsSaveBtn.disabled=false;
+ smsSaveBtn.textContent=smsParsed.length===1?'✅ حفظ العملية في الحركات':'✅ حفظ '+smsParsed.length+' عمليات في الحركات';
+ smsPreview.innerHTML=smsParsed.map((tx,i)=>`
+  <div class="sms-prev-item">
+   <div class="meta">
+    <b>${tx.type==='income'?'💵 ':'🧾 '}${esc(tx.title)}</b>
+    <span>${tx.type==='income'?'دخل':'مصروف'} • ${tx.date}</span>
+   </div>
+   <span class="amount ${tx.type==='income'?'income':'expense'}">${tx.type==='income'?'+ ':'− '}${fmt(tx.amount)}</span>
+   <button type="button" class="rm" data-sms-rm="${i}" aria-label="إزالة">✕</button>
+  </div>`).join('');
+}
+function refreshSmsParse(){smsParsed=parseBankBatch(smsInput.value);renderSmsPreview()}
+window.openSmsModal=(tab='paste',prefill='')=>{
+ document.querySelectorAll('.sms-tabs button').forEach(b=>{
+  const on=b.dataset.smstab===tab;
+  b.classList.toggle('active',on);b.setAttribute('aria-selected',on?'true':'false');
+ });
+ document.querySelectorAll('.sms-pane').forEach(p=>p.classList.toggle('active',p.id==='smsPane-'+tab));
+ if(prefill!==undefined&&prefill!==''){smsInput.value=prefill}
+ refreshSmsParse();
+ if(!smsDlg.open)smsDlg.showModal();
+ if(tab==='paste')setTimeout(()=>smsInput.focus(),50);
+};
+document.getElementById('smsOpen').onclick=()=>openSmsModal('paste');
+document.getElementById('smsClose').onclick=()=>smsDlg.close();
+document.getElementById('smsCloseAuto').onclick=()=>smsDlg.close();
+smsDlg.addEventListener('click',e=>{if(e.target===smsDlg)smsDlg.close()});
+document.querySelectorAll('.sms-tabs button').forEach(b=>b.onclick=()=>openSmsModal(b.dataset.smstab));
+smsInput.addEventListener('input',refreshSmsParse);
+smsPreview.addEventListener('click',e=>{
+ const rm=e.target.closest('[data-sms-rm]');if(!rm)return;
+ smsParsed.splice(+rm.dataset.smsRm,1);renderSmsPreview();
+});
+document.getElementById('smsPasteBtn').onclick=async()=>{
+ try{const t=await navigator.clipboard.readText();if(t){smsInput.value=t;refreshSmsParse();toast('تم اللصق والتحليل ⚡')}else toast('الحافظة فارغة')}
+ catch(e){smsInput.focus();toast('اضغط مطولًا داخل المربع واختر «لصق»')}
+};
+document.getElementById('smsSampleBtn').onclick=()=>{
+ smsInput.value='شراء عبر نقطة بيع\nبطاقة: 4321\nمبلغ: SAR 24.50\nلدى: STARBUCKS\nالرصيد: 2,450.00 SAR\n\nشراء عبر مدى بمبلغ 85 ريال في بنده';
+ refreshSmsParse();
+};
+document.getElementById('smsClearBtn').onclick=()=>{smsInput.value='';refreshSmsParse()};
+smsSaveBtn.onclick=()=>{
+ if(!smsParsed.length)return;
+ const now=Date.now();
+ smsParsed.forEach(tx=>{
+  db.transactions.push({id:now.toString(36)+Math.random().toString(36).slice(2,6),title:tx.title,amount:tx.amount,type:tx.type,date:tx.date,note:tx.note,autoTs:now});
+ });
+ const count=smsParsed.length;
+ save();renderAll();
+ smsInput.value='';smsParsed=[];renderSmsPreview();
+ smsDlg.close();
+ toast(count===1?'تم تسجيل الحركة بنجاح ⚡':'تم تسجيل '+count+' حركات بنجاح ⚡');
+};
+document.querySelectorAll('[data-copy-el]').forEach(btn=>btn.onclick=async()=>{
+ const el=document.getElementById(btn.dataset.copyEl);if(!el)return;
+ try{await navigator.clipboard.writeText(el.textContent.trim());toast('تم نسخ الرابط ✅')}
+ catch(e){toast('انسخ الرابط يدويًا من المربع')}
+});
+
+function handleIncomingUrl(){
+ const q=new URLSearchParams(location.search);
+ const smsParam=q.get('sms');
+ const autoParam=q.get('auto');
+ if(!smsParam && !autoParam)return false;
+ let tx=null;
+ if(smsParam){
+  tx=parseBankSms(smsParam);
+  if(!tx){
+   history.replaceState({},'',location.pathname);
+   openSmsModal('paste',smsParam);
+   toast('لم يُحدد المبلغ تلقائيًا — راجعه هنا');
+   return true;
+  }
+ }else if(autoParam){
+  const amount=cleanNum(q.get('amount')||'');
+  const rawTitle=(q.get('title')||q.get('merchant')||'').trim();
+  const type=q.get('type')==='income'?'income':'expense';
+  if(amount>0){
+   tx={type,amount,title:(rawTitle||'عملية Apple Pay').slice(0,120),date:extractSmsDate(q.get('date')||''),note:'تسجيل تلقائي'};
+  }
+ }
+ history.replaceState({},'',location.pathname);
+ if(tx){
+  if(isRecentDuplicate(tx)){toast('تم تجاهل العملية لأنها مسجّلة للتو');return true}
+  const now=Date.now();
+  db.transactions.push({id:now.toString(36)+Math.random().toString(36).slice(2,6),title:tx.title,amount:tx.amount,type:tx.type,date:tx.date,note:tx.note,autoTs:now});
+  save();renderAll();
+  toast('⚡ تم التسجيل تلقائيًا: '+fmt(tx.amount)+' — '+tx.title);
+  return true;
+ }
+ return false;
+}
 /* التحديثات المهمة: غيّر رقم version فقط عند كل تحديث مهم لتظهر النافذة مرة واحدة للمستخدم */
 const APP_UPDATE={
- version:'2.5',
+ version:'2.6',
  title:'✨ جديد مِحساب',
- subtitle:'تحديث بطاقة «كيف تقسّم راتبك؟» بتقسيم مفصّل ومتكامل',
+ subtitle:'قارئ رسائل البنوك السعودية والتسجيل التلقائي لحظة السحب!',
  items:[
-  {icon:'📊',title:'تقسيم الراتب المفصّل (6 بنود)',desc:'50% أساسيات، 25% كماليات، 10% استثمار، 5% ادخار، 5% صندوق طوارئ (مع حساب هدف 6 أشهر تلقائيًا)، و5% صدقة، مع إمكانية التبديل لقاعدة 50/30/20.'},
-  {icon:'👴',title:'تحديث موعد التقاعد والتأمينات',desc:'تقديم موعد صرف معاشات التقاعد والتأمينات تلقائيًا إلى يوم الخميس إذا وافق أول الشهر جمعة أو سبت.'},
-  {icon:'➕',title:'زر «حركة جديدة» عائم',desc:'أضف أي مصروف أو دخل بضغطة واحدة من أي صفحة في التطبيق.'}
+  {icon:'⚡',title:'قارئ رسائل البنك والتسجيل التلقائي',desc:'اضغط أيقونة البرق ⚡ بالأعلى للصق رسالة البنك (أو عدة رسائل معًا) أو ربط Apple Pay ورسائل SMS لتسجيل المصاريف تلقائيًا بدون كتابة.'},
+  {icon:'📊',title:'بطاقة تقسيم الراتب (6 بنود)',desc:'تقسيم ذكي 50/25/10/5/5/5 مع رسم دائري وحساب هدف صندوق الطوارئ تلقائيًا.'},
+  {icon:'🇸🇦',title:'تقديم مواعيد الصرف للخميس تلقائيًا',desc:'إذا وافق أي موعد صرف يوم الجمعة يتقدّم تلقائيًا ليصبح الخميس.'}
  ]
 };
 const SEEN_UPDATE_KEY='mihsab-seen-update';
@@ -1279,7 +1572,8 @@ function maybeShowWhatsNew(){
 renderNotes();
 setInterval(renderHome,60000);
 renderAll();
-maybeShowWhatsNew();
+const handledAuto=handleIncomingUrl();
+if(!handledAuto)maybeShowWhatsNew();
 </script>
 </body>
 </html>
