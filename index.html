@@ -256,6 +256,12 @@ html[data-theme="dark"] .b-wants{--b-accent:#f59e0b;--b-pill-bg:#4a3510;--b-pill
 html[data-theme="dark"] .url-copy button{background:#10b981;color:#04241a}
 .tx-add-row{display:grid;grid-template-columns:1fr auto;gap:8px}
 .sms-quick-btn{min-height:48px;padding:0 13px;border:1px solid var(--brand);border-radius:12px;background:var(--surface);color:var(--brand);font-weight:800;font-size:.85rem;white-space:nowrap}
+#bulkDlg{width:min(94vw,520px);max-height:88vh;border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.bulk-row{display:flex;align-items:center;gap:8px;margin-top:8px}
+.bulk-row label{margin:0;white-space:nowrap;font-size:.82rem}
+.bulk-row input{min-height:40px;padding:7px 10px;font-size:.86rem}
+.bulk-amt{width:92px!important;min-height:36px!important;padding:5px 8px!important;font-size:.84rem;text-align:center;flex:none}
+.bulk-sum{font-size:.82rem;color:var(--muted);margin:6px 0 2px;font-weight:700}
 @media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -531,6 +537,30 @@ html[data-theme="dark"] .url-copy button{background:#10b981;color:#04241a}
     </div>
    </div>
    <button type="button" class="info-close" id="smsCloseAuto" style="margin-top:6px">إغلاق</button>
+  </div>
+ </div>
+</dialog>
+
+<dialog id="bulkDlg" aria-labelledby="bulkTitle">
+ <div class="dialog-box">
+  <h2 id="bulkTitle">📋 إضافة قائمة دفعة واحدة</h2>
+  <p class="small">الصق قائمتك النصية (بند في كل سطر، مع السعر أو بدونه) وسأفصلها وأضيفها لك دفعة واحدة.</p>
+  <div class="sms-tools">
+   <button type="button" id="bulkPasteBtn">📋 لصق من الحافظة</button>
+   <button type="button" id="bulkSampleBtn">✨ تجربة مثال</button>
+   <button type="button" id="bulkClearBtn">مسح</button>
+  </div>
+  <label for="bulkInput" style="margin-top:4px">القائمة النصية (مثال: رز 120 — أو بند بدون سعر مثل: خبز)</label>
+  <textarea id="bulkInput" rows="5" placeholder="رز 120&#10;زيت 45 ريال&#10;حليب - 60&#10;مناديل: 35&#10;خبز"></textarea>
+  <div class="bulk-row">
+   <label for="bulkDay">يوم الاستحقاق للكل (اختياري):</label>
+   <input id="bulkDay" type="number" min="1" max="31" step="1" inputmode="numeric" placeholder="مثال: 1 أو 27">
+  </div>
+  <div id="bulkSum" class="bulk-sum"></div>
+  <div id="bulkPreview" class="sms-prev-list"></div>
+  <div class="form-actions">
+   <button type="button" class="cancel" id="bulkClose">إغلاق</button>
+   <button type="button" class="save" id="bulkSaveBtn" disabled>إضافة القائمة</button>
   </div>
  </div>
 </dialog>
@@ -1017,7 +1047,9 @@ function renderSection(key){
  }
  const addBar=key==='transactions'
   ?`<div class="tx-add-row"><button class="add" type="button" onclick="openForm('${key}')">${cfg.add}</button><button class="sms-quick-btn" type="button" onclick="openSmsModal()">⚡ رسالة بنكية</button></div>`
-  :`<button class="add" type="button" onclick="openForm('${key}')">${cfg.add}</button>`;
+  :(['essentials','commitments','debts'].includes(key)
+   ?`<div class="tx-add-row"><button class="add" type="button" onclick="openForm('${key}')">${cfg.add}</button><button class="sms-quick-btn" type="button" onclick="openBulkModal('${key}')">📋 لصق قائمة</button></div>`
+   :`<button class="add" type="button" onclick="openForm('${key}')">${cfg.add}</button>`);
  el.innerHTML=`<h2>${cfg.title}</h2>${header}${addBar}`+
  (list.length?list.map(x=>{
   const isTx=key==='transactions',sign=isTx?(x.type==='income'?'+ ':'− '):'',cls=isTx?(x.type==='income'?'income':'expense'):'';
@@ -1193,7 +1225,8 @@ function sanitizeImported(raw){
    if(!x||typeof x!=='object')throw new Error('bad');
    const title=String(x.title??'').trim();
    const amount=+x.amount;
-   if(!title||!isFinite(amount)||amount<=0||amount>MAX_AMOUNT)throw new Error('bad');
+   const minAmt=k==='essentials'?0:0.0001;
+   if(!title||!isFinite(amount)||amount<minAmt||amount>MAX_AMOUNT)throw new Error('bad');
    const item={id:String(x.id||Date.now().toString(36)+Math.random().toString(36).slice(2,8)),title:title.slice(0,120),amount:Math.round(amount*100)/100,note:String(x.note??'').slice(0,300)};
    if(k==='transactions')item.type=x.type==='income'?'income':'expense';
    if(x.date&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&!isNaN(new Date(x.date+'T00:00:00')))item.date=x.date;
@@ -1545,6 +1578,124 @@ function handleIncomingUrl(){
  }
  return false;
 }
+/* 📋 استيراد قائمة نصية دفعة واحدة (للمستلزمات والالتزامات والديون) */
+function parseBulkLine(raw){
+ let line=normalizeDigits(raw).trim();
+ if(!line)return null;
+ // إزالة الترقيم والنقاط والرموز في بداية السطر (مثل 1- أو 2. أو • أو -)
+ line=line.replace(/^[\s•●▪◦\-–—*✓✔✅📌🛒💳]+/,'').replace(/^\d{1,2}[\)\.\-،:]+\s*(?=\S)/,'').trim();
+ if(!line)return null;
+ // استبعاد رموز العملة الزائدة بعد التقاط الرقم
+ let amount=0,title=line;
+ // نمط 1: النص ثم المبلغ في النهاية (مثل: رز 120 أو زيت - 45 ريال أو مناديل: 35.5 SAR)
+ let m=line.match(/^(.+?)[\s:=\-–—]+([\d,]+(?:\.\d{1,2})?)\s*(?:ريال|ر\.س|SAR|SR)?\s*$/i);
+ if(m){
+  const v=parseFloat(m[2].replace(/,/g,''));
+  if(isFinite(v)&&v>=0&&v<=MAX_AMOUNT){title=m[1];amount=Math.round(v*100)/100}
+ }else{
+  // نمط 2: المبلغ في البداية ثم النص (مثل: 120 ريال رز أو 45 زيت)
+  m=line.match(/^([\d,]+(?:\.\d{1,2})?)\s*(?:ريال|ر\.س|SAR|SR)?[\s:=\-–—]+(.+)$/i);
+  if(m){
+   const v=parseFloat(m[1].replace(/,/g,''));
+   if(isFinite(v)&&v>=0&&v<=MAX_AMOUNT){title=m[2];amount=Math.round(v*100)/100}
+  }
+ }
+ title=title.replace(/[\s:=\-–—]+$/,'').replace(/^[\s:=\-–—]+/,'').trim();
+ if(!title||/^\d+(?:\.\d+)?$/.test(title))return null;
+ return {title:title.slice(0,120),amount};
+}
+function parseBulkList(text){
+ const norm=normalizeDigits(text).trim();
+ if(!norm)return [];
+ let rawLines=norm.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+ // إذا كانت القائمة كلها في سطر واحد مفصولة بفاصلة عربية «،»
+ if(rawLines.length===1 && rawLines[0].includes('،')){
+  rawLines=rawLines[0].split('،').map(l=>l.trim()).filter(Boolean);
+ }
+ return rawLines.map(parseBulkLine).filter(Boolean);
+}
+const bulkDlg=document.getElementById('bulkDlg');
+const bulkInput=document.getElementById('bulkInput');
+const bulkDay=document.getElementById('bulkDay');
+const bulkPreview=document.getElementById('bulkPreview');
+const bulkSum=document.getElementById('bulkSum');
+const bulkSaveBtn=document.getElementById('bulkSaveBtn');
+let bulkKey='essentials';
+let bulkItems=[];
+function renderBulkPreview(){
+ if(!bulkItems.length){
+  bulkSum.textContent='';
+  bulkPreview.innerHTML=bulkInput.value.trim()?'<div class="small" style="color:var(--danger)">اكتب كل بند في سطر مستقل (مثال: رز 120).</div>':'';
+  bulkSaveBtn.disabled=true;
+  bulkSaveBtn.textContent='إضافة القائمة';
+  return;
+ }
+ const total=bulkItems.reduce((s,x)=>s+(+x.amount||0),0);
+ const needPrice=bulkKey!=='essentials'&&bulkItems.some(x=>!(+x.amount>0));
+ bulkSum.textContent='عدد البنود: '+bulkItems.length+' • الإجمالي: '+fmt(total)+(needPrice?' (أدخل السعر للبنود بدون مبلغ)':'');
+ bulkSaveBtn.disabled=needPrice;
+ bulkSaveBtn.textContent='✅ إضافة '+bulkItems.length+(bulkItems.length===1?' بند':' بنود')+' إلى '+SECTIONS[bulkKey].title.replace(/^[^\s]+\s/,'');
+ bulkPreview.innerHTML=bulkItems.map((it,i)=>`
+  <div class="sms-prev-item">
+   <div class="meta"><b>${esc(it.title)}</b></div>
+   <input type="number" class="bulk-amt" min="${bulkKey==='essentials'?0:0.01}" max="${MAX_AMOUNT}" step="0.01" inputmode="decimal" data-bulk-amt="${i}" value="${it.amount||''}" placeholder="السعر">
+   <button type="button" class="rm" data-bulk-rm="${i}" aria-label="إزالة">✕</button>
+  </div>`).join('');
+}
+function refreshBulkParse(){bulkItems=parseBulkList(bulkInput.value);renderBulkPreview()}
+window.openBulkModal=(key='essentials')=>{
+ bulkKey=SECTIONS[key]?key:'essentials';
+ document.getElementById('bulkTitle').textContent='📋 لصق قائمة — '+SECTIONS[bulkKey].title;
+ bulkInput.value='';bulkDay.value='';bulkItems=[];
+ renderBulkPreview();
+ if(!bulkDlg.open)bulkDlg.showModal();
+ setTimeout(()=>bulkInput.focus(),50);
+};
+document.getElementById('bulkClose').onclick=()=>bulkDlg.close();
+bulkDlg.addEventListener('click',e=>{if(e.target===bulkDlg)bulkDlg.close()});
+bulkInput.addEventListener('input',refreshBulkParse);
+bulkPreview.addEventListener('input',e=>{
+ const inp=e.target.closest('[data-bulk-amt]');if(!inp)return;
+ const idx=+inp.dataset.bulkAmt,v=+inp.value;
+ if(bulkItems[idx])bulkItems[idx].amount=isFinite(v)&&v>=0&&v<=MAX_AMOUNT?Math.round(v*100)/100:0;
+ const total=bulkItems.reduce((s,x)=>s+(+x.amount||0),0);
+ const needPrice=bulkKey!=='essentials'&&bulkItems.some(x=>!(+x.amount>0));
+ bulkSum.textContent='عدد البنود: '+bulkItems.length+' • الإجمالي: '+fmt(total)+(needPrice?' (أدخل السعر للبنود بدون مبلغ)':'');
+ bulkSaveBtn.disabled=needPrice;
+});
+bulkPreview.addEventListener('click',e=>{
+ const rm=e.target.closest('[data-bulk-rm]');if(!rm)return;
+ bulkItems.splice(+rm.dataset.bulkRm,1);renderBulkPreview();
+});
+document.getElementById('bulkPasteBtn').onclick=async()=>{
+ try{const t=await navigator.clipboard.readText();if(t){bulkInput.value=t;refreshBulkParse();toast('تم اللصق والتحليل 📋')}else toast('الحافظة فارغة')}
+ catch(e){bulkInput.focus();toast('اضغط مطولًا داخل المربع واختر «لصق»')}
+};
+document.getElementById('bulkSampleBtn').onclick=()=>{
+ bulkInput.value='1- رز 120\n2- زيت 45 ريال\n• حليب - 60\nمناديل: 35\nخبز';
+ refreshBulkParse();
+};
+document.getElementById('bulkClearBtn').onclick=()=>{bulkInput.value='';refreshBulkParse()};
+bulkSaveBtn.onclick=()=>{
+ if(!bulkItems.length)return;
+ let day=null;
+ if(bulkDay.value.trim()!==''){
+  day=+bulkDay.value;
+  if(!Number.isInteger(day)||day<1||day>31){toast('يوم الاستحقاق يجب أن يكون بين 1 و31');bulkDay.focus();return}
+ }
+ if(bulkKey!=='essentials'&&bulkItems.some(x=>!(+x.amount>0))){toast('أدخل مبلغًا أكبر من صفر لكل بند');return}
+ const now=Date.now();
+ bulkItems.forEach((it,idx)=>{
+  const entry={id:now.toString(36)+idx.toString(36)+Math.random().toString(36).slice(2,5),title:it.title,amount:Math.round((+it.amount||0)*100)/100,note:''};
+  if(day)entry.day=day;
+  db[bulkKey].push(entry);
+ });
+ const added=bulkItems.length;
+ save();renderAll();
+ bulkInput.value='';bulkDay.value='';bulkItems=[];renderBulkPreview();
+ bulkDlg.close();
+ toast('تمت إضافة '+added+(added===1?' بند بنجاح ✅':' بنود بنجاح ✅'));
+};
 /* التحديثات المهمة: غيّر رقم version فقط عند كل تحديث مهم لتظهر النافذة مرة واحدة للمستخدم */
 const APP_UPDATE={
  version:'2.6',
