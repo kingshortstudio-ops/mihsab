@@ -186,9 +186,44 @@ html[data-theme="dark"] .b-wants{--b-accent:#f59e0b;--b-pill-bg:#4a3510;--b-pill
 .bg-sec ul{margin:0;padding-right:18px;font-size:.82rem;line-height:1.7;color:var(--muted)}
 .bg-sec p{margin:0;font-size:.82rem;line-height:1.75;color:var(--muted)}
 .bg-sec li b{color:var(--text)}
-@media(max-width:520px){.budget-grid{grid-template-columns:repeat(2,1fr)}.budget-grid.cols3{grid-template-columns:1fr}}
+@media(max-width:520px){
+ main{padding:10px 10px 146px}
+ .grid2{gap:8px}
+ .square{padding:9px 10px;min-height:0;border-radius:15px}
+ .square h2{font-size:.88rem;margin:0 0 5px}
+ .mini{font-size:.74rem;line-height:1.38;margin-bottom:5px}
+ .mini b{font-size:.79rem}
+ .count,.late-badge{font-size:.68rem;padding:1px 6px}
+ .expand{min-height:36px;padding:6px 8px;font-size:.8rem;border-radius:9px}
+ .stats{gap:8px;margin-top:9px}
+ .stat{padding:9px 10px;border-radius:13px;display:flex;flex-direction:column;justify-content:space-between}
+ .stat .small{font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+ .stat b{font-size:.98rem;margin-top:2px;white-space:nowrap}
+ .budget-card{padding:11px;border-radius:15px;margin:9px 0}
+ .budget-head h3{font-size:.94rem}
+ .budget-modes{margin-bottom:8px}
+ .budget-modes button{min-height:36px;font-size:.75rem;padding:5px 6px}
+ .budget-input-row{margin-bottom:8px}
+ .budget-input-row input{min-height:40px;padding:7px 10px;font-size:.84rem}
+ .budget-visual{padding:8px 10px;gap:10px;margin-bottom:9px}
+ .budget-donut{width:68px;height:68px}
+ .budget-vis-meta b{font-size:.88rem}
+ .budget-vis-meta .small{font-size:.71rem}
+ .budget-grid{grid-template-columns:repeat(2,1fr);gap:7px}
+ .budget-grid.cols3{grid-template-columns:repeat(3,1fr)}
+ .budget-box{padding:8px;border-radius:12px}
+ .budget-pct{font-size:.68rem;padding:1px 6px;margin-bottom:3px}
+ .budget-box .b-title{font-size:.76rem;margin-bottom:2px}
+ .budget-box .b-val{font-size:.88rem}
+ .budget-box .b-actual{font-size:.68rem;margin-top:3px}
+ .budget-toggle{min-height:38px;font-size:.78rem;padding:6px 10px;margin-top:8px}
+ .card{padding:11px 12px;border-radius:14px;margin:9px 0}
+ .summary{grid-template-columns:1fr 1fr 1fr;gap:6px}
+ .summary .stat{padding:8px}
+ .summary b{font-size:.88rem}
+ .tabs button{font-size:.7rem}
+}
 .confirm-box{padding:20px;line-height:1.7}.confirm-box h3{margin-top:0}
-@media(max-width:430px){.square{padding:10px;min-height:188px}.mini{font-size:.79rem}.mini b{font-size:.84rem}.summary{grid-template-columns:1fr 1fr 1fr;gap:6px}.summary .stat{padding:9px}.summary b{font-size:.9rem}.tabs button{font-size:.7rem}}
 @media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -830,10 +865,10 @@ function renderHome(){
  const paidDebts=sum(db.debts.filter(x=>x.paid));
  const goals=sum(db.goals,x=>+x.saved||0);
  document.getElementById('stats').innerHTML=[
-  ['💵 الدخل',inc],['🧾 مصاريف يومية',exp],
-  ['📌 التزامات ومستلزمات غير مسددة',unpaidCommitEss],['💳 ديون ومخالفات غير مسددة',debts],
-  ['⚖️ صافي الحركات',inc-exp],['🎯 مدخرات الأهداف',goals]
- ].map(([t,v])=>`<div class="stat"><span class="small">${t}</span><b>${fmt(v)}</b></div>`).join('');
+  ['💵 الدخل','إجمالي الدخل المسجل',inc],['🧾 مصاريف يومية','إجمالي المصاريف اليومية',exp],
+  ['📌 التزامات متبقية','التزامات ومستلزمات غير مسددة',unpaidCommitEss],['💳 ديون ومخالفات','ديون ومخالفات غير مسددة',debts],
+  ['⚖️ صافي الحركات','الدخل ناقص المصاريف اليومية',inc-exp],['🎯 مدخرات الأهداف','إجمالي المدخر في الأهداف',goals]
+ ].map(([t,tip,v])=>`<div class="stat" title="${tip}"><span class="small">${t}</span><b>${fmt(v)}</b></div>`).join('');
  renderBudgetRule(inc,exp,allCommitEss,goals,paidDebts);
 }
 const SECTIONS={
