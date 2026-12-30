@@ -146,9 +146,13 @@ html[data-theme="dark"] .wn-ver{background:#123c30;color:#6ee7b7}
 .wn-btn{width:100%;min-height:48px;border:0;border-radius:12px;background:#065f46;color:#fff;font-weight:900;font-size:.96rem;cursor:pointer}
 html[data-theme="dark"] .wn-btn{background:#10b981;color:#04241a}
 /* Salary Split Card (6-bucket 50/25/10/5/5/5 + 50/30/20 switcher) */
-.budget-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:14px;margin:12px 0;box-shadow:var(--shadow)}
-.budget-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-.budget-head h3{margin:0;font-size:1.02rem;display:flex;align-items:center;gap:6px}
+.budget-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:12px 14px;margin:12px 0;box-shadow:var(--shadow)}
+.budget-head-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:transparent;border:0;padding:2px 0;color:var(--text);cursor:pointer;text-align:right;min-height:42px}
+.budget-head-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.budget-head-main .b-head-title{margin:0;font-size:1rem;font-weight:900;display:flex;align-items:center;gap:6px;color:var(--text)}
+.budget-chev{flex:none;font-size:.76rem;font-weight:800;padding:5px 10px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);color:var(--brand);white-space:nowrap}
+.budget-body{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.budget-card.open .budget-body{display:block}
 .budget-modes{display:flex;gap:6px;margin-bottom:10px;background:var(--surface2);padding:4px;border-radius:12px;border:1px solid var(--border)}
 .budget-modes button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-weight:800;font-size:.8rem;padding:6px 8px;transition:background .15s,color .15s}
 .budget-modes button.active{background:var(--surface);color:var(--brand);box-shadow:0 1px 4px rgba(0,0,0,.08)}
@@ -284,6 +288,32 @@ html[data-theme="dark"] .url-copy button{background:#10b981;color:#04241a}
  .wallet-pill{padding:6px 8px}
  .wallet-pill b{font-size:.82rem}
 }
+/* Expense Categories & Spending Analytics Card */
+.spend-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:12px 13px;margin:10px 0;box-shadow:var(--shadow)}
+.spend-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.spend-head h3{margin:0;font-size:.96rem;display:flex;align-items:center;gap:5px}
+.spend-period{display:inline-flex;gap:3px;background:var(--surface2);padding:3px;border-radius:10px;border:1px solid var(--border)}
+.spend-period button{min-height:32px;padding:3px 10px;border:0;border-radius:7px;background:transparent;color:var(--muted);font-size:.73rem;font-weight:800}
+.spend-period button.active{background:var(--surface);color:var(--brand);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.spend-top{display:flex;align-items:center;gap:12px;background:var(--surface2);border:1px solid var(--border);border-radius:13px;padding:9px 11px;margin-bottom:10px}
+.spend-donut{width:70px;height:70px;flex:none}
+.spend-top-meta{min-width:0;flex:1}
+.spend-top-meta .s-lbl{display:block;font-size:.72rem;color:var(--muted)}
+.spend-top-meta b{display:block;font-size:.95rem;margin-top:2px;color:var(--text)}
+.spend-top-meta .s-sub{display:block;font-size:.74rem;color:var(--brand);font-weight:800;margin-top:2px}
+.spend-list{display:flex;flex-direction:column;gap:7px}
+.spend-row{display:block;width:100%;text-align:start;border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:12px;padding:8px 10px;transition:border-color .15s}
+.spend-row:hover{border-color:var(--brand)}
+.spend-row-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.82rem;font-weight:800;margin-bottom:5px}
+.spend-row-top .s-pct{font-size:.74rem;color:var(--muted);font-weight:700}
+.spend-bar{height:7px;border-radius:999px;background:var(--surface);overflow:hidden}
+.spend-bar span{display:block;height:100%;border-radius:999px;transition:width .25s ease}
+.cat-pill{display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:2px 8px;font-size:.71rem;font-weight:800;background:var(--surface2);border:1px solid var(--border);color:var(--text);white-space:nowrap;vertical-align:middle}
+.cat-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;margin-bottom:6px;scrollbar-width:none}
+.cat-chips::-webkit-scrollbar{display:none}
+.cat-chips button{flex:none;min-height:36px;padding:5px 11px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--muted);font-size:.76rem;font-weight:800;white-space:nowrap}
+.cat-chips button.active{background:#065f46;color:#fff;border-color:#065f46}
+html[data-theme="dark"] .cat-chips button.active{background:#10b981;color:#04241a;border-color:#10b981}
 @media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -327,23 +357,29 @@ html[data-theme="dark"] .url-copy button{background:#10b981;color:#04241a}
  <div id="saudiPanel" class="panel"></div>
  <div id="myPanel" class="panel"></div>
  <div class="stats" id="stats"></div>
- <article class="budget-card" aria-labelledby="budgetHeading">
-  <div class="budget-head">
-   <h3 id="budgetHeading">📊 كيف تقسّم راتبك؟</h3>
-   <span class="small" id="budgetSource"></span>
+ <article class="spend-card" id="spendCard" aria-labelledby="spendHeading"></article>
+ <article class="budget-card" id="budgetCard" aria-labelledby="budgetHeading">
+  <button type="button" class="budget-head-btn" id="budgetCardToggle" aria-expanded="false" aria-controls="budgetCardBody">
+   <span class="budget-head-main">
+    <span class="b-head-title" id="budgetHeading" role="heading" aria-level="3">📊 كيف تقسّم راتبك؟</span>
+    <span class="small" id="budgetSource"></span>
+   </span>
+   <span class="budget-chev" id="budgetChev">عرض ▾</span>
+  </button>
+  <div class="budget-body" id="budgetCardBody">
+   <div class="budget-modes" role="group" aria-label="طريقة تقسيم الراتب">
+    <button type="button" id="bModeSix" data-bmode="six" class="active" aria-pressed="true">التقسيم المفصّل (6 بنود)</button>
+    <button type="button" id="bModeThree" data-bmode="three" aria-pressed="false">قاعدة 50/30/20</button>
+   </div>
+   <div class="budget-input-row">
+    <label for="budgetSalary" class="budget-src">الراتب الشهري:</label>
+    <input id="budgetSalary" type="number" min="0" max="10000000" step="50" inputmode="decimal" placeholder="أدخل راتبك أو اتركه فارغًا لحساب الدخل المسجل">
+   </div>
+   <div class="budget-visual" id="budgetVisual"></div>
+   <div class="budget-grid" id="budgetGrid"></div>
+   <button type="button" class="budget-toggle" id="budgetGuideBtn" aria-expanded="false" aria-controls="budgetGuide">تفاصيل بنود تقسيم الراتب ▾</button>
+   <div class="budget-guide" id="budgetGuide"></div>
   </div>
-  <div class="budget-modes" role="group" aria-label="طريقة تقسيم الراتب">
-   <button type="button" id="bModeSix" data-bmode="six" class="active" aria-pressed="true">التقسيم المفصّل (6 بنود)</button>
-   <button type="button" id="bModeThree" data-bmode="three" aria-pressed="false">قاعدة 50/30/20</button>
-  </div>
-  <div class="budget-input-row">
-   <label for="budgetSalary" class="budget-src">الراتب الشهري:</label>
-   <input id="budgetSalary" type="number" min="0" max="10000000" step="50" inputmode="decimal" placeholder="أدخل راتبك أو اتركه فارغًا لحساب الدخل المسجل">
-  </div>
-  <div class="budget-visual" id="budgetVisual"></div>
-  <div class="budget-grid" id="budgetGrid"></div>
-  <button type="button" class="budget-toggle" id="budgetGuideBtn" aria-expanded="false" aria-controls="budgetGuide">تفاصيل بنود تقسيم الراتب ▾</button>
-  <div class="budget-guide" id="budgetGuide"></div>
  </article>
  <div class="card"><b>🔒 خصوصيتك</b><p class="small">هذه نسخة عامة فارغة. ما تدخله يُحفظ في متصفح جهازك فقط ولا يُرسل لأي خادم.</p>
   <div class="backup">
@@ -446,6 +482,18 @@ html[data-theme="dark"] .url-copy button{background:#10b981;color:#04241a}
 <h3 id="formTitle"></h3>
 <input type="hidden" id="f-id">
 <div id="f-type-wrap"><label for="f-type">النوع</label><select id="f-type"><option value="expense">مصروف</option><option value="income">دخل</option></select></div>
+<div id="f-cat-wrap"><label for="f-cat">الفئة</label><select id="f-cat">
+ <option value="food">🍔 مطاعم ومقاهي</option>
+ <option value="grocery">🛒 بقالة ومقاضي</option>
+ <option value="fuel">⛽ بنزين ومواصلات</option>
+ <option value="bills">💡 فواتير ومرافق</option>
+ <option value="shopping">🛍️ تسوق وملابس</option>
+ <option value="health">💊 صحة وصيدلية</option>
+ <option value="fun">🎮 ترفيه وسفر</option>
+ <option value="family">🏠 عائلة وهدايا</option>
+ <option value="charity">🤲 صدقة وتبرعات</option>
+ <option value="other">📦 أخرى</option>
+</select></div>
 <label for="f-title">الاسم</label><input id="f-title" required maxlength="120" placeholder="اكتب الاسم">
 <label id="amountLabel" for="f-amount">المبلغ (ريال)</label><input id="f-amount" type="number" min="0.01" max="10000000" step="0.01" required>
 <div id="saved-wrap"><label for="f-saved">المبلغ المدخر حتى الآن (ريال)</label><input id="f-saved" type="number" min="0" max="10000000" step="0.01" value="0"></div>
@@ -1064,7 +1112,94 @@ function renderHome(){
   ['📌 التزامات متبقية','التزامات ومستلزمات غير مسددة',unpaidCommitEss],['💳 ديون ومخالفات','ديون ومخالفات غير مسددة',debts],
   ['⚖️ صافي الحركات','الدخل ناقص المصاريف اليومية',inc-exp],['🎯 مدخرات الأهداف','إجمالي المدخر في الأهداف',goals]
  ].map(([t,tip,v])=>`<div class="stat" title="${tip}"><span class="small">${t}</span><b>${fmt(v)}</b></div>`).join('');
+ renderSpendStats();
  renderBudgetRule(inc,exp,allCommitEss,goals,paidDebts);
+}
+/* 🏷️ فئات المصاريف السعودية وإحصائيات «وين تروح فلوسك؟» */
+const EXPENSE_CATS=[
+ {id:'food',icon:'🍔',name:'مطاعم ومقاهي',color:'#ea580c',rx:/ستاربكس|starbucks|دانكن|dunkin|بارنز|barns|كوفي|coffee|قهوة|البيك|albaik|ماك|mcdonald|كودو|kudu|شاورما|هرفي|herfy|مطعم|مقهى|كافيه|هنقر|hunger|جاهز|jahez|كيتا|keeta|تويو|toyou|مرسول|mrsool|فطور|غداء|عشاء|أكل|اكل|بيتزا|برجر|شاي|عصير|حلى|مخبز|دونات/i},
+ {id:'grocery',icon:'🛒',name:'بقالة ومقاضي',color:'#16a34a',rx:/بنده|بندة|panda|العثيم|othaim|الدانوب|danube|التميمي|tamimi|لولو|lulu|كارفور|carrefour|بقالة|بقاله|تموينات|مقاضي|سوبرماركت|نينجا|ninja|نانا|nana|خضار|فواكه|خبز|حليب|رز|دجاج|لحم|ماء|مياه\s*شرب|سوق\s*خضار/i},
+ {id:'fuel',icon:'⛽',name:'بنزين ومواصلات',color:'#2563eb',rx:/بنزين|وقود|محطة|ساسكو|sasco|الدريس|aldrees|بترومين|petromin|أرامكو|aramco|أوبر|اوبر|uber|كريم|careem|بولت|bolt|سيارة|صيانة|غسيل|مواقف|مترو|قطار|حافلة|نقل|تاكسي|ليموزين|زيت\s*سيارة/i},
+ {id:'bills',icon:'💡',name:'فواتير ومرافق',color:'#7c3aed',rx:/كهرباء|فاتورة\s*مياه|سداد|فاتورة|stc|موبايلي|mobily|زين|zain|إنترنت|انترنت|الياف|إيجار|ايجار|شقة|غاز|اتصالات|جوال|باقة/i},
+ {id:'shopping',icon:'🛍️',name:'تسوق وملابس',color:'#db2777',rx:/أمازون|امازون|amazon|نون|noon|شي\s*ان|shein|جرير|jarir|إكسترا|اكسترا|extra|ملابس|عطر|عطور|حذاء|تسوق|مول|آيكيا|ايكيا|ikea|ترينديول|trendyol|زارا|zara|نايك|nike|إلكترونيات|جهاز|شاحن/i},
+ {id:'health',icon:'💊',name:'صحة وصيدلية',color:'#dc2626',rx:/النهدي|nahdi|الدواء|aldawaa|صيدلية|صيدليه|دواء|علاج|مستشفى|عيادة|طبيب|دكتور|أسنان|اسنان|مختبر|تحليل|نظارة|تأمين\s*طبي/i},
+ {id:'fun',icon:'🎮',name:'ترفيه وسفر',color:'#d97706',rx:/سينما|cinema|فوكس|vox|موفي|muvi|سفر|فندق|طيران|الخطوط|تذكرة|بوكينج|booking|نادي|جيم|gym|وقت\s*اللياقة|نتفليكس|netflix|شاهد|shahid|يوتيوب|spotify|ألعاب|العاب|بلايستيشن|رحلة|استراحة|شاليه/i},
+ {id:'family',icon:'🏠',name:'عائلة وهدايا',color:'#0d9488',rx:/هدية|هديه|هدايا|الأهل|الاهل|عائلة|مدرسة|جامعة|تعليم|كتب|قرطاسية|حضانة|أطفال|اطفال|ورد|زواج|مناسبة|الوالد|الوالدة/i},
+ {id:'charity',icon:'🤲',name:'صدقة وتبرعات',color:'#0284c7',rx:/صدقة|صدقه|إحسان|احسان|ehsan|تبرع|تبرعات|جود|زكاة|كفالة|وقف|جمعية\s*خيرية/i},
+ {id:'other',icon:'📦',name:'أخرى',color:'#64748b',rx:null}
+];
+const CAT_MAP=Object.fromEntries(EXPENSE_CATS.map(c=>[c.id,c]));
+function guessCategory(title,extra=''){
+ const txt=(String(title||'')+' '+String(extra||'')).trim();
+ if(!txt)return 'other';
+ for(const c of EXPENSE_CATS){if(c.rx&&c.rx.test(txt))return c.id}
+ return 'other';
+}
+function getTxCat(tx){
+ if(tx&&tx.cat&&CAT_MAP[tx.cat])return CAT_MAP[tx.cat];
+ return CAT_MAP[guessCategory(tx?.title||'',tx?.note||'')]||CAT_MAP.other;
+}
+let spendPeriod='month';
+window.setSpendPeriod=p=>{spendPeriod=p;renderSpendStats()};
+window.jumpToCat=catId=>{
+ txFilter='expense';txCatFilter=catId;
+ switchTab('transactions');
+ renderSection('transactions');
+};
+function makeSpendDonut(rows){
+ const C=175.93;let off=0;
+ const arcs=rows.map(r=>{
+  const len=(r.pct/100)*C;
+  const el=`<circle cx="36" cy="36" r="28" fill="none" stroke="${r.cat.color}" stroke-width="10" stroke-dasharray="${len.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"/>`;
+  off+=len;return el;
+ }).join('');
+ return `<svg class="spend-donut" viewBox="0 0 72 72" aria-hidden="true"><g transform="rotate(-90 36 36)">${arcs}</g><text x="36" y="40" text-anchor="middle" font-size="14">${rows[0]?rows[0].cat.icon:'📊'}</text></svg>`;
+}
+function renderSpendStats(){
+ const el=document.getElementById('spendCard');if(!el)return;
+ const curYM=new Date().toISOString().slice(0,7);
+ const allExp=db.transactions.filter(x=>x.type==='expense');
+ const filtered=spendPeriod==='month'?allExp.filter(x=>(x.date||'').startsWith(curYM)):allExp;
+ const total=sum(filtered);
+ const header=`
+  <div class="spend-head">
+   <h3 id="spendHeading">📊 وين تروح فلوسك؟</h3>
+   <div class="spend-period" role="group" aria-label="فترة الإحصائيات">
+    <button type="button" class="${spendPeriod==='month'?'active':''}" onclick="setSpendPeriod('month')">هذا الشهر</button>
+    <button type="button" class="${spendPeriod==='all'?'active':''}" onclick="setSpendPeriod('all')">كل الوقت</button>
+   </div>
+  </div>`;
+ if(!filtered.length||total<=0){
+  el.innerHTML=header+`<div class="small" style="text-align:center;padding:12px 6px">لا توجد مصاريف مسجلة ${spendPeriod==='month'?'هذا الشهر':'بعد'}. أضف مصروفًا مع فئته (مطاعم، بقالة، بنزين...) لتظهر إحصائياتك هنا تلقائيًا.</div>`;
+  return;
+ }
+ const totals={};
+ filtered.forEach(x=>{const c=getTxCat(x).id;totals[c]=(totals[c]||0)+(+x.amount||0)});
+ const rows=Object.entries(totals)
+  .map(([id,amt])=>({cat:CAT_MAP[id]||CAT_MAP.other,amt,pct:(amt/total)*100}))
+  .sort((a,b)=>b.amt-a.amt);
+ const top=rows[0];
+ el.innerHTML=header+`
+  <div class="spend-top">
+   ${makeSpendDonut(rows)}
+   <div class="spend-top-meta">
+    <span class="s-lbl">أكثر فئة صرفت عليها (${spendPeriod==='month'?'هذا الشهر':'إجمالًا'})</span>
+    <b>${top.cat.icon} ${top.cat.name}</b>
+    <span class="s-sub">${fmt(top.amt)} (${Math.round(top.pct)}%) من أصل ${fmt(total)}</span>
+   </div>
+  </div>
+  <div class="spend-list">
+   ${rows.map(r=>{
+    const pctRound=Math.max(1,Math.round(r.pct));
+    return `<button type="button" class="spend-row" onclick="jumpToCat('${r.cat.id}')">
+     <div class="spend-row-top">
+      <span>${r.cat.icon} ${r.cat.name}</span>
+      <span>${fmt(r.amt)} <span class="s-pct">(${pctRound}%)</span></span>
+     </div>
+     <div class="spend-bar"><span style="width:${r.pct.toFixed(1)}%;background:${r.cat.color}"></span></div>
+    </button>`;
+   }).join('')}
+  </div>`;
 }
 const SECTIONS={
  transactions:{title:'🧾 المصاريف والدخل',add:'+ إضافة حركة',type:true,date:true},
@@ -1076,7 +1211,9 @@ const SECTIONS={
 };
 const sorted=list=>[...list].sort((a,b)=>(a.paid?1:0)-(b.paid?1:0)||(a.priority||999)-(b.priority||999));
 let txFilter='all';
-window.setTxFilter=f=>{txFilter=f;renderSection('transactions')};
+let txCatFilter='all';
+window.setTxFilter=f=>{txFilter=f;if(f==='income')txCatFilter='all';renderSection('transactions')};
+window.setTxCatFilter=c=>{txCatFilter=c;if(c!=='all'&&txFilter==='income')txFilter='expense';renderSection('transactions')};
 function renderSection(key){
  const cfg=SECTIONS[key],el=document.getElementById('tab-'+key);
  let list=cfg.priority||cfg.paid?sorted(db[key]):[...db[key]];
@@ -1084,14 +1221,19 @@ function renderSection(key){
  if(key==='transactions'){
   const inc=sum(db.transactions.filter(x=>x.type==='income'));
   const exp=sum(db.transactions.filter(x=>x.type==='expense'));
+  const catChips=txFilter!=='income'?`<div class="cat-chips" role="group" aria-label="تصفية حسب الفئة">
+   <button type="button" class="${txCatFilter==='all'?'active':''}" onclick="setTxCatFilter('all')">كل الفئات</button>
+   ${EXPENSE_CATS.map(c=>`<button type="button" class="${txCatFilter===c.id?'active':''}" onclick="setTxCatFilter('${c.id}')">${c.icon} ${c.name}</button>`).join('')}
+  </div>`:'';
   header=`<div class="summary">
    <div class="stat"><span class="small">إجمالي الدخل</span><b class="income">+ ${fmt(inc)}</b></div>
    <div class="stat"><span class="small">إجمالي المصاريف</span><b class="expense">− ${fmt(exp)}</b></div>
    <div class="stat"><span class="small">الصافي</span><b>${fmt(inc-exp)}</b></div></div>
   <div class="filters" role="group" aria-label="تصفية الحركات">
    ${[['all','الكل'],['income','الدخل'],['expense','المصاريف']].map(([v,t])=>`<button type="button" class="${txFilter===v?'active':''}" aria-pressed="${txFilter===v}" onclick="setTxFilter('${v}')">${t}</button>`).join('')}
-  </div>`;
+  </div>${catChips}`;
   if(txFilter!=='all')list=list.filter(x=>x.type===txFilter);
+  if(txCatFilter!=='all')list=list.filter(x=>x.type==='expense'&&getTxCat(x).id===txCatFilter);
  }else if(cfg.paid){
   const unpaid=sum(db[key].filter(x=>!x.paid)),paid=sum(db[key].filter(x=>x.paid));
   header=`<p class="small">المتبقي غير المسدد: <b>${fmt(unpaid)}</b>${paid?' • المسدد: <b>'+fmt(paid)+'</b>':''}</p>`;
@@ -1106,24 +1248,41 @@ function renderSection(key){
  el.innerHTML=`<h2>${cfg.title}</h2>${header}${addBar}`+
  (list.length?list.map(x=>{
   const isTx=key==='transactions',sign=isTx?(x.type==='income'?'+ ':'− '):'',cls=isTx?(x.type==='income'?'income':'expense'):'';
-  return `<div class="item${x.paid?' paid':''}"><div class="item-main"><b>${isTx?(x.type==='income'?'💵 ':'🧾 '):''}${esc(x.title)}</b> ${x.priority?`<span class="badge">الأولوية ${x.priority}</span>`:''} ${x.paid?'<span class="badge paid-badge">تم السداد ✓</span>':''}<br><span class="small">${x.date?dateText(new Date(x.date+'T00:00:00')):''}${x.day?'يوم '+x.day+' من كل شهر':''}${x.note?' • '+esc(x.note):''}</span>${key==='goals'?`<br><span class="small">ادخرت ${fmt(x.saved||0)} من ${fmt(x.amount)}</span><progress max="${x.amount||1}" value="${Math.min(x.saved||0,x.amount||0)}"></progress>`:''}</div><div class="item-side"><div class="amount ${cls}">${sign}${fmt(x.amount)}</div><div class="actions">${cfg.paid?`<button type="button" onclick="togglePaid('${key}','${x.id}')">${x.paid?'↩ تراجع':'✓ تم السداد'}</button>`:''}${key==='goals'?`<button type="button" onclick="openDeposit('${x.id}')">+ إيداع</button>`:''}<button type="button" onclick="openForm('${key}','${x.id}')">تعديل</button><button type="button" onclick="delItem('${key}','${x.id}')">حذف</button></div></div></div>`;
+  const catObj=isTx&&x.type==='expense'?getTxCat(x):null;
+  const catBadge=catObj?` <span class="cat-pill" style="border-color:${catObj.color}44">${catObj.icon} ${catObj.name}</span>`:'';
+  return `<div class="item${x.paid?' paid':''}"><div class="item-main"><b>${isTx?(x.type==='income'?'💵 ':'🧾 '):''}${esc(x.title)}</b>${catBadge} ${x.priority?`<span class="badge">الأولوية ${x.priority}</span>`:''} ${x.paid?'<span class="badge paid-badge">تم السداد ✓</span>':''}<br><span class="small">${x.date?dateText(new Date(x.date+'T00:00:00')):''}${x.day?'يوم '+x.day+' من كل شهر':''}${x.note?' • '+esc(x.note):''}</span>${key==='goals'?`<br><span class="small">ادخرت ${fmt(x.saved||0)} من ${fmt(x.amount)}</span><progress max="${x.amount||1}" value="${Math.min(x.saved||0,x.amount||0)}"></progress>`:''}</div><div class="item-side"><div class="amount ${cls}">${sign}${fmt(x.amount)}</div><div class="actions">${cfg.paid?`<button type="button" onclick="togglePaid('${key}','${x.id}')">${x.paid?'↩ تراجع':'✓ تم السداد'}</button>`:''}${key==='goals'?`<button type="button" onclick="openDeposit('${x.id}')">+ إيداع</button>`:''}<button type="button" onclick="openForm('${key}','${x.id}')">تعديل</button><button type="button" onclick="delItem('${key}','${x.id}')">حذف</button></div></div></div>`;
  }).join(''):'<div class="empty">لا شيء هنا بعد. اضغط زر الإضافة للبدء.</div>');
 }
 function renderAll(){renderHome();Object.keys(SECTIONS).forEach(renderSection)}
 let currentKey=null;
+let catTouched=false;
+function syncCatVisibility(){
+ const show=currentKey==='transactions'&&document.getElementById('f-type').value==='expense';
+ document.getElementById('f-cat-wrap').style.display=show?'':'none';
+}
+document.getElementById('f-type').addEventListener('change',syncCatVisibility);
+document.getElementById('f-cat').addEventListener('change',()=>{catTouched=true});
+document.getElementById('f-title').addEventListener('input',()=>{
+ if(currentKey!=='transactions'||catTouched||document.getElementById('f-type').value!=='expense')return;
+ const guessed=guessCategory(document.getElementById('f-title').value);
+ if(guessed)document.getElementById('f-cat').value=guessed;
+});
 window.openForm=(key,id,defaultType)=>{
  currentKey=key;const cfg=SECTIONS[key],x=db[key].find(i=>i.id===id)||{};
+ catTouched=Boolean(id&&x.cat);
  document.getElementById('formTitle').textContent=(id?'تعديل: ':'إضافة: ')+cfg.title;
  document.getElementById('f-id').value=id||'';
  document.getElementById('f-title').value=x.title||'';
  document.getElementById('f-amount').value=x.amount??'';
  document.getElementById('amountLabel').textContent=cfg.amountLabel||'المبلغ (ريال)';
  document.getElementById('f-type').value=x.type||defaultType||'expense';
+ document.getElementById('f-cat').value=x.cat||(x.title?guessCategory(x.title):'food');
  document.getElementById('f-date').value=x.date||new Date().toISOString().slice(0,10);
  document.getElementById('f-day').value=x.day||'';
  document.getElementById('f-saved').value=x.saved||0;
  document.getElementById('f-note').value=x.note||'';
  document.getElementById('f-type-wrap').style.display=cfg.type?'':'none';
+ syncCatVisibility();
  document.getElementById('date-wrap').style.display=cfg.date?'':'none';
  document.getElementById('day-wrap').style.display=cfg.day?'':'none';
  document.getElementById('saved-wrap').style.display=cfg.saved?'':'none';
@@ -1190,7 +1349,11 @@ document.getElementById('form').addEventListener('submit',e=>{
  const item={id:id||Date.now().toString(36)+Math.random().toString(36).slice(2,6),
   title,amount:Math.round(amount*100)/100,
   note:document.getElementById('f-note').value.trim()};
- if(cfg.type)item.type=document.getElementById('f-type').value;
+ if(cfg.type){
+  item.type=document.getElementById('f-type').value;
+  if(item.type==='expense')item.cat=document.getElementById('f-cat').value||guessCategory(title);
+  else delete item.cat;
+ }
  if(cfg.date)item.date=date;
  if(cfg.day)item.day=day;
  if(cfg.saved)item.saved=Math.round(saved*100)/100;
@@ -1281,7 +1444,10 @@ function sanitizeImported(raw){
    const minAmt=k==='essentials'?0:0.0001;
    if(!title||!isFinite(amount)||amount<minAmt||amount>MAX_AMOUNT)throw new Error('bad');
    const item={id:String(x.id||Date.now().toString(36)+Math.random().toString(36).slice(2,8)),title:title.slice(0,120),amount:Math.round(amount*100)/100,note:String(x.note??'').slice(0,300)};
-   if(k==='transactions')item.type=x.type==='income'?'income':'expense';
+   if(k==='transactions'){
+    item.type=x.type==='income'?'income':'expense';
+    if(item.type==='expense'&&x.cat&&CAT_MAP[x.cat])item.cat=x.cat;
+   }
    if(x.date&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&!isNaN(new Date(x.date+'T00:00:00')))item.date=x.date;
    if(x.day&&Number.isInteger(+x.day)&&+x.day>=1&&+x.day<=31)item.day=+x.day;
    if(x.priority&&Number.isInteger(+x.priority)&&+x.priority>0)item.priority=+x.priority;
@@ -1429,6 +1595,16 @@ if(budgetGuideBtn){
   budgetGuideBtn.setAttribute('aria-expanded',open?'true':'false');
  };
 }
+const budgetCardToggle=document.getElementById('budgetCardToggle');
+if(budgetCardToggle){
+ budgetCardToggle.onclick=()=>{
+  const card=document.getElementById('budgetCard');
+  const chev=document.getElementById('budgetChev');
+  const open=card.classList.toggle('open');
+  budgetCardToggle.setAttribute('aria-expanded',open?'true':'false');
+  if(chev)chev.textContent=open?'إخفاء ▴':'عرض ▾';
+ };
+}
 /* ⚡ قارئ رسائل البنوك السعودية والتسجيل التلقائي (محلي 100%) */
 function normalizeDigits(s){
  return String(s??'')
@@ -1497,7 +1673,8 @@ function parseBankSms(raw){
   else if(/ابل\s*باي|apple\s*pay/i.test(noBal))title='شراء Apple Pay';
   else title='عملية شراء مدى';
  }
- return {type,amount,title,date:extractSmsDate(full),note:'رسالة بنكية'};
+ const cat=type==='expense'?guessCategory(title,full):undefined;
+ return {type,amount,title,cat,date:extractSmsDate(full),note:'رسالة بنكية'};
 }
 function parseBankBatch(text){
  const cleaned=normalizeDigits(text).trim();
@@ -1539,15 +1716,18 @@ function renderSmsPreview(){
  }
  smsSaveBtn.disabled=false;
  smsSaveBtn.textContent=smsParsed.length===1?'✅ حفظ العملية في الحركات':'✅ حفظ '+smsParsed.length+' عمليات في الحركات';
- smsPreview.innerHTML=smsParsed.map((tx,i)=>`
+ smsPreview.innerHTML=smsParsed.map((tx,i)=>{
+  const cObj=tx.type==='expense'?getTxCat(tx):null;
+  return `
   <div class="sms-prev-item">
    <div class="meta">
     <b>${tx.type==='income'?'💵 ':'🧾 '}${esc(tx.title)}</b>
-    <span>${tx.type==='income'?'دخل':'مصروف'} • ${tx.date}</span>
+    <span>${tx.type==='income'?'دخل':(cObj?cObj.icon+' '+cObj.name:'مصروف')} • ${tx.date}</span>
    </div>
    <span class="amount ${tx.type==='income'?'income':'expense'}">${tx.type==='income'?'+ ':'− '}${fmt(tx.amount)}</span>
    <button type="button" class="rm" data-sms-rm="${i}" aria-label="إزالة">✕</button>
-  </div>`).join('');
+  </div>`;
+ }).join('');
 }
 function refreshSmsParse(){smsParsed=parseBankBatch(smsInput.value);renderSmsPreview()}
 window.openSmsModal=(tab='paste',prefill='')=>{
@@ -1584,7 +1764,9 @@ smsSaveBtn.onclick=()=>{
  if(!smsParsed.length)return;
  const now=Date.now();
  smsParsed.forEach(tx=>{
-  db.transactions.push({id:now.toString(36)+Math.random().toString(36).slice(2,6),title:tx.title,amount:tx.amount,type:tx.type,date:tx.date,note:tx.note,autoTs:now});
+  const entry={id:now.toString(36)+Math.random().toString(36).slice(2,6),title:tx.title,amount:tx.amount,type:tx.type,date:tx.date,note:tx.note,autoTs:now};
+  if(tx.type==='expense')entry.cat=tx.cat||guessCategory(tx.title);
+  db.transactions.push(entry);
  });
  const count=smsParsed.length;
  save();renderAll();
@@ -1616,15 +1798,20 @@ function handleIncomingUrl(){
   const amount=cleanNum(q.get('amount')||'');
   const rawTitle=(q.get('title')||q.get('merchant')||'').trim();
   const type=q.get('type')==='income'?'income':'expense';
+  const rawCat=(q.get('cat')||'').trim();
   if(amount>0){
-   tx={type,amount,title:(rawTitle||'عملية Apple Pay').slice(0,120),date:extractSmsDate(q.get('date')||''),note:'تسجيل تلقائي'};
+   const title=(rawTitle||'عملية Apple Pay').slice(0,120);
+   const cat=type==='expense'?(CAT_MAP[rawCat]?rawCat:guessCategory(title)):undefined;
+   tx={type,amount,title,cat,date:extractSmsDate(q.get('date')||''),note:'تسجيل تلقائي'};
   }
  }
  history.replaceState({},'',location.pathname);
  if(tx){
   if(isRecentDuplicate(tx)){toast('تم تجاهل العملية لأنها مسجّلة للتو');return true}
   const now=Date.now();
-  db.transactions.push({id:now.toString(36)+Math.random().toString(36).slice(2,6),title:tx.title,amount:tx.amount,type:tx.type,date:tx.date,note:tx.note,autoTs:now});
+  const entry={id:now.toString(36)+Math.random().toString(36).slice(2,6),title:tx.title,amount:tx.amount,type:tx.type,date:tx.date,note:tx.note,autoTs:now};
+  if(tx.type==='expense')entry.cat=tx.cat||guessCategory(tx.title);
+  db.transactions.push(entry);
   save();renderAll();
   toast('⚡ تم التسجيل تلقائيًا: '+fmt(tx.amount)+' — '+tx.title);
   return true;
@@ -1751,13 +1938,13 @@ bulkSaveBtn.onclick=()=>{
 };
 /* التحديثات المهمة: غيّر رقم version فقط عند كل تحديث مهم لتظهر النافذة مرة واحدة للمستخدم */
 const APP_UPDATE={
- version:'2.6',
+ version:'2.7',
  title:'✨ جديد مِحساب',
- subtitle:'قارئ رسائل البنوك السعودية والتسجيل التلقائي لحظة السحب!',
+ subtitle:'فئات المصاريف وإحصائيات «وين تروح فلوسك؟» مع التصنيف التلقائي!',
  items:[
-  {icon:'⚡',title:'قارئ رسائل البنك والتسجيل التلقائي',desc:'اضغط أيقونة البرق ⚡ بالأعلى للصق رسالة البنك (أو عدة رسائل معًا) أو ربط Apple Pay ورسائل SMS لتسجيل المصاريف تلقائيًا بدون كتابة.'},
-  {icon:'📊',title:'بطاقة تقسيم الراتب (6 بنود)',desc:'تقسيم ذكي 50/25/10/5/5/5 مع رسم دائري وحساب هدف صندوق الطوارئ تلقائيًا.'},
-  {icon:'🇸🇦',title:'تقديم مواعيد الصرف للخميس تلقائيًا',desc:'إذا وافق أي موعد صرف يوم الجمعة يتقدّم تلقائيًا ليصبح الخميس.'}
+  {icon:'📊',title:'فئات المصاريف وإحصائيات «وين تروح فلوسك؟»',desc:'10 فئات مخصصة للسعودية (مطاعم، بقالة، بنزين، فواتير...) مع تصنيف تلقائي لأسماء المتاجر ورسائل البنوك ورسم دائري يوضح أكثر فئة تصرف عليها.'},
+  {icon:'💰',title:'بطاقة «كم باقي معك الآن؟»',desc:'في أعلى الرئيسية تشوف فورًا كم باقي معك بعد المصاريف اليومية، وبعد الالتزامات المتبقية، وبعد الديون والمخالفات.'},
+  {icon:'📋',title:'لصق قائمة دفعة واحدة وتنظيم المساحة',desc:'انسخ قائمة مستلزماتك النصية لتضاف كلها مرة واحدة، مع طي بطاقة «كيف تقسّم راتبك؟» تلقائيًا لتوفير المساحة.'}
  ]
 };
 const SEEN_UPDATE_KEY='mihsab-seen-update';
