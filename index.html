@@ -487,6 +487,8 @@ html[data-theme="dark"] .cat-chips button.active{background:#10b981;color:#04241
  <option value="grocery">🛒 بقالة ومقاضي</option>
  <option value="fuel">⛽ بنزين ومواصلات</option>
  <option value="bills">💡 فواتير ومرافق</option>
+ <option value="debts">💳 ديون وأقساط</option>
+ <option value="fines">🚗 مخالفات ورسوم</option>
  <option value="shopping">🛍️ تسوق وملابس</option>
  <option value="health">💊 صحة وصيدلية</option>
  <option value="fun">🎮 ترفيه وسفر</option>
@@ -1115,12 +1117,14 @@ function renderHome(){
  renderSpendStats();
  renderBudgetRule(inc,exp,allCommitEss,goals,paidDebts);
 }
-/* 🏷️ فئات المصاريف السعودية وإحصائيات «وين تروح فلوسك؟» */
+/* 🏷️ فئات المصاريف السعودية وإحصائيات «وين تروح فلوسك؟» (شاملة المصاريف والالتزامات والمستلزمات والديون والمخالفات) */
 const EXPENSE_CATS=[
  {id:'food',icon:'🍔',name:'مطاعم ومقاهي',color:'#ea580c',rx:/ستاربكس|starbucks|دانكن|dunkin|بارنز|barns|كوفي|coffee|قهوة|البيك|albaik|ماك|mcdonald|كودو|kudu|شاورما|هرفي|herfy|مطعم|مقهى|كافيه|هنقر|hunger|جاهز|jahez|كيتا|keeta|تويو|toyou|مرسول|mrsool|فطور|غداء|عشاء|أكل|اكل|بيتزا|برجر|شاي|عصير|حلى|مخبز|دونات/i},
- {id:'grocery',icon:'🛒',name:'بقالة ومقاضي',color:'#16a34a',rx:/بنده|بندة|panda|العثيم|othaim|الدانوب|danube|التميمي|tamimi|لولو|lulu|كارفور|carrefour|بقالة|بقاله|تموينات|مقاضي|سوبرماركت|نينجا|ninja|نانا|nana|خضار|فواكه|خبز|حليب|رز|دجاج|لحم|ماء|مياه\s*شرب|سوق\s*خضار/i},
+ {id:'grocery',icon:'🛒',name:'بقالة ومقاضي',color:'#16a34a',rx:/بنده|بندة|panda|العثيم|othaim|الدانوب|danube|التميمي|tamimi|لولو|lulu|كارفور|carrefour|بقالة|بقاله|تموينات|مقاضي|سوبرماركت|نينجا|ninja|نانا|nana|خضار|فواكه|خبز|حليب|رز|دجاج|لحم|ماء|مياه\s*شرب|سوق\s*خضار|مناديل|صابون|شامبو|زيت(?!\s*سيارة)/i},
  {id:'fuel',icon:'⛽',name:'بنزين ومواصلات',color:'#2563eb',rx:/بنزين|وقود|محطة|ساسكو|sasco|الدريس|aldrees|بترومين|petromin|أرامكو|aramco|أوبر|اوبر|uber|كريم|careem|بولت|bolt|سيارة|صيانة|غسيل|مواقف|مترو|قطار|حافلة|نقل|تاكسي|ليموزين|زيت\s*سيارة/i},
- {id:'bills',icon:'💡',name:'فواتير ومرافق',color:'#7c3aed',rx:/كهرباء|فاتورة\s*مياه|سداد|فاتورة|stc|موبايلي|mobily|زين|zain|إنترنت|انترنت|الياف|إيجار|ايجار|شقة|غاز|اتصالات|جوال|باقة/i},
+ {id:'bills',icon:'💡',name:'فواتير ومرافق',color:'#7c3aed',rx:/كهرباء|فاتورة\s*مياه|سداد|فاتورة|stc|موبايلي|mobily|زين|zain|إنترنت|انترنت|الياف|ألياف|إيجار|ايجار|شقة|غاز|اتصالات|جوال|باقة/i},
+ {id:'debts',icon:'💳',name:'ديون وأقساط',color:'#4f46e5',rx:/دين|قرض|تمويل|قسط|أقساط|اقساط|تابي|tabby|تمارا|tamara|فيزا|بطاقة\s*ائتمان|سلفة|مديونية/i},
+ {id:'fines',icon:'🚗',name:'مخالفات ورسوم',color:'#be123c',rx:/مخالفة|مخالفات|ساهر|مرور|غرامة|تأمين\s*سيارة|فحص\s*دوري|استمارة|تجديد\s*رخصة|إقامة|اقامة|جوازات|أبشر|ابشر/i},
  {id:'shopping',icon:'🛍️',name:'تسوق وملابس',color:'#db2777',rx:/أمازون|امازون|amazon|نون|noon|شي\s*ان|shein|جرير|jarir|إكسترا|اكسترا|extra|ملابس|عطر|عطور|حذاء|تسوق|مول|آيكيا|ايكيا|ikea|ترينديول|trendyol|زارا|zara|نايك|nike|إلكترونيات|جهاز|شاحن/i},
  {id:'health',icon:'💊',name:'صحة وصيدلية',color:'#dc2626',rx:/النهدي|nahdi|الدواء|aldawaa|صيدلية|صيدليه|دواء|علاج|مستشفى|عيادة|طبيب|دكتور|أسنان|اسنان|مختبر|تحليل|نظارة|تأمين\s*طبي/i},
  {id:'fun',icon:'🎮',name:'ترفيه وسفر',color:'#d97706',rx:/سينما|cinema|فوكس|vox|موفي|muvi|سفر|فندق|طيران|الخطوط|تذكرة|بوكينج|booking|نادي|جيم|gym|وقت\s*اللياقة|نتفليكس|netflix|شاهد|shahid|يوتيوب|spotify|ألعاب|العاب|بلايستيشن|رحلة|استراحة|شاليه/i},
@@ -1129,22 +1133,40 @@ const EXPENSE_CATS=[
  {id:'other',icon:'📦',name:'أخرى',color:'#64748b',rx:null}
 ];
 const CAT_MAP=Object.fromEntries(EXPENSE_CATS.map(c=>[c.id,c]));
-function guessCategory(title,extra=''){
+const CAT_MATCH_ORDER=['debts','fines','food','grocery','fuel','bills','shopping','health','fun','family','charity'];
+const SEC_DEFAULT_CAT={transactions:'other',commitments:'bills',essentials:'grocery',debts:'debts',violations:'fines'};
+const SPEND_SECS=['commitments','essentials','debts','violations'];
+function guessCategory(title,extra='',secKey=''){
  const txt=(String(title||'')+' '+String(extra||'')).trim();
- if(!txt)return 'other';
- for(const c of EXPENSE_CATS){if(c.rx&&c.rx.test(txt))return c.id}
- return 'other';
+ if(txt){
+  for(const id of CAT_MATCH_ORDER){
+   const c=CAT_MAP[id];
+   if(c&&c.rx&&c.rx.test(txt))return id;
+  }
+ }
+ return SEC_DEFAULT_CAT[secKey]||'other';
 }
-function getTxCat(tx){
+function getTxCat(tx,secKey='transactions'){
  if(tx&&tx.cat&&CAT_MAP[tx.cat])return CAT_MAP[tx.cat];
- return CAT_MAP[guessCategory(tx?.title||'',tx?.note||'')]||CAT_MAP.other;
+ return CAT_MAP[guessCategory(tx?.title||'',tx?.note||'',secKey)]||CAT_MAP.other;
 }
 let spendPeriod='month';
 window.setSpendPeriod=p=>{spendPeriod=p;renderSpendStats()};
+let txFilter='all';
+const secCatFilter={transactions:'all',commitments:'all',debts:'all',essentials:'all',violations:'all'};
+window.setTxFilter=f=>{txFilter=f;if(f==='income')secCatFilter.transactions='all';renderSection('transactions')};
+window.setSecCatFilter=(key,c)=>{secCatFilter[key]=c;if(key==='transactions'&&c!=='all'&&txFilter==='income')txFilter='expense';renderSection(key)};
 window.jumpToCat=catId=>{
- txFilter='expense';txCatFilter=catId;
- switchTab('transactions');
- renderSection('transactions');
+ const order=['transactions','commitments','essentials','debts','violations'];
+ let target='transactions';
+ for(const k of order){
+  const list=k==='transactions'?db.transactions.filter(x=>x.type==='expense'):(db[k]||[]);
+  if(list.some(x=>getTxCat(x,k).id===catId)){target=k;break}
+ }
+ if(target==='transactions')txFilter='expense';
+ secCatFilter[target]=catId;
+ switchTab(target);
+ renderSection(target);
 };
 function makeSpendDonut(rows){
  const C=175.93;let off=0;
@@ -1155,35 +1177,57 @@ function makeSpendDonut(rows){
  }).join('');
  return `<svg class="spend-donut" viewBox="0 0 72 72" aria-hidden="true"><g transform="rotate(-90 36 36)">${arcs}</g><text x="36" y="40" text-anchor="middle" font-size="14">${rows[0]?rows[0].cat.icon:'📊'}</text></svg>`;
 }
+function collectSpendEntries(period){
+ const curYM=new Date().toISOString().slice(0,7);
+ const entries=[];
+ db.transactions.forEach(x=>{
+  if(x.type!=='expense')return;
+  if(period==='month'&&!(x.date||'').startsWith(curYM))return;
+  const amt=+x.amount||0;if(amt<=0)return;
+  entries.push({amt,catId:getTxCat(x,'transactions').id});
+ });
+ SPEND_SECS.forEach(sec=>{
+  (db[sec]||[]).forEach(x=>{
+   if(period==='paid'&&!x.paid)return;
+   const amt=+x.amount||0;if(amt<=0)return;
+   entries.push({amt,catId:getTxCat(x,sec).id});
+  });
+ });
+ return entries;
+}
 function renderSpendStats(){
  const el=document.getElementById('spendCard');if(!el)return;
- const curYM=new Date().toISOString().slice(0,7);
- const allExp=db.transactions.filter(x=>x.type==='expense');
- const filtered=spendPeriod==='month'?allExp.filter(x=>(x.date||'').startsWith(curYM)):allExp;
- const total=sum(filtered);
+ const entries=collectSpendEntries(spendPeriod);
+ const total=entries.reduce((s,e)=>s+e.amt,0);
+ const scopeDesc=spendPeriod==='paid'
+  ?'يشمل المصاريف اليومية + ما تم سداده فعليًا فقط'
+  :'يشمل المصاريف + الالتزامات والمستلزمات والديون والمخالفات';
  const header=`
   <div class="spend-head">
    <h3 id="spendHeading">📊 وين تروح فلوسك؟</h3>
-   <div class="spend-period" role="group" aria-label="فترة الإحصائيات">
+   <div class="spend-period" role="group" aria-label="نطاق الإحصائيات">
     <button type="button" class="${spendPeriod==='month'?'active':''}" onclick="setSpendPeriod('month')">هذا الشهر</button>
-    <button type="button" class="${spendPeriod==='all'?'active':''}" onclick="setSpendPeriod('all')">كل الوقت</button>
+    <button type="button" class="${spendPeriod==='paid'?'active':''}" onclick="setSpendPeriod('paid')">المسدّد</button>
+    <button type="button" class="${spendPeriod==='all'?'active':''}" onclick="setSpendPeriod('all')">الكل</button>
    </div>
   </div>`;
- if(!filtered.length||total<=0){
-  el.innerHTML=header+`<div class="small" style="text-align:center;padding:12px 6px">لا توجد مصاريف مسجلة ${spendPeriod==='month'?'هذا الشهر':'بعد'}. أضف مصروفًا مع فئته (مطاعم، بقالة، بنزين...) لتظهر إحصائياتك هنا تلقائيًا.</div>`;
+ if(!entries.length||total<=0){
+  el.innerHTML=header+`<div class="small" style="text-align:center;padding:12px 6px">لا توجد مصاريف ${spendPeriod==='paid'?'أو بنود مسدّدة ':'مسجلة '}بعد. أضف مصروفًا أو التزامًا أو مستلزمًا مع فئته لتظهر إحصائياتك هنا تلقائيًا.</div>`;
   return;
  }
  const totals={};
- filtered.forEach(x=>{const c=getTxCat(x).id;totals[c]=(totals[c]||0)+(+x.amount||0)});
+ entries.forEach(e=>{totals[e.catId]=(totals[e.catId]||0)+e.amt});
  const rows=Object.entries(totals)
   .map(([id,amt])=>({cat:CAT_MAP[id]||CAT_MAP.other,amt,pct:(amt/total)*100}))
   .sort((a,b)=>b.amt-a.amt);
  const top=rows[0];
+ const topLbl=spendPeriod==='month'?'أكثر فئة تروح فيها فلوسك (هذا الشهر)':(spendPeriod==='paid'?'أكثر فئة صرفت وسدّدت فيها فعليًا':'أكثر فئة تروح فيها فلوسك (إجمالًا)');
  el.innerHTML=header+`
+  <div class="small" style="margin:-4px 0 8px">${scopeDesc}</div>
   <div class="spend-top">
    ${makeSpendDonut(rows)}
    <div class="spend-top-meta">
-    <span class="s-lbl">أكثر فئة صرفت عليها (${spendPeriod==='month'?'هذا الشهر':'إجمالًا'})</span>
+    <span class="s-lbl">${topLbl}</span>
     <b>${top.cat.icon} ${top.cat.name}</b>
     <span class="s-sub">${fmt(top.amt)} (${Math.round(top.pct)}%) من أصل ${fmt(total)}</span>
    </div>
@@ -1202,28 +1246,25 @@ function renderSpendStats(){
   </div>`;
 }
 const SECTIONS={
- transactions:{title:'🧾 المصاريف والدخل',add:'+ إضافة حركة',type:true,date:true},
- commitments:{title:'📌 الالتزامات الشهرية',add:'+ إضافة التزام',day:true,priority:true,paid:true},
- debts:{title:'💳 الديون',add:'+ إضافة دين',day:true,priority:true,paid:true},
- essentials:{title:'🛒 المستلزمات الشهرية',add:'+ إضافة مستلزم',day:true,paid:true},
+ transactions:{title:'🧾 المصاريف والدخل',add:'+ إضافة حركة',type:true,cat:true,date:true},
+ commitments:{title:'📌 الالتزامات الشهرية',add:'+ إضافة التزام',cat:true,day:true,priority:true,paid:true},
+ debts:{title:'💳 الديون',add:'+ إضافة دين',cat:true,day:true,priority:true,paid:true},
+ essentials:{title:'🛒 المستلزمات الشهرية',add:'+ إضافة مستلزم',cat:true,day:true,paid:true},
  goals:{title:'🎯 أهداف الادخار',add:'+ إضافة هدف',date:true,priority:true,saved:true,amountLabel:'مبلغ الهدف (ريال)'},
- violations:{title:'🚗 المخالفات',add:'+ إضافة مخالفة',date:true,priority:true,paid:true}
+ violations:{title:'🚗 المخالفات',add:'+ إضافة مخالفة',cat:true,date:true,priority:true,paid:true}
 };
 const sorted=list=>[...list].sort((a,b)=>(a.paid?1:0)-(b.paid?1:0)||(a.priority||999)-(b.priority||999));
-let txFilter='all';
-let txCatFilter='all';
-window.setTxFilter=f=>{txFilter=f;if(f==='income')txCatFilter='all';renderSection('transactions')};
-window.setTxCatFilter=c=>{txCatFilter=c;if(c!=='all'&&txFilter==='income')txFilter='expense';renderSection('transactions')};
 function renderSection(key){
  const cfg=SECTIONS[key],el=document.getElementById('tab-'+key);
  let list=cfg.priority||cfg.paid?sorted(db[key]):[...db[key]];
  let header='';
+ const activeCat=secCatFilter[key]||'all';
  if(key==='transactions'){
   const inc=sum(db.transactions.filter(x=>x.type==='income'));
   const exp=sum(db.transactions.filter(x=>x.type==='expense'));
   const catChips=txFilter!=='income'?`<div class="cat-chips" role="group" aria-label="تصفية حسب الفئة">
-   <button type="button" class="${txCatFilter==='all'?'active':''}" onclick="setTxCatFilter('all')">كل الفئات</button>
-   ${EXPENSE_CATS.map(c=>`<button type="button" class="${txCatFilter===c.id?'active':''}" onclick="setTxCatFilter('${c.id}')">${c.icon} ${c.name}</button>`).join('')}
+   <button type="button" class="${activeCat==='all'?'active':''}" onclick="setSecCatFilter('transactions','all')">كل الفئات</button>
+   ${EXPENSE_CATS.map(c=>`<button type="button" class="${activeCat===c.id?'active':''}" onclick="setSecCatFilter('transactions','${c.id}')">${c.icon} ${c.name}</button>`).join('')}
   </div>`:'';
   header=`<div class="summary">
    <div class="stat"><span class="small">إجمالي الدخل</span><b class="income">+ ${fmt(inc)}</b></div>
@@ -1233,10 +1274,17 @@ function renderSection(key){
    ${[['all','الكل'],['income','الدخل'],['expense','المصاريف']].map(([v,t])=>`<button type="button" class="${txFilter===v?'active':''}" aria-pressed="${txFilter===v}" onclick="setTxFilter('${v}')">${t}</button>`).join('')}
   </div>${catChips}`;
   if(txFilter!=='all')list=list.filter(x=>x.type===txFilter);
-  if(txCatFilter!=='all')list=list.filter(x=>x.type==='expense'&&getTxCat(x).id===txCatFilter);
+  if(activeCat!=='all')list=list.filter(x=>x.type==='expense'&&getTxCat(x,'transactions').id===activeCat);
  }else if(cfg.paid){
   const unpaid=sum(db[key].filter(x=>!x.paid)),paid=sum(db[key].filter(x=>x.paid));
-  header=`<p class="small">المتبقي غير المسدد: <b>${fmt(unpaid)}</b>${paid?' • المسدد: <b>'+fmt(paid)+'</b>':''}</p>`;
+  const usedIds=[...new Set(db[key].map(x=>getTxCat(x,key).id))];
+  if(activeCat!=='all'&&!usedIds.includes(activeCat))usedIds.push(activeCat);
+  const secChips=cfg.cat&&db[key].length?`<div class="cat-chips" role="group" aria-label="تصفية حسب الفئة">
+   <button type="button" class="${activeCat==='all'?'active':''}" onclick="setSecCatFilter('${key}','all')">كل الفئات</button>
+   ${usedIds.map(id=>CAT_MAP[id]).filter(Boolean).map(c=>`<button type="button" class="${activeCat===c.id?'active':''}" onclick="setSecCatFilter('${key}','${c.id}')">${c.icon} ${c.name}</button>`).join('')}
+  </div>`:'';
+  header=`<p class="small">المتبقي غير المسدد: <b>${fmt(unpaid)}</b>${paid?' • المسدد: <b>'+fmt(paid)+'</b>':''}</p>${secChips}`;
+  if(cfg.cat&&activeCat!=='all')list=list.filter(x=>getTxCat(x,key).id===activeCat);
  }else if(key==='goals'){
   header=`<p class="small">إجمالي الأهداف: <b>${fmt(sum(db.goals))}</b> • المدخر: <b>${fmt(sum(db.goals,x=>+x.saved||0))}</b></p>`;
  }
@@ -1248,7 +1296,8 @@ function renderSection(key){
  el.innerHTML=`<h2>${cfg.title}</h2>${header}${addBar}`+
  (list.length?list.map(x=>{
   const isTx=key==='transactions',sign=isTx?(x.type==='income'?'+ ':'− '):'',cls=isTx?(x.type==='income'?'income':'expense'):'';
-  const catObj=isTx&&x.type==='expense'?getTxCat(x):null;
+  const showCat=cfg.cat&&(!isTx||x.type==='expense');
+  const catObj=showCat?getTxCat(x,key):null;
   const catBadge=catObj?` <span class="cat-pill" style="border-color:${catObj.color}44">${catObj.icon} ${catObj.name}</span>`:'';
   return `<div class="item${x.paid?' paid':''}"><div class="item-main"><b>${isTx?(x.type==='income'?'💵 ':'🧾 '):''}${esc(x.title)}</b>${catBadge} ${x.priority?`<span class="badge">الأولوية ${x.priority}</span>`:''} ${x.paid?'<span class="badge paid-badge">تم السداد ✓</span>':''}<br><span class="small">${x.date?dateText(new Date(x.date+'T00:00:00')):''}${x.day?'يوم '+x.day+' من كل شهر':''}${x.note?' • '+esc(x.note):''}</span>${key==='goals'?`<br><span class="small">ادخرت ${fmt(x.saved||0)} من ${fmt(x.amount)}</span><progress max="${x.amount||1}" value="${Math.min(x.saved||0,x.amount||0)}"></progress>`:''}</div><div class="item-side"><div class="amount ${cls}">${sign}${fmt(x.amount)}</div><div class="actions">${cfg.paid?`<button type="button" onclick="togglePaid('${key}','${x.id}')">${x.paid?'↩ تراجع':'✓ تم السداد'}</button>`:''}${key==='goals'?`<button type="button" onclick="openDeposit('${x.id}')">+ إيداع</button>`:''}<button type="button" onclick="openForm('${key}','${x.id}')">تعديل</button><button type="button" onclick="delItem('${key}','${x.id}')">حذف</button></div></div></div>`;
  }).join(''):'<div class="empty">لا شيء هنا بعد. اضغط زر الإضافة للبدء.</div>');
@@ -1256,15 +1305,18 @@ function renderSection(key){
 function renderAll(){renderHome();Object.keys(SECTIONS).forEach(renderSection)}
 let currentKey=null;
 let catTouched=false;
+function isCatVisible(){
+ const cfg=SECTIONS[currentKey];
+ return Boolean(cfg&&cfg.cat&&(currentKey!=='transactions'||document.getElementById('f-type').value==='expense'));
+}
 function syncCatVisibility(){
- const show=currentKey==='transactions'&&document.getElementById('f-type').value==='expense';
- document.getElementById('f-cat-wrap').style.display=show?'':'none';
+ document.getElementById('f-cat-wrap').style.display=isCatVisible()?'':'none';
 }
 document.getElementById('f-type').addEventListener('change',syncCatVisibility);
 document.getElementById('f-cat').addEventListener('change',()=>{catTouched=true});
 document.getElementById('f-title').addEventListener('input',()=>{
- if(currentKey!=='transactions'||catTouched||document.getElementById('f-type').value!=='expense')return;
- const guessed=guessCategory(document.getElementById('f-title').value);
+ if(catTouched||!isCatVisible())return;
+ const guessed=guessCategory(document.getElementById('f-title').value,'',currentKey);
  if(guessed)document.getElementById('f-cat').value=guessed;
 });
 window.openForm=(key,id,defaultType)=>{
@@ -1276,7 +1328,7 @@ window.openForm=(key,id,defaultType)=>{
  document.getElementById('f-amount').value=x.amount??'';
  document.getElementById('amountLabel').textContent=cfg.amountLabel||'المبلغ (ريال)';
  document.getElementById('f-type').value=x.type||defaultType||'expense';
- document.getElementById('f-cat').value=x.cat||(x.title?guessCategory(x.title):'food');
+ document.getElementById('f-cat').value=x.cat||(x.title?guessCategory(x.title,x.note,key):(key==='transactions'?'food':(SEC_DEFAULT_CAT[key]||'other')));
  document.getElementById('f-date').value=x.date||new Date().toISOString().slice(0,10);
  document.getElementById('f-day').value=x.day||'';
  document.getElementById('f-saved').value=x.saved||0;
@@ -1351,8 +1403,10 @@ document.getElementById('form').addEventListener('submit',e=>{
   note:document.getElementById('f-note').value.trim()};
  if(cfg.type){
   item.type=document.getElementById('f-type').value;
-  if(item.type==='expense')item.cat=document.getElementById('f-cat').value||guessCategory(title);
+  if(item.type==='expense')item.cat=document.getElementById('f-cat').value||guessCategory(title,'',key);
   else delete item.cat;
+ }else if(cfg.cat){
+  item.cat=document.getElementById('f-cat').value||guessCategory(title,'',key);
  }
  if(cfg.date)item.date=date;
  if(cfg.day)item.day=day;
@@ -1447,6 +1501,8 @@ function sanitizeImported(raw){
    if(k==='transactions'){
     item.type=x.type==='income'?'income':'expense';
     if(item.type==='expense'&&x.cat&&CAT_MAP[x.cat])item.cat=x.cat;
+   }else if(SPEND_SECS.includes(k)&&x.cat&&CAT_MAP[x.cat]){
+    item.cat=x.cat;
    }
    if(x.date&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&!isNaN(new Date(x.date+'T00:00:00')))item.date=x.date;
    if(x.day&&Number.isInteger(+x.day)&&+x.day>=1&&+x.day<=31)item.day=+x.day;
@@ -1875,12 +1931,15 @@ function renderBulkPreview(){
  bulkSum.textContent='عدد البنود: '+bulkItems.length+' • الإجمالي: '+fmt(total)+(needPrice?' (أدخل السعر للبنود بدون مبلغ)':'');
  bulkSaveBtn.disabled=needPrice;
  bulkSaveBtn.textContent='✅ إضافة '+bulkItems.length+(bulkItems.length===1?' بند':' بنود')+' إلى '+SECTIONS[bulkKey].title.replace(/^[^\s]+\s/,'');
- bulkPreview.innerHTML=bulkItems.map((it,i)=>`
+ bulkPreview.innerHTML=bulkItems.map((it,i)=>{
+  const cObj=CAT_MAP[guessCategory(it.title,'',bulkKey)]||CAT_MAP.other;
+  return `
   <div class="sms-prev-item">
-   <div class="meta"><b>${esc(it.title)}</b></div>
+   <div class="meta"><b>${esc(it.title)}</b><span>${cObj.icon} ${cObj.name}</span></div>
    <input type="number" class="bulk-amt" min="${bulkKey==='essentials'?0:0.01}" max="${MAX_AMOUNT}" step="0.01" inputmode="decimal" data-bulk-amt="${i}" value="${it.amount||''}" placeholder="السعر">
    <button type="button" class="rm" data-bulk-rm="${i}" aria-label="إزالة">✕</button>
-  </div>`).join('');
+  </div>`;
+ }).join('');
 }
 function refreshBulkParse(){bulkItems=parseBulkList(bulkInput.value);renderBulkPreview()}
 window.openBulkModal=(key='essentials')=>{
@@ -1926,7 +1985,7 @@ bulkSaveBtn.onclick=()=>{
  if(bulkKey!=='essentials'&&bulkItems.some(x=>!(+x.amount>0))){toast('أدخل مبلغًا أكبر من صفر لكل بند');return}
  const now=Date.now();
  bulkItems.forEach((it,idx)=>{
-  const entry={id:now.toString(36)+idx.toString(36)+Math.random().toString(36).slice(2,5),title:it.title,amount:Math.round((+it.amount||0)*100)/100,note:''};
+  const entry={id:now.toString(36)+idx.toString(36)+Math.random().toString(36).slice(2,5),title:it.title,amount:Math.round((+it.amount||0)*100)/100,note:'',cat:guessCategory(it.title,'',bulkKey)};
   if(day)entry.day=day;
   db[bulkKey].push(entry);
  });
