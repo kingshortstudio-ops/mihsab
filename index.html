@@ -321,6 +321,48 @@ html[data-theme="dark"] .url-copy button{background:#10b981;color:#04241a}
 .cat-chips button{flex:none;min-height:36px;padding:5px 11px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--muted);font-size:.76rem;font-weight:800;white-space:nowrap}
 .cat-chips button.active{background:#065f46;color:#fff;border-color:#065f46}
 html[data-theme="dark"] .cat-chips button.active{background:#10b981;color:#04241a;border-color:#10b981}
+.wallet-btns{display:flex;align-items:center;gap:5px;flex:none}
+.wallet-cmp{display:inline-flex;align-items:center;gap:5px;font-size:.71rem;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.15);color:#fff;margin:0 0 8px}
+.wallet-cmp.good{background:rgba(16,185,129,.28);color:#d1fae5}
+.wallet-cmp.bad{background:rgba(251,191,36,.26);color:#fef3c7}
+.spend-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.spend-limit-btn{min-height:34px;padding:4px 10px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--brand);font-size:.73rem;font-weight:800;white-space:nowrap}
+.spend-limit-btn:hover{border-color:var(--brand)}
+.spend-alert{border-radius:11px;padding:8px 10px;margin:0 0 9px;font-size:.77rem;font-weight:800;line-height:1.45;display:flex;align-items:center;gap:6px}
+.spend-alert.warn{background:var(--warn-bg);border:1px solid var(--warn-border);color:#92400e}
+.spend-alert.over{background:var(--danger-bg);border:1px solid #fecaca;color:var(--danger)}
+html[data-theme="dark"] .spend-alert.warn{color:#fde68a}
+html[data-theme="dark"] .spend-alert.over{border-color:#7f1d1d}
+.cap-tag{display:inline-block;font-size:.67rem;font-weight:900;padding:1px 6px;border-radius:999px;margin-inline-start:4px;vertical-align:middle}
+.cap-tag.ok{background:#e6f4f1;color:#065f46}
+.cap-tag.warn{background:#fef3c7;color:#92400e}
+.cap-tag.over{background:#fee2e2;color:#b91c1c}
+html[data-theme="dark"] .cap-tag.ok{background:#123c30;color:#a7f3d0}
+html[data-theme="dark"] .cap-tag.warn{background:#4a3510;color:#fde68a}
+html[data-theme="dark"] .cap-tag.over{background:#5b1b25;color:#fecdd3}
+#monthDlg,#limitsDlg{width:min(94vw,520px);max-height:88vh;border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.m-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0}
+.m-summary div{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:8px;text-align:center}
+.m-summary span{display:block;font-size:.7rem;color:var(--muted)}
+.m-summary b{display:block;font-size:.9rem;margin-top:2px;color:var(--text)}
+.m-checks{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.m-check{display:flex;align-items:flex-start;gap:9px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:9px 11px;cursor:pointer;margin:0;font-weight:700;font-size:.83rem}
+.m-check input{width:19px;height:19px;min-height:19px;margin:2px 0 0;flex:none;accent-color:#065f46}
+.m-check small{display:block;font-weight:500;font-size:.73rem;color:var(--muted);margin-top:2px}
+.hist-list{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.hist-card{background:var(--surface2);border:1px solid var(--border);border-radius:13px;padding:10px 12px}
+.hist-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.hist-top b{font-size:.92rem;color:var(--text)}
+.hist-del{border:1px solid var(--border);background:var(--surface);color:var(--danger);border-radius:8px;padding:4px 9px;min-height:32px;font-size:.74rem;font-weight:800}
+.hist-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:.74rem}
+.hist-nums div{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:6px;text-align:center}
+.hist-nums span{display:block;color:var(--muted);font-size:.67rem}
+.hist-nums b{display:block;font-size:.82rem;margin-top:1px}
+.lim-list{display:flex;flex-direction:column;gap:7px;margin:10px 0;max-height:48vh;overflow-y:auto;padding-left:2px}
+.lim-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:7px 10px}
+.lim-name{font-size:.84rem;font-weight:800;min-width:0;flex:1}
+.lim-name small{display:block;font-size:.7rem;color:var(--muted);font-weight:600}
+.lim-inp{width:110px!important;min-height:38px!important;padding:6px 8px!important;font-size:.86rem;text-align:center;flex:none}
 @media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -637,6 +679,50 @@ html[data-theme="dark"] .cat-chips button.active{background:#10b981;color:#04241
   <div class="form-actions">
    <button type="button" class="cancel" id="bulkClose">إغلاق</button>
    <button type="button" class="save" id="bulkSaveBtn" disabled>إضافة القائمة</button>
+  </div>
+ </div>
+</dialog>
+
+<dialog id="monthDlg" aria-labelledby="monthTitle">
+ <div class="dialog-box">
+  <h2 id="monthTitle">🗓️ إدارة الشهر والأرشيف</h2>
+  <p class="small">أغلق شهرك الحالي واحفظ ملخصه لتبدأ الشهر الجديد بصفحة نظيفة ومقارنة دقيقة.</p>
+  <div class="sms-tabs" role="tablist" aria-label="إدارة الشهر والأرشيف">
+   <button type="button" class="active" data-mtab="close" role="tab" aria-selected="true">🔄 بدء شهر جديد</button>
+   <button type="button" data-mtab="archive" role="tab" aria-selected="false" id="monthArchiveTab">🗓️ الأرشيف</button>
+  </div>
+  <div id="monthPane-close" class="sms-pane active">
+   <label for="m-label" style="margin-top:4px">اسم الشهر المنتهي (سيُحفظ في الأرشيف)</label>
+   <input id="m-label" maxlength="40" placeholder="مثال: ديسمبر 2026">
+   <div id="mSummary" class="m-summary"></div>
+   <div class="m-checks">
+    <label class="m-check"><input type="checkbox" id="m-archive" checked><span>أرشفة ملخص الشهر الحالي<small>يحفظ الدخل والصرف والصافي وأكثر فئة للمقارنة بالشهر القادم.</small></span></label>
+    <label class="m-check"><input type="checkbox" id="m-reset-paid" checked><span>إعادة فتح الالتزامات والمستلزمات الشهرية<small>تصفير علامة (✓) فقط بدون حذف أي بند لتستعد للشهر الجديد.</small></span></label>
+    <label class="m-check"><input type="checkbox" id="m-clear-tx" checked><span>بدء سجل حركات جديد لهذا الشهر<small>يمسح حركات الشهر الماضي بعد حفظ ملخصها في الأرشيف.</small></span></label>
+    <label class="m-check" id="m-rollover-wrap"><input type="checkbox" id="m-rollover" checked><span id="m-rollover-lbl">ترحيل المتبقي كرصيد افتتاحي<small>يضيف الصافي المتبقي كدخل افتتاحي في الشهر الجديد.</small></span></label>
+   </div>
+   <div class="form-actions">
+    <button type="button" class="cancel" id="monthCloseBtn">إغلاق</button>
+    <button type="button" class="save" id="monthStartBtn">🔄 بدء الشهر الجديد</button>
+   </div>
+  </div>
+  <div id="monthPane-archive" class="sms-pane">
+   <div id="monthArchiveList" class="hist-list"></div>
+   <button type="button" class="info-close" id="monthCloseArchive" style="margin-top:8px">إغلاق</button>
+  </div>
+ </div>
+</dialog>
+
+<dialog id="limitsDlg" aria-labelledby="limitsTitle">
+ <div class="dialog-box">
+  <h2 id="limitsTitle">🎯 حدود الميزانية الشهرية للفئات</h2>
+  <p class="small">حدد سقفًا شهريًا لكل فئة تهمك (اتركه فارغًا بدون حد)، وسينبّهك مِحساب عند الوصول لـ 80% أو عند التجاوز.</p>
+  <div id="limitsTotal" class="bulk-sum"></div>
+  <div id="limitsList" class="lim-list"></div>
+  <div class="form-actions">
+   <button type="button" class="cancel" id="limitsClose">إغلاق</button>
+   <button type="button" class="cancel" id="limitsClearBtn" style="flex:.65;color:var(--danger)">مسح الكل</button>
+   <button type="button" class="save" id="limitsSaveBtn">حفظ الحدود ✅</button>
   </div>
  </div>
 </dialog>
@@ -1066,6 +1152,14 @@ function renderBudgetRule(inc,exp,allCommitEss,goalsSaved,paidDebts){
    </div>`;
  }
 }
+const HISTORY_KEY='mihsab-history-v1';
+let historyList=[];
+try{const h=JSON.parse(localStorage.getItem(HISTORY_KEY));if(Array.isArray(h))historyList=h.filter(x=>x&&typeof x==='object'&&x.label)}catch(e){}
+const saveHistory=()=>{try{localStorage.setItem(HISTORY_KEY,JSON.stringify(historyList))}catch(e){}};
+const CAT_LIMITS_KEY='mihsab-cat-limits-v1';
+let catLimits={};
+try{const cl=JSON.parse(localStorage.getItem(CAT_LIMITS_KEY));if(cl&&typeof cl==='object'&&!Array.isArray(cl))catLimits=cl}catch(e){}
+const saveCatLimits=()=>{try{localStorage.setItem(CAT_LIMITS_KEY,JSON.stringify(catLimits))}catch(e){}};
 function renderHome(){
  const SAUDI=getSaudiDates();
  mini(document.getElementById('saudiMini'),SAUDI,'');
@@ -1090,16 +1184,28 @@ function renderHome(){
  const afterCommit=cashLeft-unpaidCommitEss;
  const afterAll=afterCommit-debts;
  const spentPct=inc>0?Math.min(100,Math.max(0,Math.round((spentTotal/inc)*100))):0;
+ let cmpHtml='';
+ const prevM=historyList[0];
+ if(prevM&&prevM.spent>0&&spentTotal>0){
+  const diffPct=Math.round(((spentTotal-prevM.spent)/prevM.spent)*100);
+  if(diffPct<=-2)cmpHtml=`<div class="wallet-cmp good">📉 صرفت أقل بـ ${Math.abs(diffPct)}% عن ${esc(prevM.label)}</div>`;
+  else if(diffPct>=2)cmpHtml=`<div class="wallet-cmp bad">📈 صرفت أكثر بـ ${diffPct}% عن ${esc(prevM.label)}</div>`;
+  else cmpHtml=`<div class="wallet-cmp">⚖️ صرفك مطابق تقريبًا لشهر ${esc(prevM.label)}</div>`;
+ }
  const wc=document.getElementById('walletCard');
  if(wc){
   wc.classList.toggle('deficit',cashLeft<0);
   wc.innerHTML=`
    <div class="wallet-top">
     <span class="wallet-lbl">💰 كم باقي معك الآن؟</span>
-    <button type="button" class="wallet-inc-btn" onclick="openForm('transactions',null,'income')">+ إضافة دخل</button>
+    <div class="wallet-btns">
+     <button type="button" class="wallet-inc-btn" onclick="openForm('transactions',null,'income')">+ دخل</button>
+     <button type="button" class="wallet-inc-btn" id="monthOpenBtn" onclick="openMonthModal('close')">🔄 شهر جديد${historyList.length?' ('+historyList.length+')':''}</button>
+    </div>
    </div>
    <div class="wallet-main">${fmt(cashLeft)}</div>
    <div class="wallet-sub">${inc>0?`صُرف وسُدِّد ${fmt(spentTotal)} (${spentPct}%) من أصل ${fmt(inc)}`:'سجّل دخلك أو راتبك لتظهر لك الحسبة تلقائيًا'}</div>
+   ${cmpHtml}
    ${inc>0?`<div class="wallet-bar" aria-hidden="true"><span style="width:${spentPct}%"></span></div>`:''}
    <div class="wallet-grid">
     <div class="wallet-pill${afterCommit<0?' neg':''}">
@@ -1199,16 +1305,35 @@ function collectSpendEntries(period){
  });
  return entries;
 }
+function getCatMonthTotals(){
+ const totals={};
+ collectSpendEntries('month').forEach(e=>{totals[e.catId]=(totals[e.catId]||0)+e.amt});
+ return totals;
+}
+function checkCatLimitToast(catId){
+ const lim=+catLimits[catId]||0;
+ if(!(lim>0))return false;
+ const spent=getCatMonthTotals()[catId]||0;
+ const pct=Math.round((spent/lim)*100);
+ const c=CAT_MAP[catId]||CAT_MAP.other;
+ if(spent>lim){toast('🚨 تجاوزت حد '+c.icon+' '+c.name+' بـ '+fmt(spent-lim));return true}
+ if(pct>=80){toast('⚠️ وصلت '+pct+'% من حد '+c.icon+' '+c.name+' الشهري');return true}
+ return false;
+}
 function renderSpendStats(){
  const el=document.getElementById('spendCard');if(!el)return;
  const entries=collectSpendEntries(spendPeriod);
  const total=entries.reduce((s,e)=>s+e.amt,0);
+ const limCount=Object.values(catLimits).filter(v=>+v>0).length;
  const header=`
   <div class="spend-head">
    <h3 id="spendHeading">📊 وين تروح فلوسك؟</h3>
-   <div class="spend-period" role="group" aria-label="فترة الإحصائيات">
-    <button type="button" class="${spendPeriod==='month'?'active':''}" onclick="setSpendPeriod('month')">هذا الشهر</button>
-    <button type="button" class="${spendPeriod==='all'?'active':''}" onclick="setSpendPeriod('all')">كل الوقت</button>
+   <div class="spend-controls">
+    <button type="button" class="spend-limit-btn" id="limitsOpenBtn" onclick="openLimitsModal()">🎯 حدود الفئات${limCount?' ('+limCount+')':''}</button>
+    <div class="spend-period" role="group" aria-label="فترة الإحصائيات">
+     <button type="button" class="${spendPeriod==='month'?'active':''}" onclick="setSpendPeriod('month')">هذا الشهر</button>
+     <button type="button" class="${spendPeriod==='all'?'active':''}" onclick="setSpendPeriod('all')">كل الوقت</button>
+    </div>
    </div>
   </div>`;
  if(!entries.length||total<=0){
@@ -1218,12 +1343,23 @@ function renderSpendStats(){
  const totals={};
  entries.forEach(e=>{totals[e.catId]=(totals[e.catId]||0)+e.amt});
  const rows=Object.entries(totals)
-  .map(([id,amt])=>({cat:CAT_MAP[id]||CAT_MAP.other,amt,pct:(amt/total)*100}))
+  .map(([id,amt])=>({cat:CAT_MAP[id]||CAT_MAP.other,amt,pct:(amt/total)*100,lim:spendPeriod==='month'?(+catLimits[id]||0):0}))
   .sort((a,b)=>b.amt-a.amt);
  const top=rows[0];
  const topLbl=spendPeriod==='month'?'أكثر فئة صرفت عليها فعليًا (هذا الشهر)':'أكثر فئة صرفت عليها فعليًا (إجمالًا)';
+ const overRows=rows.filter(r=>r.lim>0&&r.amt>r.lim);
+ const warnRows=rows.filter(r=>r.lim>0&&r.amt<=r.lim&&(r.amt/r.lim)>=0.8);
+ let alertHtml='';
+ if(overRows.length){
+  const r=overRows[0];
+  alertHtml=`<div class="spend-alert over" role="alert">🚨 تجاوزت حد <b>${r.cat.icon} ${r.cat.name}</b> بـ ${fmt(r.amt-r.lim)}${overRows.length>1?' (+'+(overRows.length-1)+' فئات أخرى)':''}</div>`;
+ }else if(warnRows.length){
+  const r=warnRows[0];
+  alertHtml=`<div class="spend-alert warn" role="status">⚠️ وصلت ${Math.round((r.amt/r.lim)*100)}% من حد <b>${r.cat.icon} ${r.cat.name}</b> الشهري</div>`;
+ }
  el.innerHTML=header+`
   <div class="small" style="margin:-4px 0 8px">يحسب المصاريف اليومية وما تم تأكيد أخذه أو سداده (✓) فقط</div>
+  ${alertHtml}
   <div class="spend-top">
    ${makeSpendDonut(rows)}
    <div class="spend-top-meta">
@@ -1235,12 +1371,21 @@ function renderSpendStats(){
   <div class="spend-list">
    ${rows.map(r=>{
     const pctRound=Math.max(1,Math.round(r.pct));
+    let barW=r.pct,barCol=r.cat.color,capHtml='',amtTxt=`${fmt(r.amt)} <span class="s-pct">(${pctRound}%)</span>`;
+    if(r.lim>0){
+     const capPct=Math.round((r.amt/r.lim)*100);
+     barW=Math.min(100,capPct);
+     if(r.amt>r.lim){barCol='#dc2626';capHtml=`<span class="cap-tag over">🚨 تجاوز +${fmt(r.amt-r.lim)}</span>`}
+     else if(capPct>=80){barCol='#d97706';capHtml=`<span class="cap-tag warn">⚠️ ${capPct}%</span>`}
+     else{capHtml=`<span class="cap-tag ok">${capPct}%</span>`}
+     amtTxt=`${fmt(r.amt)} <span class="s-pct">/ ${fmt(r.lim)}</span>`;
+    }
     return `<button type="button" class="spend-row" onclick="jumpToCat('${r.cat.id}')">
      <div class="spend-row-top">
-      <span>${r.cat.icon} ${r.cat.name}</span>
-      <span>${fmt(r.amt)} <span class="s-pct">(${pctRound}%)</span></span>
+      <span>${r.cat.icon} ${r.cat.name}${capHtml}</span>
+      <span>${amtTxt}</span>
      </div>
-     <div class="spend-bar"><span style="width:${r.pct.toFixed(1)}%;background:${r.cat.color}"></span></div>
+     <div class="spend-bar"><span style="width:${barW.toFixed(1)}%;background:${barCol}"></span></div>
     </button>`;
    }).join('')}
   </div>`;
@@ -1379,6 +1524,7 @@ window.togglePaid=(key,id)=>{
  if(x.paid)x.paidDate=new Date().toISOString().slice(0,10);
  else delete x.paidDate;
  save();renderAll();
+ if(x.paid&&checkCatLimitToast(getTxCat(x,key).id))return;
  const okMsg=key==='essentials'?'تم التأكيد: تم الأخذ ✓':'تم تعليمه كمسدد ✓';
  const undoMsg=key==='essentials'?'تم التراجع':'تم التراجع عن السداد';
  toast(x.paid?okMsg:undoMsg);
@@ -1443,7 +1589,9 @@ document.getElementById('form').addEventListener('submit',e=>{
   if(p){db[key].filter(x=>x.id!==id&&x.priority>=p).forEach(x=>x.priority++)}
   item.priority=p;}
  if(id){const i=db[key].findIndex(x=>x.id===id);db[key][i]={...db[key][i],...item}}else db[key].push(item);
- save();renderAll();document.getElementById('dlg').close();toast('تم الحفظ ✅');
+ save();renderAll();document.getElementById('dlg').close();
+ if(key==='transactions'&&item.type==='expense'&&checkCatLimitToast(item.cat))return;
+ toast('تم الحفظ ✅');
 });
 const MORE_TABS={debts:'الديون',essentials:'المستلزمات',violations:'المخالفات'};
 const moreBackdrop=document.getElementById('moreBackdrop');
@@ -1500,13 +1648,13 @@ document.querySelectorAll('.expand').forEach(b=>b.onclick=()=>{
 });
 document.getElementById('resetBtn').onclick=async()=>{
  if(await askConfirm('تصفير كل البيانات؟ سيُحذف كل ما سجلته في هذا الجهاز ولا يمكن التراجع.','تصفير البيانات')){
-  db=empty();save();notes=[];saveNotes();
+  db=empty();save();notes=[];saveNotes();historyList=[];saveHistory();catLimits={};saveCatLimits();
   try{localStorage.removeItem(BUDGET_KEY)}catch(e){}
   const bs=document.getElementById('budgetSalary');if(bs)bs.value='';
   renderNotes();renderAll();toast('تم تصفير كل البيانات ✅');
  }};
 document.getElementById('exportBtn').onclick=()=>{
- const payload={app:'mihsab',version:2,exportedAt:new Date().toISOString(),data:db,notes:notes};
+ const payload={app:'mihsab',version:3,exportedAt:new Date().toISOString(),data:db,notes:notes,history:historyList,catLimits:catLimits};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
  a.download='mihsab-backup-'+new Date().toISOString().slice(0,10)+'.json';
@@ -1556,17 +1704,47 @@ function sanitizeNotes(raw){
   return {id:String(x.id||Date.now().toString(36)+Math.random().toString(36).slice(2,8)),title:title.slice(0,120),text:text.slice(0,2000),createdAt};
  }).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
 }
+function sanitizeHistory(raw){
+ if(!raw||typeof raw!=='object'||!('history' in raw))return null;
+ if(!Array.isArray(raw.history))return null;
+ return raw.history.filter(x=>x&&typeof x==='object'&&String(x.label||'').trim()).slice(0,60).map(x=>({
+  id:String(x.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6)),
+  label:String(x.label).trim().slice(0,40),
+  closedAt:typeof x.closedAt==='string'&&!isNaN(new Date(x.closedAt))?x.closedAt:new Date().toISOString(),
+  inc:Math.round((+x.inc||0)*100)/100,
+  spent:Math.round((+x.spent||0)*100)/100,
+  left:Math.round((+x.left||0)*100)/100,
+  topCat:x.topCat&&CAT_MAP[x.topCat.id]?{id:x.topCat.id,icon:CAT_MAP[x.topCat.id].icon,name:CAT_MAP[x.topCat.id].name,amt:Math.round((+x.topCat.amt||0)*100)/100}:null
+ }));
+}
+function sanitizeCatLimits(raw){
+ if(!raw||typeof raw!=='object'||!('catLimits' in raw))return null;
+ if(!raw.catLimits||typeof raw.catLimits!=='object'||Array.isArray(raw.catLimits))return null;
+ const out={};
+ for(const [k,v] of Object.entries(raw.catLimits)){
+  const n=+v;
+  if(CAT_MAP[k]&&isFinite(n)&&n>0&&n<=MAX_AMOUNT)out[k]=Math.round(n*100)/100;
+ }
+ return out;
+}
 document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
 document.getElementById('importFile').addEventListener('change',async e=>{
  const file=e.target.files[0];e.target.value='';if(!file)return;
- let imported,importedNotes;
- try{const parsed=JSON.parse(await file.text());imported=sanitizeImported(parsed);importedNotes=sanitizeNotes(parsed)}
- catch(err){toast('الملف غير صالح، لم تُستبدل بياناتك');return}
+ let imported,importedNotes,importedHistory,importedLimits;
+ try{
+  const parsed=JSON.parse(await file.text());
+  imported=sanitizeImported(parsed);
+  importedNotes=sanitizeNotes(parsed);
+  importedHistory=sanitizeHistory(parsed);
+  importedLimits=sanitizeCatLimits(parsed);
+ }catch(err){toast('الملف غير صالح، لم تُستبدل بياناتك');return}
  const count=Object.values(imported).reduce((s,a)=>s+a.length,0);
  const notesText=importedNotes===null?'الملف قديم ولا يحتوي ملاحظات، فستبقى ملاحظاتك الحالية كما هي.':'وسيتم استبدال ملاحظاتك بملاحظات الملف ('+importedNotes.length+' ملاحظة).';
  if(await askConfirm('سيتم استبدال بياناتك الحالية في هذا الجهاز ببيانات الملف ('+count+' بندًا). '+notesText+' هل تريد المتابعة؟','استيراد نسخة احتياطية')){
   db=imported;save();
   if(importedNotes!==null){notes=importedNotes;saveNotes();renderNotes()}
+  if(importedHistory!==null){historyList=importedHistory;saveHistory()}
+  if(importedLimits!==null){catLimits=importedLimits;saveCatLimits()}
   renderAll();toast('تم استيراد النسخة الاحتياطية ✅');
  }
 });
@@ -2029,15 +2207,162 @@ bulkSaveBtn.onclick=()=>{
  bulkDlg.close();
  toast('تمت إضافة '+added+(added===1?' بند بنجاح ✅':' بنود بنجاح ✅'));
 };
+/* 🗓️ إدارة الشهر الجديد وأرشيف الشهور */
+const monthDlg=document.getElementById('monthDlg');
+const mLabelEl=document.getElementById('m-label');
+const mSummaryEl=document.getElementById('mSummary');
+const mArchiveChk=document.getElementById('m-archive');
+const mResetPaidChk=document.getElementById('m-reset-paid');
+const mClearTxChk=document.getElementById('m-clear-tx');
+const mRolloverChk=document.getElementById('m-rollover');
+const mRolloverWrap=document.getElementById('m-rollover-wrap');
+const mRolloverLbl=document.getElementById('m-rollover-lbl');
+const monthArchiveList=document.getElementById('monthArchiveList');
+const monthArchiveTab=document.getElementById('monthArchiveTab');
+function getCurrentMonthSnap(){
+ const inc=sum(db.transactions.filter(x=>x.type==='income'));
+ const exp=sum(db.transactions.filter(x=>x.type==='expense'));
+ const paidAll=SPEND_SECS.reduce((s,sec)=>s+sum((db[sec]||[]).filter(x=>x.paid)),0);
+ const spent=Math.round((exp+paidAll)*100)/100;
+ const left=Math.round((inc-spent)*100)/100;
+ const totals={};
+ collectSpendEntries('all').forEach(e=>{totals[e.catId]=(totals[e.catId]||0)+e.amt});
+ const topPair=Object.entries(totals).sort((a,b)=>b[1]-a[1])[0];
+ const topCat=topPair&&CAT_MAP[topPair[0]]?{id:topPair[0],icon:CAT_MAP[topPair[0]].icon,name:CAT_MAP[topPair[0]].name,amt:Math.round(topPair[1]*100)/100}:null;
+ return {inc:Math.round(inc*100)/100,spent,left,topCat};
+}
+function defaultMonthLabel(){
+ try{return new Intl.DateTimeFormat('ar-SA-u-ca-gregory',{month:'long',year:'numeric'}).format(new Date())}
+ catch(e){return new Date().toISOString().slice(0,7)}
+}
+function syncRolloverVisibility(){
+ const snap=getCurrentMonthSnap();
+ const show=mClearTxChk.checked&&snap.left>0;
+ mRolloverWrap.style.display=show?'':'none';
+ if(snap.left>0){
+  mRolloverLbl.innerHTML='ترحيل المتبقي ('+fmt(snap.left)+') كرصيد افتتاحي<small>يضيف الصافي المتبقي كدخل افتتاحي في الشهر الجديد.</small>';
+ }
+}
+function renderMonthArchive(){
+ monthArchiveTab.textContent='🗓️ الأرشيف'+(historyList.length?' ('+historyList.length+')':'');
+ if(!historyList.length){
+  monthArchiveList.innerHTML='<div class="empty">لا توجد شهور مؤرشفة بعد. عند بدء شهر جديد سيُحفظ ملخص الشهر المنتهي هنا للمقارنة.</div>';
+  return;
+ }
+ monthArchiveList.innerHTML=historyList.map(h=>`
+  <div class="hist-card">
+   <div class="hist-top">
+    <b>🗓️ ${esc(h.label)}</b>
+    <button type="button" class="hist-del" data-hist-del="${esc(h.id)}">حذف</button>
+   </div>
+   <div class="hist-nums">
+    <div><span>الدخل</span><b class="income">+ ${fmt(h.inc)}</b></div>
+    <div><span>إجمالي الصرف</span><b class="expense">− ${fmt(h.spent)}</b></div>
+    <div><span>المتبقي</span><b>${fmt(h.left)}</b></div>
+   </div>
+   ${h.topCat?`<div class="small" style="margin-top:6px">أكثر فئة صرفًا: <b>${h.topCat.icon} ${esc(h.topCat.name)}</b> (${fmt(h.topCat.amt)})</div>`:''}
+  </div>`).join('');
+}
+window.openMonthModal=(tab='close')=>{
+ monthDlg.querySelectorAll('[data-mtab]').forEach(b=>{
+  const on=b.dataset.mtab===tab;
+  b.classList.toggle('active',on);b.setAttribute('aria-selected',on?'true':'false');
+ });
+ monthDlg.querySelectorAll('.sms-pane').forEach(p=>p.classList.toggle('active',p.id==='monthPane-'+tab));
+ const snap=getCurrentMonthSnap();
+ mLabelEl.value=defaultMonthLabel();
+ mSummaryEl.innerHTML=`
+  <div><span>الدخل</span><b class="income">+ ${fmt(snap.inc)}</b></div>
+  <div><span>إجمالي الصرف</span><b class="expense">− ${fmt(snap.spent)}</b></div>
+  <div><span>المتبقي</span><b>${fmt(snap.left)}</b></div>`;
+ mArchiveChk.checked=true;mResetPaidChk.checked=true;mClearTxChk.checked=true;mRolloverChk.checked=snap.left>0;
+ syncRolloverVisibility();
+ renderMonthArchive();
+ if(!monthDlg.open)monthDlg.showModal();
+};
+monthDlg.querySelectorAll('[data-mtab]').forEach(b=>b.onclick=()=>openMonthModal(b.dataset.mtab));
+mClearTxChk.addEventListener('change',syncRolloverVisibility);
+document.getElementById('monthCloseBtn').onclick=()=>monthDlg.close();
+document.getElementById('monthCloseArchive').onclick=()=>monthDlg.close();
+monthDlg.addEventListener('click',e=>{if(e.target===monthDlg)monthDlg.close()});
+monthArchiveList.addEventListener('click',async e=>{
+ const btn=e.target.closest('[data-hist-del]');if(!btn)return;
+ if(await askConfirm('حذف هذا الشهر من الأرشيف نهائيًا؟','حذف شهر مؤرشف')){
+  historyList=historyList.filter(x=>x.id!==btn.dataset.histDel);
+  saveHistory();renderMonthArchive();renderHome();toast('تم الحذف من الأرشيف');
+ }
+});
+document.getElementById('monthStartBtn').onclick=async()=>{
+ const label=mLabelEl.value.trim()||defaultMonthLabel();
+ const doArchive=mArchiveChk.checked,doResetPaid=mResetPaidChk.checked,doClearTx=mClearTxChk.checked,doRollover=mRolloverChk.checked;
+ if(!doArchive&&!doResetPaid&&!doClearTx){toast('اختر خيارًا واحدًا على الأقل');return}
+ const snap=getCurrentMonthSnap();
+ if(doArchive&&(snap.inc>0||snap.spent>0)){
+  historyList.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),label:label.slice(0,40),closedAt:new Date().toISOString(),inc:snap.inc,spent:snap.spent,left:snap.left,topCat:snap.topCat});
+  historyList=historyList.slice(0,60);
+  saveHistory();
+ }
+ if(doResetPaid){
+  ['commitments','essentials'].forEach(k=>db[k].forEach(x=>{delete x.paid;delete x.paidDate}));
+ }
+ if(doClearTx){
+  db.transactions=[];
+  if(doRollover&&snap.left>0){
+   db.transactions.push({id:Date.now().toString(36)+'ro',title:'رصيد مرحّل من '+label,amount:snap.left,type:'income',date:new Date().toISOString().slice(0,10),note:'ترحيل تلقائي عند بدء شهر جديد'});
+  }
+ }
+ save();renderAll();monthDlg.close();
+ toast('🔄 تم بدء الشهر الجديد بنجاح ✅');
+};
+/* 🎯 حدود الميزانية الشهرية للفئات */
+const limitsDlg=document.getElementById('limitsDlg');
+const limitsListEl=document.getElementById('limitsList');
+const limitsTotalEl=document.getElementById('limitsTotal');
+function updateLimitsSum(){
+ let total=0,cnt=0;
+ limitsListEl.querySelectorAll('input[data-lim-cat]').forEach(inp=>{
+  const v=+inp.value;if(isFinite(v)&&v>0){total+=v;cnt++}
+ });
+ limitsTotalEl.textContent=cnt?('عدد الفئات المحددة: '+cnt+' • مجموع الحدود الشهرية: '+fmt(total)):'لم تحدد سقفًا لأي فئة بعد — أدخل الحد الشهري للفئات التي تريد مراقبتها.';
+}
+window.openLimitsModal=()=>{
+ const mTotals=getCatMonthTotals();
+ limitsListEl.innerHTML=EXPENSE_CATS.map(c=>{
+  const cur=catLimits[c.id]||'';
+  const spent=mTotals[c.id]||0;
+  return `<div class="lim-row">
+   <div class="lim-name">${c.icon} ${c.name}<small>${spent>0?'صُرف هذا الشهر: '+fmt(spent):'لا صرف هذا الشهر'}</small></div>
+   <input type="number" class="lim-inp" min="0" max="${MAX_AMOUNT}" step="10" inputmode="decimal" data-lim-cat="${c.id}" value="${cur}" placeholder="بدون حد">
+  </div>`;
+ }).join('');
+ updateLimitsSum();
+ if(!limitsDlg.open)limitsDlg.showModal();
+};
+limitsListEl.addEventListener('input',updateLimitsSum);
+document.getElementById('limitsClose').onclick=()=>limitsDlg.close();
+limitsDlg.addEventListener('click',e=>{if(e.target===limitsDlg)limitsDlg.close()});
+document.getElementById('limitsClearBtn').onclick=()=>{
+ limitsListEl.querySelectorAll('input[data-lim-cat]').forEach(inp=>{inp.value=''});
+ updateLimitsSum();
+};
+document.getElementById('limitsSaveBtn').onclick=()=>{
+ const next={};
+ limitsListEl.querySelectorAll('input[data-lim-cat]').forEach(inp=>{
+  const v=+inp.value;
+  if(isFinite(v)&&v>0&&v<=MAX_AMOUNT)next[inp.dataset.limCat]=Math.round(v*100)/100;
+ });
+ catLimits=next;saveCatLimits();renderSpendStats();limitsDlg.close();
+ toast('تم حفظ حدود الفئات الشهرية 🎯');
+};
 /* التحديثات المهمة: غيّر رقم version فقط عند كل تحديث مهم لتظهر النافذة مرة واحدة للمستخدم */
 const APP_UPDATE={
- version:'2.7',
+ version:'2.8',
  title:'✨ جديد مِحساب',
- subtitle:'فئات المصاريف وإحصائيات «وين تروح فلوسك؟» مع التصنيف التلقائي!',
+ subtitle:'إغلاق الشهر وأرشيف الشهور + حدود الميزانية الشهرية للفئات!',
  items:[
-  {icon:'📊',title:'فئات المصاريف وإحصائيات «وين تروح فلوسك؟»',desc:'10 فئات مخصصة للسعودية (مطاعم، بقالة، بنزين، فواتير...) مع تصنيف تلقائي لأسماء المتاجر ورسائل البنوك ورسم دائري يوضح أكثر فئة تصرف عليها.'},
-  {icon:'💰',title:'بطاقة «كم باقي معك الآن؟»',desc:'في أعلى الرئيسية تشوف فورًا كم باقي معك بعد المصاريف اليومية، وبعد الالتزامات المتبقية، وبعد الديون والمخالفات.'},
-  {icon:'📋',title:'لصق قائمة دفعة واحدة وتنظيم المساحة',desc:'انسخ قائمة مستلزماتك النصية لتضاف كلها مرة واحدة، مع طي بطاقة «كيف تقسّم راتبك؟» تلقائيًا لتوفير المساحة.'}
+  {icon:'🔄',title:'بدء شهر جديد وأرشيف الشهور',desc:'من بطاقة «كم باقي معك الآن؟» اضغط «🔄 شهر جديد» لحفظ ملخص شهرك وترحيل المتبقي وإعادة فتح الالتزامات والمستلزمات الشهرية بضغطة واحدة مع مقارنة ذكية بالشهر السابق.'},
+  {icon:'🎯',title:'حدود الميزانية الشهرية للفئات + تنبيه التجاوز',desc:'من بطاقة «وين تروح فلوسك؟» اضغط «🎯 حدود الفئات» لوضع سقف شهري لأي فئة، وسينبهك التطبيق تلقائيًا عند 80% وعند التجاوز.'},
+  {icon:'⚖️',title:'توحيد حسبة الصافي في كل الأقسام',desc:'إجمالي الصرف والصافي في «الحركات» و«الرئيسية» يشملان المصاريف اليومية وما تم تأكيد أخذه أو سداده (✓) فقط بدقة تامة.'}
  ]
 };
 const SEEN_UPDATE_KEY='mihsab-seen-update';
