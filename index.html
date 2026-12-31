@@ -1786,8 +1786,20 @@ function formatIbanShort(raw){
  return clean.slice(0,4)+'••••'+clean.slice(-4);
 }
 function buildQattaReminderText(item,ib){
+ const raw=String(item.title||'').trim();
+ const parts=raw.split(/\s+[—–-]\s+/);
+ let person='',subject=raw;
+ if(parts.length>=2){
+  const p=parts[0].trim();
+  const s=parts.slice(1).join(' — ').trim();
+  if(s){
+   subject=s;
+   if(p&&!/^شخص\s*\d+$/.test(p))person=p;
+  }
+ }
  const lines=[
-  'السلام عليكم، تذكير لطيف بخصوص: '+item.title+' 🤍',
+  person?('السلام عليكم يا '+person+' 🤍'):'السلام عليكم 🤍',
+  'تذكير بسيط بخصوص ('+subject+')',
   'المبلغ: '+fmt(item.amount)
  ];
  if(ib&&ib.iban){
@@ -1798,7 +1810,7 @@ function buildQattaReminderText(item,ib){
   lines.push('• الآيبان: '+ib.iban);
  }
  lines.push('');
- lines.push('يعطيك العافية 🌸');
+ lines.push('ما تقصر والله يعطيك العافية 🌷');
  return lines.join('\n');
 }
 window.sendQattaReminder=id=>{
