@@ -423,6 +423,22 @@ html[data-theme="dark"] .cap-tag.over{background:#5b1b25;color:#fecdd3}
 .pin-key.muted{font-size:.95rem;color:var(--muted)}
 .pin-forgot{margin-top:12px;border:0;background:transparent;color:var(--muted);font-size:.76rem;font-weight:700;text-decoration:underline;cursor:pointer}
 .pin-status{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:.84rem;font-weight:700}
+/* Pinned Saudi Payouts */
+.sq-head{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:6px}
+.sq-head h2{margin:0!important;font-size:.96rem}
+.sq-pin-btn{border:1px solid var(--border);background:var(--surface2);color:var(--brand);border-radius:999px;padding:3px 8px;min-height:28px;font-size:.7rem;font-weight:800;white-space:nowrap;flex:none}
+.sq-pin-btn.has{background:#e6f4f1;border-color:#065f46;color:#065f46}
+html[data-theme="dark"] .sq-pin-btn.has{background:#123c30;border-color:#34d399;color:#a7f3d0}
+.mini.pinned{background:var(--surface2);border-right:3px solid var(--brand);border-radius:8px;padding:4px 7px;margin-bottom:6px}
+.pin-row-btn{border:1px solid var(--border);background:var(--surface2);color:var(--muted);border-radius:999px;padding:3px 9px;min-height:30px;font-size:.72rem;font-weight:800;white-space:nowrap}
+.pin-row-btn.on{background:#e6f4f1;border-color:#065f46;color:#065f46}
+html[data-theme="dark"] .pin-row-btn.on{background:#123c30;border-color:#34d399;color:#a7f3d0}
+#saudiPinDlg{width:min(94vw,480px);max-height:88vh;border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.28);overflow:hidden}
+.sp-list{display:flex;flex-direction:column;gap:7px;margin:10px 0;max-height:46vh;overflow-y:auto}
+@media(max-width:520px){
+ .sq-head h2{font-size:.84rem}
+ .sq-pin-btn{font-size:.66rem;padding:2px 7px;min-height:26px}
+}
 @media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -463,7 +479,7 @@ html[data-theme="dark"] .cap-tag.over{background:#5b1b25;color:#fecdd3}
 <section id="tab-home" class="section active" role="tabpanel" aria-labelledby="tabbtn-home">
  <article id="walletCard" class="wallet-card" aria-label="كم باقي معي فلوس"></article>
  <div class="grid2">
-  <article class="square"><h2>في السعودية 🇸🇦</h2><div id="saudiMini"></div><button class="expand" type="button" data-panel="saudiPanel" aria-expanded="false" aria-controls="saudiPanel">توسيع ▾</button></article>
+  <article class="square"><div class="sq-head"><h2>في السعودية 🇸🇦</h2><button type="button" class="sq-pin-btn" id="saudiPinBtn" onclick="openSaudiPinModal()">📌 دخلي</button></div><div id="saudiMini"></div><button class="expand" type="button" data-panel="saudiPanel" aria-expanded="false" aria-controls="saudiPanel">توسيع ▾</button></article>
   <article class="square"><h2>📅 مواعيدي <span id="lateBadge"></span></h2><div id="myMini"></div><button class="expand" type="button" data-panel="myPanel" aria-expanded="false" aria-controls="myPanel">توسيع ▾</button></article>
  </div>
  <div id="saudiPanel" class="panel"></div>
@@ -829,6 +845,22 @@ html[data-theme="dark"] .cap-tag.over{background:#5b1b25;color:#fecdd3}
  </div>
 </dialog>
 
+<dialog id="saudiPinDlg" aria-labelledby="saudiPinTitle">
+ <div class="dialog-box">
+  <h2 id="saudiPinTitle">📌 حدد مصدر دخلك أو دعمك</h2>
+  <p class="small">اختر الجهة أو الجهات التي ينزل لك منها دخل أو دعم، وستتثبّت تلقائيًا في أول بطاقة المواعيد لتعرف فورًا كم باقي يوم وتنزل.</p>
+  <div id="saudiPinList" class="sp-list"></div>
+  <div class="bulk-row" style="margin-top:6px">
+   <label for="saudiCustomDay">💼 راتب قطاع خاص (يوم الصرف):</label>
+   <input id="saudiCustomDay" type="number" min="1" max="31" step="1" inputmode="numeric" placeholder="مثال: 28 أو 1">
+  </div>
+  <div class="form-actions">
+   <button type="button" class="cancel" id="saudiPinClose">إغلاق</button>
+   <button type="button" class="save" id="saudiPinSave">حفظ وتثبيت 📌</button>
+  </div>
+ </div>
+</dialog>
+
 <div id="pinOverlay" class="pin-overlay" role="dialog" aria-modal="true" aria-labelledby="pinLockTitle" aria-hidden="true">
  <div class="pin-box">
   <img src="icon.svg?v=5" alt="شعار مِحساب" width="46" height="46">
@@ -1038,20 +1070,36 @@ function nextSaudiPayout(day,satShift='sun'){
  }
  return {date:nextMonthly(day),shifted:''};
 }
+const SAUDI_PAYOUTS=[
+ {id:'salary',icon:'💼',name:'رواتب موظفي الدولة',day:27,rule:'يوم 27 • يُقدَّم للخميس إذا وافق الجمعة',satShift:'sun'},
+ {id:'saned',icon:'🛟',name:'ساند',day:1,rule:'أول الشهر • يُقدَّم للخميس إذا وافق جمعة أو سبت',satShift:'thu'},
+ {id:'daman',icon:'🤝',name:'الضمان الاجتماعي المطور',day:1,rule:'أول الشهر • يُقدَّم للخميس إذا وافق الجمعة',satShift:'sun'},
+ {id:'citizen',icon:'👨‍👩‍👧',name:'حساب المواطن',day:10,rule:'يوم 10 • يُقدَّم للخميس إذا وافق الجمعة',satShift:'sun'},
+ {id:'pension',icon:'👴',name:'معاشات التقاعد والتأمينات',day:1,rule:'أول الشهر • يُقدَّم للخميس إذا وافق جمعة أو سبت',satShift:'thu'},
+ {id:'housing',icon:'🏠',name:'الدعم السكني',day:24,rule:'يوم 24 • يُقدَّم للخميس إذا وافق الجمعة',satShift:'sun'},
+ {id:'taheel',icon:'♿',name:'التأهيل الشامل',day:26,rule:'يوم 26 • يُقدَّم للخميس إذا وافق الجمعة',satShift:'sun'},
+ {id:'daman_elig',icon:'✅',name:'أهلية الضمان الاجتماعي',day:27,rule:'يوم 27 (إعلان الأهلية)',satShift:'none'}
+];
+const SAUDI_PINS_KEY='mihsab-saudi-pins-v1';
+let saudiPins={ids:[],customDay:null};
+try{
+ const sp=JSON.parse(localStorage.getItem(SAUDI_PINS_KEY));
+ if(sp&&typeof sp==='object'){
+  if(Array.isArray(sp.ids))saudiPins.ids=sp.ids.filter(id=>SAUDI_PAYOUTS.some(p=>p.id===id));
+  const cd=+sp.customDay;if(Number.isInteger(cd)&&cd>=1&&cd<=31)saudiPins.customDay=cd;
+ }
+}catch(e){}
+const saveSaudiPins=()=>{try{localStorage.setItem(SAUDI_PINS_KEY,JSON.stringify(saudiPins))}catch(e){}};
 function getSaudiDates(){
- return [
-  ['🛟','ساند',1,'أول الشهر • يُقدَّم للخميس إذا وافق جمعة أو سبت','thu'],
-  ['🤝','الضمان الاجتماعي المطور',1,'أول الشهر • يُقدَّم للخميس إذا وافق الجمعة','sun'],
-  ['👴','معاشات التقاعد والتأمينات',1,'أول الشهر • يُقدَّم للخميس إذا وافق جمعة أو سبت','thu'],
-  ['👨‍👩‍👧','حساب المواطن',10,'يوم 10 • يُقدَّم للخميس إذا وافق الجمعة','sun'],
-  ['🏠','الدعم السكني',24,'يوم 24 • يُقدَّم للخميس إذا وافق الجمعة','sun'],
-  ['♿','التأهيل الشامل',26,'يوم 26 • يُقدَّم للخميس إذا وافق الجمعة','sun'],
-  ['💼','رواتب موظفي الدولة',27,'يوم 27 • يُقدَّم للخميس إذا وافق الجمعة','sun'],
-  ['✅','أهلية الضمان الاجتماعي',27,'يوم 27 (إعلان الأهلية)','none']
- ].map(([icon,name,day,rule,satShift])=>{
-  const res=nextSaudiPayout(day,satShift);
-  return {icon,name,rule,date:res.date,shifted:res.shifted};
- }).sort((a,b)=>a.date-b.date);
+ const list=SAUDI_PAYOUTS.map(p=>{
+  const res=nextSaudiPayout(p.day,p.satShift);
+  return {id:p.id,icon:p.icon,name:p.name,rule:p.rule,date:res.date,shifted:res.shifted,pinned:saudiPins.ids.includes(p.id)};
+ });
+ if(saudiPins.customDay){
+  const res=nextSaudiPayout(saudiPins.customDay,'sun');
+  list.push({id:'custom_salary',icon:'💼',name:'راتبي (قطاع خاص)',rule:'يوم '+saudiPins.customDay+' • يُقدَّم للخميس إذا وافق الجمعة',date:res.date,shifted:res.shifted,pinned:true,isCustom:true});
+ }
+ return list.sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||a.date-b.date);
 }
 
 let toastTimer=null;
@@ -1082,7 +1130,7 @@ function myDates(){
  return {all:[...upcoming,...overdue],upcoming,overdue};
 }
 function mini(el,list,emptyText){
- el.innerHTML=list.length?list.slice(0,2).map(x=>`<div class="mini"><b>${x.icon} ${esc(x.name)}</b>${dateText(x.date)} <span class="count${daysTo(x.date)<0?' late':''}">${countText(daysTo(x.date))}</span></div>`).join(''):`<div class="mini">${emptyText}</div>`;
+ el.innerHTML=list.length?list.slice(0,2).map(x=>`<div class="mini${x.pinned?' pinned':''}"><b>${x.pinned?'📌 ':''}${x.icon} ${esc(x.name)}</b>${dateText(x.date)} <span class="count${daysTo(x.date)<0?' late':''}">${countText(daysTo(x.date))}</span></div>`).join(''):`<div class="mini">${emptyText}</div>`;
 }
 const sum=(list,fn=x=>+x.amount||0)=>list.reduce((s,x)=>s+fn(x),0);
 const BUDGET_KEY='mihsab-budget-salary';
@@ -1289,12 +1337,18 @@ try{const cl=JSON.parse(localStorage.getItem(CAT_LIMITS_KEY));if(cl&&typeof cl==
 const saveCatLimits=()=>{try{localStorage.setItem(CAT_LIMITS_KEY,JSON.stringify(catLimits))}catch(e){}};
 function renderHome(){
  const SAUDI=getSaudiDates();
+ const pinTotal=saudiPins.ids.length+(saudiPins.customDay?1:0);
+ const spBtn=document.getElementById('saudiPinBtn');
+ if(spBtn){
+  spBtn.classList.toggle('has',pinTotal>0);
+  spBtn.textContent=pinTotal?('📌 دخلي ('+pinTotal+')'):'📌 دخلي';
+ }
  mini(document.getElementById('saudiMini'),SAUDI,'');
  const mine=myDates();
  const preview=mine.upcoming.length?mine.upcoming:mine.overdue;
  mini(document.getElementById('myMini'),preview,'لا مواعيد بعد. أضف التزامًا أو دينًا وسيظهر هنا.');
  document.getElementById('lateBadge').innerHTML=mine.overdue.length?`<span class="late-badge">${mine.overdue.length} متأخر</span>`:'';
- document.getElementById('saudiPanel').innerHTML='<b>🇸🇦 مواعيد السعودية</b>'+SAUDI.map(x=>`<div class="row"><span class="row-main">${x.icon} ${esc(x.name)} ${x.shifted?`<span class="badge">${x.shifted}</span>`:''}<br><span class="small">${x.rule} • ${dateText(x.date)}</span></span><span class="row-side"><span class="count">${countText(daysTo(x.date))}</span></span></div>`).join('')+'<div class="warn-box" style="margin-bottom:6px">📌 <b>قاعدة التعديل التلقائي:</b> إذا وافق أي موعد صرف يوم إجازة الجمعة يتقدّم يومًا تلقائيًا ليصبح <b>الخميس</b> (وإذا وافق السبت يُقدَّم للخميس للتقاعد والتأمينات وساند، أو يُؤجَّل للأحد لبقية الجهات).</div><p class="small">⚠️ الموعد المتوقع قد يتغير مع العطل والإجازات، وإعلان الجهة الرسمي هو المرجع.</p>';
+ document.getElementById('saudiPanel').innerHTML='<div class="sq-head" style="margin-bottom:6px"><b>🇸🇦 مواعيد السعودية</b><button type="button" class="sq-pin-btn'+(pinTotal?' has':'')+'" onclick="openSaudiPinModal()">📌 تخصيص مصادر دخلي</button></div>'+SAUDI.map(x=>`<div class="row"><span class="row-main">${x.pinned?'📌 ':''}${x.icon} ${esc(x.name)} ${x.shifted?`<span class="badge">${x.shifted}</span>`:''}<br><span class="small">${x.rule} • ${dateText(x.date)}</span></span><span class="row-side"><span class="count">${countText(daysTo(x.date))}</span><button type="button" class="pin-row-btn${x.pinned?' on':''}" onclick="toggleSaudiPin('${x.id}')">${x.isCustom?'✕ إزالة':(x.pinned?'📌 مُثبّت':'تثبيت')}</button></span></div>`).join('')+'<div class="warn-box" style="margin-bottom:6px">📌 <b>قاعدة التعديل التلقائي:</b> إذا وافق أي موعد صرف يوم إجازة الجمعة يتقدّم يومًا تلقائيًا ليصبح <b>الخميس</b> (وإذا وافق السبت يُقدَّم للخميس للتقاعد والتأمينات وساند، أو يُؤجَّل للأحد لبقية الجهات).</div><p class="small">⚠️ الموعد المتوقع قد يتغير مع العطل والإجازات، وإعلان الجهة الرسمي هو المرجع.</p>';
  document.getElementById('myPanel').innerHTML='<b>📅 مواعيدي</b>'+(mine.all.length?mine.all.map(x=>`<div class="row"><span class="row-main">${x.icon} ${esc(x.name)} ${daysTo(x.date)<0?'<span class="late-badge">متأخر</span>':''}<br><span class="small">${dateText(x.date)}</span></span><span class="row-side"><span class="amount">${fmt(x.amount)}</span><span class="count${daysTo(x.date)<0?' late':''}">${countText(daysTo(x.date))}</span></span></div>`).join(''):'<div class="empty">لا مواعيد مسجلة بعد</div>');
  const inc=sum(db.transactions.filter(x=>x.type==='income'));
  const exp=sum(db.transactions.filter(x=>x.type==='expense'));
@@ -1822,13 +1876,13 @@ document.querySelectorAll('.expand').forEach(b=>b.onclick=()=>{
 });
 document.getElementById('resetBtn').onclick=async()=>{
  if(await askConfirm('تصفير كل البيانات؟ سيُحذف كل ما سجلته في هذا الجهاز ولا يمكن التراجع.','تصفير البيانات')){
-  db=empty();save();notes=[];saveNotes();historyList=[];saveHistory();catLimits={};saveCatLimits();
+  db=empty();save();notes=[];saveNotes();historyList=[];saveHistory();catLimits={};saveCatLimits();saudiPins={ids:[],customDay:null};saveSaudiPins();
   try{localStorage.removeItem(BUDGET_KEY)}catch(e){}
   const bs=document.getElementById('budgetSalary');if(bs)bs.value='';
   renderNotes();renderAll();toast('تم تصفير كل البيانات ✅');
  }};
 document.getElementById('exportBtn').onclick=()=>{
- const payload={app:'mihsab',version:3,exportedAt:new Date().toISOString(),data:db,notes:notes,history:historyList,catLimits:catLimits};
+ const payload={app:'mihsab',version:3,exportedAt:new Date().toISOString(),data:db,notes:notes,history:historyList,catLimits:catLimits,saudiPins:saudiPins};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
  a.download='mihsab-backup-'+new Date().toISOString().slice(0,10)+'.json';
@@ -1902,16 +1956,25 @@ function sanitizeCatLimits(raw){
  }
  return out;
 }
+function sanitizeSaudiPins(raw){
+ if(!raw||typeof raw!=='object'||!('saudiPins' in raw))return null;
+ const sp=raw.saudiPins;
+ if(!sp||typeof sp!=='object'||Array.isArray(sp))return null;
+ const ids=Array.isArray(sp.ids)?[...new Set(sp.ids.filter(id=>SAUDI_PAYOUTS.some(p=>p.id===id)))]:[];
+ const cd=+sp.customDay;
+ return {ids,customDay:Number.isInteger(cd)&&cd>=1&&cd<=31?cd:null};
+}
 document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
 document.getElementById('importFile').addEventListener('change',async e=>{
  const file=e.target.files[0];e.target.value='';if(!file)return;
- let imported,importedNotes,importedHistory,importedLimits;
+ let imported,importedNotes,importedHistory,importedLimits,importedPins;
  try{
   const parsed=JSON.parse(await file.text());
   imported=sanitizeImported(parsed);
   importedNotes=sanitizeNotes(parsed);
   importedHistory=sanitizeHistory(parsed);
   importedLimits=sanitizeCatLimits(parsed);
+  importedPins=sanitizeSaudiPins(parsed);
  }catch(err){toast('الملف غير صالح، لم تُستبدل بياناتك');return}
  const count=Object.values(imported).reduce((s,a)=>s+a.length,0);
  const notesText=importedNotes===null?'الملف قديم ولا يحتوي ملاحظات، فستبقى ملاحظاتك الحالية كما هي.':'وسيتم استبدال ملاحظاتك بملاحظات الملف ('+importedNotes.length+' ملاحظة).';
@@ -1920,6 +1983,7 @@ document.getElementById('importFile').addEventListener('change',async e=>{
   if(importedNotes!==null){notes=importedNotes;saveNotes();renderNotes()}
   if(importedHistory!==null){historyList=importedHistory;saveHistory()}
   if(importedLimits!==null){catLimits=importedLimits;saveCatLimits()}
+  if(importedPins!==null){saudiPins=importedPins;saveSaudiPins()}
   renderAll();toast('تم استيراد النسخة الاحتياطية ✅');
  }
 });
@@ -2725,6 +2789,46 @@ document.getElementById('pinDisableBtn').onclick=async()=>{
  syncPinUi();pinDlg.close();toast('تم إلغاء القفل السري 🔓');
 };
 syncPinUi();
+/* 📌 تثبيت مصادر الدخل والدعم في بطاقة مواعيد السعودية */
+const saudiPinDlg=document.getElementById('saudiPinDlg');
+const saudiPinList=document.getElementById('saudiPinList');
+const saudiCustomDayEl=document.getElementById('saudiCustomDay');
+window.toggleSaudiPin=id=>{
+ if(id==='custom_salary'){
+  saudiPins.customDay=null;saveSaudiPins();renderHome();toast('تمت إزالة راتب القطاع الخاص');return;
+ }
+ if(!SAUDI_PAYOUTS.some(p=>p.id===id))return;
+ const has=saudiPins.ids.includes(id);
+ saudiPins.ids=has?saudiPins.ids.filter(x=>x!==id):[...saudiPins.ids,id];
+ saveSaudiPins();renderHome();
+ toast(has?'تم إلغاء التثبيت':'تم التثبيت في أول القائمة 📌');
+};
+window.openSaudiPinModal=()=>{
+ saudiPinList.innerHTML=SAUDI_PAYOUTS.map(p=>{
+  const checked=saudiPins.ids.includes(p.id)?'checked':'';
+  const res=nextSaudiPayout(p.day,p.satShift);
+  return `<label class="m-check"><input type="checkbox" data-spin="${p.id}" ${checked}><span>${p.icon} ${esc(p.name)}<small>${dateText(res.date)} (${countText(daysTo(res.date))})</small></span></label>`;
+ }).join('');
+ saudiCustomDayEl.value=saudiPins.customDay||'';
+ if(!saudiPinDlg.open)saudiPinDlg.showModal();
+};
+document.getElementById('saudiPinClose').onclick=()=>saudiPinDlg.close();
+saudiPinDlg.addEventListener('click',e=>{if(e.target===saudiPinDlg)saudiPinDlg.close()});
+document.getElementById('saudiPinSave').onclick=()=>{
+ const rawDay=saudiCustomDayEl.value.trim();
+ let customDay=null;
+ if(rawDay!==''){
+  const n=+rawDay;
+  if(!Number.isInteger(n)||n<1||n>31){toast('أدخل يوم راتب صحيحًا بين 1 و31');saudiCustomDayEl.focus();return}
+  customDay=n;
+ }
+ const ids=[];
+ saudiPinList.querySelectorAll('input[data-spin]:checked').forEach(cb=>ids.push(cb.dataset.spin));
+ saudiPins={ids,customDay};
+ saveSaudiPins();renderHome();saudiPinDlg.close();
+ const cnt=ids.length+(customDay?1:0);
+ toast(cnt?'تم تثبيت '+cnt+' في أول مواعيد السعودية 📌':'تم إلغاء كل التثبيتات');
+};
 /* التحديثات المهمة: غيّر رقم version فقط عند كل تحديث مهم لتظهر النافذة مرة واحدة للمستخدم */
 const APP_UPDATE={
  version:'2.9',
