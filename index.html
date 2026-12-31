@@ -1113,9 +1113,9 @@ function renderHome(){
    </div>`;
  }
  document.getElementById('stats').innerHTML=[
-  ['💵 الدخل','إجمالي الدخل المسجل',inc],['🧾 مصاريف يومية','إجمالي المصاريف اليومية',exp],
+  ['💵 الدخل','إجمالي الدخل المسجل',inc],['🧾 إجمالي الصرف','المصاريف اليومية + ما تم سداده أو أخذه',spentTotal],
   ['📌 التزامات متبقية','التزامات ومستلزمات غير مسددة',unpaidCommitEss],['💳 ديون ومخالفات','ديون ومخالفات غير مسددة',debts],
-  ['⚖️ صافي الحركات','الدخل ناقص المصاريف اليومية',inc-exp],['🎯 مدخرات الأهداف','إجمالي المدخر في الأهداف',goals]
+  ['⚖️ الصافي المتبقي','الدخل ناقص كل المصاريف والمسدّد',cashLeft],['🎯 مدخرات الأهداف','إجمالي المدخر في الأهداف',goals]
  ].map(([t,tip,v])=>`<div class="stat" title="${tip}"><span class="small">${t}</span><b>${fmt(v)}</b></div>`).join('');
  renderSpendStats();
  renderBudgetRule(inc,exp,allCommitEss,goals,paidDebts);
@@ -1262,14 +1262,17 @@ function renderSection(key){
  if(key==='transactions'){
   const inc=sum(db.transactions.filter(x=>x.type==='income'));
   const exp=sum(db.transactions.filter(x=>x.type==='expense'));
+  const paidAll=SPEND_SECS.reduce((s,sec)=>s+sum((db[sec]||[]).filter(x=>x.paid)),0);
+  const totalSpent=exp+paidAll;
   const catChips=txFilter!=='income'?`<div class="cat-chips" role="group" aria-label="تصفية حسب الفئة">
    <button type="button" class="${activeCat==='all'?'active':''}" onclick="setSecCatFilter('transactions','all')">كل الفئات</button>
    ${EXPENSE_CATS.map(c=>`<button type="button" class="${activeCat===c.id?'active':''}" onclick="setSecCatFilter('transactions','${c.id}')">${c.icon} ${c.name}</button>`).join('')}
   </div>`:'';
+  const paidNote=paidAll>0?`<p class="small" style="margin:-4px 0 8px">يشمل ${fmt(exp)} مصاريف يومية + ${fmt(paidAll)} مسدّد من الالتزامات والمستلزمات والديون والمخالفات.</p>`:'';
   header=`<div class="summary">
    <div class="stat"><span class="small">إجمالي الدخل</span><b class="income">+ ${fmt(inc)}</b></div>
-   <div class="stat"><span class="small">إجمالي المصاريف</span><b class="expense">− ${fmt(exp)}</b></div>
-   <div class="stat"><span class="small">الصافي</span><b>${fmt(inc-exp)}</b></div></div>
+   <div class="stat"><span class="small">إجمالي الصرف</span><b class="expense">− ${fmt(totalSpent)}</b></div>
+   <div class="stat"><span class="small">الصافي</span><b>${fmt(inc-totalSpent)}</b></div></div>${paidNote}
   <div class="filters" role="group" aria-label="تصفية الحركات">
    ${[['all','الكل'],['income','الدخل'],['expense','المصاريف']].map(([v,t])=>`<button type="button" class="${txFilter===v?'active':''}" aria-pressed="${txFilter===v}" onclick="setTxFilter('${v}')">${t}</button>`).join('')}
   </div>${catChips}`;
