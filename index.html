@@ -365,6 +365,55 @@ html[data-theme="dark"] .cap-tag.over{background:#5b1b25;color:#fecdd3}
 .lim-name{font-size:.84rem;font-weight:800;min-width:0;flex:1}
 .lim-name small{display:block;font-size:.7rem;color:var(--muted);font-weight:600}
 .lim-inp{width:110px!important;min-height:38px!important;padding:6px 8px!important;font-size:.86rem;text-align:center;flex:none}
+/* Instant Search in Transactions */
+.tx-search-wrap{position:relative;margin:8px 0 6px}
+.tx-search-in{width:100%;min-height:42px;padding:8px 36px 8px 38px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font-size:.88rem}
+.tx-search-ico{position:absolute;right:11px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:.9rem;opacity:.65}
+.tx-search-clr{position:absolute;left:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;border-radius:999px;background:var(--surface2);color:var(--muted);font-weight:800;display:none;align-items:center;justify-content:center}
+.tx-search-clr.show{display:inline-flex}
+.tx-search-meta{background:var(--surface2);border:1px solid var(--border);border-radius:11px;padding:7px 11px;margin:0 0 8px;font-size:.78rem;font-weight:800;color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+/* Monthly Report Dialog & Print Mode */
+.spend-report-btn{width:100%;margin-top:9px;min-height:38px;border:1px dashed var(--border);border-radius:11px;background:var(--surface2);color:var(--brand);font-size:.79rem;font-weight:800;cursor:pointer}
+.spend-report-btn:hover{border-color:var(--brand)}
+#reportDlg,#pinDlg{width:min(94vw,520px);max-height:88vh;border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.rep-sheet{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:13px;margin:10px 0}
+.rep-title{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:9px;margin-bottom:10px;border-bottom:1px solid var(--border)}
+.rep-title b{font-size:1rem;color:var(--brand)}
+.rep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px}
+.rep-grid div{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:8px 6px;text-align:center}
+.rep-grid span{display:block;font-size:.69rem;color:var(--muted)}
+.rep-grid b{display:block;font-size:.88rem;margin-top:2px}
+.rep-sec{margin-top:10px;padding-top:9px;border-top:1px dashed var(--border)}
+.rep-sec h4{margin:0 0 6px;font-size:.84rem;color:var(--text)}
+.rep-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.8rem;padding:4px 0}
+.rep-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.rep-actions button{min-height:44px;border-radius:11px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-weight:800;font-size:.83rem;padding:8px 10px}
+.rep-actions .rep-wa{background:#16a34a;color:#fff;border-color:#16a34a}
+.rep-actions .rep-pdf{grid-column:1 / -1;background:#065f46;color:#fff;border-color:#065f46}
+@media print{
+ body>*:not(#reportDlg){display:none!important}
+ #reportDlg{display:block!important;position:static!important;width:100%!important;max-width:none!important;max-height:none!important;border:0!important;box-shadow:none!important;margin:0!important;padding:0!important;background:#fff!important;color:#000!important}
+ #reportDlg::backdrop{display:none!important}
+ #reportDlg .rep-no-print{display:none!important}
+ .rep-sheet{border:1px solid #cbd5e1!important;background:#fff!important}
+}
+/* 4-Digit PIN Lock Overlay */
+.pin-overlay{position:fixed;inset:0;z-index:999;background:var(--bg);display:none;align-items:center;justify-content:center;padding:20px}
+.pin-overlay.open{display:flex}
+.pin-box{width:min(100%,330px);background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:22px 18px;text-align:center;box-shadow:0 18px 46px rgba(0,0,0,.18)}
+.pin-box img{width:46px;height:46px;border-radius:13px;border:1px solid var(--border);margin-bottom:8px}
+.pin-box h2{margin:0;font-size:1.15rem;color:var(--text)}
+.pin-box p{margin:4px 0 14px;font-size:.8rem;color:var(--muted)}
+.pin-dots{display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0 12px}
+.pin-dots span{width:14px;height:14px;border-radius:999px;border:2px solid var(--brand);background:transparent;transition:background .12s,transform .12s}
+.pin-dots span.on{background:var(--brand);transform:scale(1.12)}
+.pin-err{min-height:20px;font-size:.78rem;font-weight:800;color:var(--danger);margin-bottom:8px}
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;direction:ltr}
+.pin-key{min-height:54px;border:1px solid var(--border);border-radius:14px;background:var(--surface2);color:var(--text);font-size:1.25rem;font-weight:900;cursor:pointer;transition:background .12s,transform .08s}
+.pin-key:active{transform:scale(.95);background:var(--brand);color:#fff}
+.pin-key.muted{font-size:.95rem;color:var(--muted)}
+.pin-forgot{margin-top:12px;border:0;background:transparent;color:var(--muted);font-size:.76rem;font-weight:700;text-decoration:underline;cursor:pointer}
+.pin-status{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:.84rem;font-weight:700}
 @media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -382,6 +431,9 @@ html[data-theme="dark"] .cap-tag.over{background:#5b1b25;color:#fecdd3}
    </div>
   </div>
   <div class="header-actions">
+   <button id="lockNowBtn" class="icon-btn" type="button" style="display:none" aria-label="قفل التطبيق الآن" title="قفل التطبيق الآن">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+   </button>
    <button id="smsOpen" class="icon-btn" type="button" aria-label="قارئ رسائل البنك والتسجيل التلقائي" title="رسائل البنك والتسجيل التلقائي">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
    </button>
@@ -436,6 +488,8 @@ html[data-theme="dark"] .cap-tag.over{background:#5b1b25;color:#fecdd3}
   <div class="backup">
    <button id="exportBtn" type="button">⬇️ تصدير نسخة JSON</button>
    <button id="importBtn" type="button">⬆️ استيراد نسخة JSON</button>
+   <button id="reportOpenBtn" type="button">📄 التقرير الشهري / PDF</button>
+   <button id="pinSettingsBtn" type="button">🔐 قفل برمز سري</button>
   </div>
   <input id="importFile" type="file" accept="application/json,.json" hidden aria-label="اختيار ملف النسخة الاحتياطية">
  </div>
@@ -728,6 +782,68 @@ html[data-theme="dark"] .cap-tag.over{background:#5b1b25;color:#fecdd3}
   </div>
  </div>
 </dialog>
+
+<dialog id="reportDlg" aria-labelledby="reportTitle">
+ <div class="dialog-box">
+  <h2 id="reportTitle" class="rep-no-print">📄 التقرير المالي الشهري</h2>
+  <p class="small rep-no-print">ملخص جاهز للحفظ كملف PDF أو النسخ والمشاركة عبر واتساب.</p>
+  <div id="reportSheet" class="rep-sheet"></div>
+  <div class="rep-actions rep-no-print">
+   <button type="button" id="repCopyBtn">📋 نسخ النص</button>
+   <button type="button" id="repWaBtn" class="rep-wa">💬 مشاركة واتساب</button>
+   <button type="button" id="repPdfBtn" class="rep-pdf">🖨️ حفظ كـ PDF / طباعة</button>
+  </div>
+  <button type="button" class="info-close rep-no-print" id="reportClose" style="margin-top:8px">إغلاق</button>
+ </div>
+</dialog>
+
+<dialog id="pinDlg" aria-labelledby="pinDlgTitle">
+ <div class="dialog-box">
+  <h2 id="pinDlgTitle">🔐 قفل التطبيق برمز سري</h2>
+  <p class="small">يحمي أرقامك وراتبك وديونك برمز من 4 أرقام يُحفظ مشفّرًا على جهازك فقط.</p>
+  <div id="pinStatusBox" class="pin-status"></div>
+  <form id="pinForm" novalidate>
+   <div id="pinCurWrap" style="display:none">
+    <label for="pinCur">الرمز السري الحالي (4 أرقام)</label>
+    <input id="pinCur" type="password" inputmode="numeric" maxlength="4" pattern="\d{4}" autocomplete="off" placeholder="••••">
+   </div>
+   <label for="pinNew" id="pinNewLbl">الرمز السري الجديد (4 أرقام)</label>
+   <input id="pinNew" type="password" inputmode="numeric" maxlength="4" pattern="\d{4}" autocomplete="off" placeholder="••••">
+   <label for="pinConf">تأكيد الرمز السري</label>
+   <input id="pinConf" type="password" inputmode="numeric" maxlength="4" pattern="\d{4}" autocomplete="off" placeholder="••••">
+   <div class="form-actions">
+    <button type="button" class="cancel" id="pinDlgClose">إغلاق</button>
+    <button type="submit" class="save" id="pinSaveBtn">تفعيل القفل 🔐</button>
+   </div>
+   <button type="button" class="danger" id="pinDisableBtn" style="display:none">🔓 إلغاء القفل السري</button>
+  </form>
+ </div>
+</dialog>
+
+<div id="pinOverlay" class="pin-overlay" role="dialog" aria-modal="true" aria-labelledby="pinLockTitle" aria-hidden="true">
+ <div class="pin-box">
+  <img src="icon.svg?v=5" alt="شعار مِحساب" width="46" height="46">
+  <h2 id="pinLockTitle">مِحساب مقفل 🔒</h2>
+  <p>أدخل الرمز السري المكون من 4 أرقام للمتابعة</p>
+  <div class="pin-dots" id="pinDots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="pin-err" id="pinErr" role="alert"></div>
+  <div class="pin-pad" id="pinPad">
+   <button type="button" class="pin-key" data-pkey="1">1</button>
+   <button type="button" class="pin-key" data-pkey="2">2</button>
+   <button type="button" class="pin-key" data-pkey="3">3</button>
+   <button type="button" class="pin-key" data-pkey="4">4</button>
+   <button type="button" class="pin-key" data-pkey="5">5</button>
+   <button type="button" class="pin-key" data-pkey="6">6</button>
+   <button type="button" class="pin-key" data-pkey="7">7</button>
+   <button type="button" class="pin-key" data-pkey="8">8</button>
+   <button type="button" class="pin-key" data-pkey="9">9</button>
+   <button type="button" class="pin-key muted" data-pkey="clr">مسح</button>
+   <button type="button" class="pin-key" data-pkey="0">0</button>
+   <button type="button" class="pin-key muted" data-pkey="del" aria-label="حذف رقم">⌫</button>
+  </div>
+  <button type="button" class="pin-forgot" id="pinForgotBtn">نسيت الرمز السري؟</button>
+ </div>
+</div>
 
 <dialog id="infoDlg" aria-label="معلومات مِحساب">
  <article class="info-box">
@@ -1390,7 +1506,8 @@ function renderSpendStats(){
      <div class="spend-bar"><span style="width:${barW.toFixed(1)}%;background:${barCol}"></span></div>
     </button>`;
    }).join('')}
-  </div>`;
+  </div>
+  <button type="button" class="spend-report-btn" onclick="openReportModal()">📄 عرض التقرير الشهري (PDF / واتساب)</button>`;
 }
 const SECTIONS={
  transactions:{title:'🧾 المصاريف والدخل',add:'+ إضافة حركة',type:true,cat:true,date:true},
@@ -1401,6 +1518,47 @@ const SECTIONS={
  violations:{title:'🚗 المخالفات',add:'+ إضافة مخالفة',cat:true,date:true,priority:true,paid:true}
 };
 const sorted=list=>[...list].sort((a,b)=>(a.paid?1:0)-(b.paid?1:0)||(a.priority||999)-(b.priority||999));
+let txSearchQuery='';
+function filterTxList(){
+ const activeCat=secCatFilter.transactions||'all';
+ const q=txSearchQuery.trim().toLowerCase();
+ return db.transactions.filter(x=>{
+  if(txFilter!=='all'&&x.type!==txFilter)return false;
+  if(activeCat!=='all'&&(x.type!=='expense'||getTxCat(x,'transactions').id!==activeCat))return false;
+  if(!q)return true;
+  const catName=x.type==='expense'?getTxCat(x,'transactions').name:'دخل';
+  const hay=(String(x.title||'')+' '+String(x.note||'')+' '+String(x.date||'')+' '+catName).toLowerCase();
+  return hay.includes(q);
+ });
+}
+function renderTxCardHtml(x){
+ const sign=x.type==='income'?'+ ':'− ',cls=x.type==='income'?'income':'expense';
+ const catObj=x.type==='expense'?getTxCat(x,'transactions'):null;
+ const catBadge=catObj?` <span class="cat-pill" style="border-color:${catObj.color}44">${catObj.icon} ${catObj.name}</span>`:'';
+ return `<div class="item"><div class="item-main"><b>${x.type==='income'?'💵 ':'🧾 '}${esc(x.title)}</b>${catBadge}<br><span class="small">${x.date?dateText(new Date(x.date+'T00:00:00')):''}${x.note?' • '+esc(x.note):''}</span></div><div class="item-side"><div class="actions"><button type="button" onclick="openForm('transactions','${x.id}')">تعديل</button><button type="button" onclick="delItem('transactions','${x.id}')">حذف</button></div><div class="amount ${cls}">${sign}${fmt(x.amount)}</div></div></div>`;
+}
+function updateTxSearchResults(){
+ const wrap=document.getElementById('txListWrap');
+ const meta=document.getElementById('txSearchMeta');
+ const clr=document.getElementById('txSearchClear');
+ if(!wrap||!meta)return;
+ const q=txSearchQuery.trim();
+ if(clr)clr.classList.toggle('show',Boolean(q));
+ const matched=filterTxList();
+ if(q){
+  const sExp=sum(matched.filter(x=>x.type==='expense'));
+  const sInc=sum(matched.filter(x=>x.type==='income'));
+  const parts=[];
+  if(sExp>0)parts.push(`<span class="expense">الصرف: − ${fmt(sExp)}</span>`);
+  if(sInc>0)parts.push(`<span class="income">الدخل: + ${fmt(sInc)}</span>`);
+  meta.innerHTML=`<div class="tx-search-meta"><span>🔍 نتائج «${esc(q)}»: ${matched.length}</span><span>${parts.join(' • ')||'0 ر.س'}</span></div>`;
+ }else{
+  meta.innerHTML='';
+ }
+ wrap.innerHTML=matched.length
+  ?matched.map(renderTxCardHtml).join('')
+  :(q?'<div class="empty">لا توجد حركات تطابق البحث «'+esc(q)+'».</div>':'<div class="empty">لا شيء هنا بعد. اضغط زر الإضافة للبدء.</div>');
+}
 function renderSection(key){
  const cfg=SECTIONS[key],el=document.getElementById('tab-'+key);
  let list=cfg.priority||cfg.paid?sorted(db[key]):[...db[key]];
@@ -1416,15 +1574,22 @@ function renderSection(key){
    ${EXPENSE_CATS.map(c=>`<button type="button" class="${activeCat===c.id?'active':''}" onclick="setSecCatFilter('transactions','${c.id}')">${c.icon} ${c.name}</button>`).join('')}
   </div>`:'';
   const paidNote=paidAll>0?`<p class="small" style="margin:-4px 0 8px">يشمل ${fmt(exp)} مصاريف يومية + ${fmt(paidAll)} مسدّد من الالتزامات والمستلزمات والديون والمخالفات.</p>`:'';
+  const searchBar=`<div class="tx-search-wrap"><span class="tx-search-ico" aria-hidden="true">🔍</span><input id="txSearchInput" class="tx-search-in" type="search" value="${esc(txSearchQuery)}" placeholder="ابحث في الحركات (مثال: بنده، ستاربكس، نت...)" aria-label="البحث في الحركات"><button type="button" id="txSearchClear" class="tx-search-clr${txSearchQuery?' show':''}" aria-label="مسح البحث">✕</button></div><div id="txSearchMeta"></div>`;
   header=`<div class="summary">
    <div class="stat"><span class="small">إجمالي الدخل</span><b class="income">+ ${fmt(inc)}</b></div>
    <div class="stat"><span class="small">إجمالي الصرف</span><b class="expense">− ${fmt(totalSpent)}</b></div>
    <div class="stat"><span class="small">الصافي</span><b>${fmt(inc-totalSpent)}</b></div></div>${paidNote}
   <div class="filters" role="group" aria-label="تصفية الحركات">
    ${[['all','الكل'],['income','الدخل'],['expense','المصاريف']].map(([v,t])=>`<button type="button" class="${txFilter===v?'active':''}" aria-pressed="${txFilter===v}" onclick="setTxFilter('${v}')">${t}</button>`).join('')}
-  </div>${catChips}`;
-  if(txFilter!=='all')list=list.filter(x=>x.type===txFilter);
-  if(activeCat!=='all')list=list.filter(x=>x.type==='expense'&&getTxCat(x,'transactions').id===activeCat);
+  </div>${catChips}${searchBar}`;
+  const addBar=`<div class="tx-add-row"><button class="add" type="button" onclick="openForm('transactions')">${cfg.add}</button><button class="sms-quick-btn" type="button" onclick="openSmsModal()">⚡ رسالة بنكية</button></div>`;
+  el.innerHTML=`<h2>${cfg.title}</h2>${header}${addBar}<div id="txListWrap"></div>`;
+  const sInp=document.getElementById('txSearchInput');
+  const sClr=document.getElementById('txSearchClear');
+  if(sInp)sInp.addEventListener('input',()=>{txSearchQuery=sInp.value;updateTxSearchResults()});
+  if(sClr)sClr.onclick=()=>{txSearchQuery='';if(sInp){sInp.value='';sInp.focus()}updateTxSearchResults()};
+  updateTxSearchResults();
+  return;
  }else if(cfg.paid){
   const unpaid=sum(db[key].filter(x=>!x.paid)),paid=sum(db[key].filter(x=>x.paid));
   const usedIds=[...new Set(db[key].map(x=>getTxCat(x,key).id))];
@@ -1440,21 +1605,17 @@ function renderSection(key){
  }else if(key==='goals'){
   header=`<p class="small">إجمالي الأهداف: <b>${fmt(sum(db.goals))}</b> • المدخر: <b>${fmt(sum(db.goals,x=>+x.saved||0))}</b></p>`;
  }
- const addBar=key==='transactions'
-  ?`<div class="tx-add-row"><button class="add" type="button" onclick="openForm('${key}')">${cfg.add}</button><button class="sms-quick-btn" type="button" onclick="openSmsModal()">⚡ رسالة بنكية</button></div>`
-  :(['essentials','commitments','debts'].includes(key)
-   ?`<div class="tx-add-row"><button class="add" type="button" onclick="openForm('${key}')">${cfg.add}</button><button class="sms-quick-btn" type="button" onclick="openBulkModal('${key}')">📋 لصق قائمة</button></div>`
-   :`<button class="add" type="button" onclick="openForm('${key}')">${cfg.add}</button>`);
+ const addBar=['essentials','commitments','debts'].includes(key)
+  ?`<div class="tx-add-row"><button class="add" type="button" onclick="openForm('${key}')">${cfg.add}</button><button class="sms-quick-btn" type="button" onclick="openBulkModal('${key}')">📋 لصق قائمة</button></div>`
+  :`<button class="add" type="button" onclick="openForm('${key}')">${cfg.add}</button>`;
  const doneBadge=key==='essentials'?'تم الأخذ ✓':'تم السداد ✓';
  const doneBtn=key==='essentials'?'✓ تم الأخذ':'✓ تم السداد';
  el.innerHTML=`<h2>${cfg.title}</h2>${header}${addBar}`+
  (list.length?list.map(x=>{
-  const isTx=key==='transactions',sign=isTx?(x.type==='income'?'+ ':'− '):'',cls=isTx?(x.type==='income'?'income':'expense'):'';
-  const showCat=cfg.cat&&(!isTx||x.type==='expense');
-  const catObj=showCat?getTxCat(x,key):null;
+  const catObj=cfg.cat?getTxCat(x,key):null;
   const catBadge=catObj?` <span class="cat-pill" style="border-color:${catObj.color}44">${catObj.icon} ${catObj.name}</span>`:'';
   const paidTag=x.paid?`<span class="badge paid-badge">${x.archived?'مسدّد (شهر سابق) ✓':doneBadge}</span>`:'';
-  return `<div class="item${x.paid?' paid':''}"><div class="item-main"><b>${isTx?(x.type==='income'?'💵 ':'🧾 '):''}${esc(x.title)}</b>${catBadge} ${x.priority?`<span class="badge">الأولوية ${x.priority}</span>`:''} ${paidTag}<br><span class="small">${x.date?dateText(new Date(x.date+'T00:00:00')):''}${x.day?'يوم '+x.day+' من كل شهر':''}${x.note?' • '+esc(x.note):''}</span>${key==='goals'?`<br><span class="small">ادخرت ${fmt(x.saved||0)} من ${fmt(x.amount)}</span><progress max="${x.amount||1}" value="${Math.min(x.saved||0,x.amount||0)}"></progress>`:''}</div><div class="item-side"><div class="actions">${cfg.paid?`<button type="button" onclick="togglePaid('${key}','${x.id}')">${x.paid?'↩ تراجع':doneBtn}</button>`:''}${key==='goals'?`<button type="button" onclick="openDeposit('${x.id}')">+ إيداع</button>`:''}<button type="button" onclick="openForm('${key}','${x.id}')">تعديل</button><button type="button" onclick="delItem('${key}','${x.id}')">حذف</button></div><div class="amount ${cls}">${sign}${fmt(x.amount)}</div></div></div>`;
+  return `<div class="item${x.paid?' paid':''}"><div class="item-main"><b>${esc(x.title)}</b>${catBadge} ${x.priority?`<span class="badge">الأولوية ${x.priority}</span>`:''} ${paidTag}<br><span class="small">${x.date?dateText(new Date(x.date+'T00:00:00')):''}${x.day?'يوم '+x.day+' من كل شهر':''}${x.note?' • '+esc(x.note):''}</span>${key==='goals'?`<br><span class="small">ادخرت ${fmt(x.saved||0)} من ${fmt(x.amount)}</span><progress max="${x.amount||1}" value="${Math.min(x.saved||0,x.amount||0)}"></progress>`:''}</div><div class="item-side"><div class="actions">${cfg.paid?`<button type="button" onclick="togglePaid('${key}','${x.id}')">${x.paid?'↩ تراجع':doneBtn}</button>`:''}${key==='goals'?`<button type="button" onclick="openDeposit('${x.id}')">+ إيداع</button>`:''}<button type="button" onclick="openForm('${key}','${x.id}')">تعديل</button><button type="button" onclick="delItem('${key}','${x.id}')">حذف</button></div><div class="amount">${fmt(x.amount)}</div></div></div>`;
  }).join(''):'<div class="empty">لا شيء هنا بعد. اضغط زر الإضافة للبدء.</div>');
 }
 function renderAll(){renderHome();Object.keys(SECTIONS).forEach(renderSection)}
@@ -2361,15 +2522,209 @@ document.getElementById('limitsSaveBtn').onclick=()=>{
  catLimits=next;saveCatLimits();renderSpendStats();limitsDlg.close();
  toast('تم حفظ حدود الفئات الشهرية 🎯');
 };
+/* 📄 التقرير المالي الشهري (PDF / نسخ / واتساب) */
+const reportDlg=document.getElementById('reportDlg');
+const reportSheet=document.getElementById('reportSheet');
+let lastReportText='';
+function buildMonthlyReport(){
+ const monthName=defaultMonthLabel();
+ const inc=sum(db.transactions.filter(x=>x.type==='income'));
+ const exp=sum(db.transactions.filter(x=>x.type==='expense'));
+ const paidAll=SPEND_SECS.reduce((s,sec)=>s+sum((db[sec]||[]).filter(x=>x.paid&&!x.archived)),0);
+ const spent=Math.round((exp+paidAll)*100)/100;
+ const left=Math.round((inc-spent)*100)/100;
+ const pct=inc>0?Math.round((spent/inc)*100):0;
+ const unpaidCE=sum(db.commitments.filter(x=>!x.paid))+sum(db.essentials.filter(x=>!x.paid));
+ const unpaidDV=sum(db.debts.filter(x=>!x.paid))+sum(db.violations.filter(x=>!x.paid));
+ const goalsSaved=sum(db.goals,x=>+x.saved||0);
+ const mTotals=getCatMonthTotals();
+ const catRows=Object.entries(mTotals)
+  .map(([id,amt])=>({cat:CAT_MAP[id]||CAT_MAP.other,amt,lim:+catLimits[id]||0}))
+  .sort((a,b)=>b.amt-a.amt);
+ const lines=[
+  '📊 *تقرير مِحساب المالي — '+monthName+'*',
+  '━━━━━━━━━━━━━━',
+  '💵 الدخل: '+fmt(inc),
+  '🧾 إجمالي الصرف والمسدّد: '+fmt(spent)+(inc>0?' ('+pct+'%)':''),
+  '💰 الصافي المتبقي: '+fmt(left),
+  ''
+ ];
+ if(catRows.length){
+  lines.push('🏷️ *تفصيل الصرف حسب الفئات:*');
+  catRows.forEach(r=>{
+   const over=r.lim>0&&r.amt>r.lim?' (تجاوز الحد '+fmt(r.lim)+')':'';
+   lines.push('• '+r.cat.icon+' '+r.cat.name+': '+fmt(r.amt)+over);
+  });
+  lines.push('');
+ }
+ if(unpaidCE>0)lines.push('📌 التزامات ومستلزمات متبقية: '+fmt(unpaidCE));
+ if(unpaidDV>0)lines.push('💳 ديون ومخالفات متبقية: '+fmt(unpaidDV));
+ if(goalsSaved>0)lines.push('🎯 إجمالي مدخرات الأهداف: '+fmt(goalsSaved));
+ lines.push('━━━━━━━━━━━━━━');
+ lines.push('تم التوليد محليًا عبر تطبيق مِحساب 🔒');
+ lastReportText=lines.join('\n');
+ reportSheet.innerHTML=`
+  <div class="rep-title">
+   <b>📊 تقرير مِحساب — ${esc(monthName)}</b>
+   <span class="small">${dateText(new Date())}</span>
+  </div>
+  <div class="rep-grid">
+   <div><span>الدخل</span><b class="income">+ ${fmt(inc)}</b></div>
+   <div><span>إجمالي الصرف</span><b class="expense">− ${fmt(spent)}</b></div>
+   <div><span>المتبقي</span><b>${fmt(left)}</b></div>
+  </div>
+  <div class="rep-sec">
+   <h4>🏷️ تفصيل الصرف حسب الفئات</h4>
+   ${catRows.length?catRows.map(r=>`<div class="rep-row"><span>${r.cat.icon} ${r.cat.name}${r.lim>0&&r.amt>r.lim?' <span class="cap-tag over">تجاوز الحد</span>':''}</span><b>${fmt(r.amt)}</b></div>`).join(''):'<div class="small">لا توجد مصاريف أو بنود مسدّدة هذا الشهر بعد.</div>'}
+  </div>
+  <div class="rep-sec">
+   <h4>📌 ملخص المتبقي والأهداف</h4>
+   <div class="rep-row"><span>التزامات ومستلزمات غير مسددة</span><b>${fmt(unpaidCE)}</b></div>
+   <div class="rep-row"><span>ديون ومخالفات غير مسددة</span><b>${fmt(unpaidDV)}</b></div>
+   <div class="rep-row"><span>إجمالي المدخر في الأهداف</span><b>${fmt(goalsSaved)}</b></div>
+  </div>`;
+}
+window.openReportModal=()=>{
+ buildMonthlyReport();
+ if(!reportDlg.open)reportDlg.showModal();
+};
+document.getElementById('reportOpenBtn').onclick=openReportModal;
+document.getElementById('reportClose').onclick=()=>reportDlg.close();
+reportDlg.addEventListener('click',e=>{if(e.target===reportDlg)reportDlg.close()});
+document.getElementById('repCopyBtn').onclick=async()=>{
+ try{await navigator.clipboard.writeText(lastReportText);toast('تم نسخ التقرير الشهري 📋')}
+ catch(e){toast('تعذر النسخ التلقائي — استخدم زر واتساب أو PDF')}
+};
+document.getElementById('repWaBtn').onclick=()=>{
+ window.open('https://wa.me/?text='+encodeURIComponent(lastReportText),'_blank','noopener');
+};
+document.getElementById('repPdfBtn').onclick=()=>{window.print()};
+
+/* 🔐 قفل التطبيق برمز سري (PIN من 4 أرقام - مشفّر محليًا) */
+const PIN_KEY='mihsab-pin-v1';
+const PIN_SS='mihsab-pin-unlocked';
+const pinDlg=document.getElementById('pinDlg');
+const pinOverlay=document.getElementById('pinOverlay');
+const pinDotsEl=document.getElementById('pinDots');
+const pinErrEl=document.getElementById('pinErr');
+const lockNowBtn=document.getElementById('lockNowBtn');
+const pinSettingsBtn=document.getElementById('pinSettingsBtn');
+let pinEntry='';
+async function hashPin(pin){
+ const raw='mihsab-pin:'+pin;
+ if(window.crypto&&crypto.subtle&&window.TextEncoder){
+  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+ }
+ let h=2166136261;
+ for(let i=0;i<raw.length;i++){h^=raw.charCodeAt(i);h=Math.imul(h,16777619)}
+ return 'f:'+(h>>>0).toString(16);
+}
+function getSavedPinHash(){try{return localStorage.getItem(PIN_KEY)||''}catch(e){return ''}}
+function setSavedPinHash(h){try{h?localStorage.setItem(PIN_KEY,h):localStorage.removeItem(PIN_KEY)}catch(e){}}
+function syncPinUi(){
+ const hasPin=Boolean(getSavedPinHash());
+ lockNowBtn.style.display=hasPin?'':'none';
+ pinSettingsBtn.textContent=hasPin?'🔐 القفل مفعّل (تعديل)':'🔐 قفل برمز سري';
+}
+function paintPinDots(){
+ pinDotsEl.querySelectorAll('span').forEach((s,i)=>s.classList.toggle('on',i<pinEntry.length));
+}
+function showPinLock(){
+ if(!getSavedPinHash())return;
+ pinEntry='';pinErrEl.textContent='';paintPinDots();
+ pinOverlay.classList.add('open');
+ pinOverlay.setAttribute('aria-hidden','false');
+}
+function hidePinLock(){
+ pinEntry='';pinErrEl.textContent='';paintPinDots();
+ pinOverlay.classList.remove('open');
+ pinOverlay.setAttribute('aria-hidden','true');
+ try{sessionStorage.setItem(PIN_SS,'1')}catch(e){}
+}
+async function handlePinKey(k){
+ if(!pinOverlay.classList.contains('open'))return;
+ if(k==='clr'){pinEntry='';pinErrEl.textContent='';paintPinDots();return}
+ if(k==='del'){pinEntry=pinEntry.slice(0,-1);pinErrEl.textContent='';paintPinDots();return}
+ if(!/^\d$/.test(k)||pinEntry.length>=4)return;
+ pinEntry+=k;pinErrEl.textContent='';paintPinDots();
+ if(pinEntry.length===4){
+  const h=await hashPin(pinEntry);
+  if(h===getSavedPinHash()){
+   hidePinLock();
+   if(!handledAuto)maybeShowWhatsNew();
+  }else{
+   pinErrEl.textContent='الرمز السري غير صحيح، حاول مرة أخرى';
+   pinEntry='';setTimeout(paintPinDots,180);
+  }
+ }
+}
+document.getElementById('pinPad').addEventListener('click',e=>{
+ const b=e.target.closest('[data-pkey]');
+ if(b)handlePinKey(b.dataset.pkey);
+});
+document.addEventListener('keydown',e=>{
+ if(!pinOverlay.classList.contains('open'))return;
+ if(/^\d$/.test(e.key)){e.preventDefault();handlePinKey(e.key)}
+ else if(e.key==='Backspace'){e.preventDefault();handlePinKey('del')}
+ else if(e.key==='Escape'){e.preventDefault();handlePinKey('clr')}
+});
+lockNowBtn.onclick=()=>{try{sessionStorage.removeItem(PIN_SS)}catch(e){}showPinLock()};
+document.getElementById('pinForgotBtn').onclick=async()=>{
+ if(await askConfirm('لأن مِحساب محلي 100% بدون خادم، لا يمكن استعادة الرمز السري عند نسيانه إلا بإزالة القفل وتصفير البيانات المحفوظة على هذا الجهاز. هل تريد المتابعة؟','نسيت الرمز السري؟')){
+  db=empty();save();notes=[];saveNotes();historyList=[];saveHistory();catLimits={};saveCatLimits();
+  setSavedPinHash('');hidePinLock();syncPinUi();renderNotes();renderAll();
+  toast('تمت إزالة القفل وتصفير البيانات');
+ }
+};
+function openPinModal(){
+ const hasPin=Boolean(getSavedPinHash());
+ document.getElementById('pinStatusBox').textContent=hasPin?'🟢 القفل السري مفعّل حاليًا — يُطلب الرمز عند فتح التطبيق.':'⚪ القفل السري غير مفعّل حاليًا.';
+ document.getElementById('pinCurWrap').style.display=hasPin?'':'none';
+ document.getElementById('pinNewLbl').textContent=hasPin?'الرمز السري الجديد (4 أرقام)':'اختر رمزًا سريًا (4 أرقام)';
+ document.getElementById('pinSaveBtn').textContent=hasPin?'تغيير الرمز 🔐':'تفعيل القفل 🔐';
+ document.getElementById('pinDisableBtn').style.display=hasPin?'':'none';
+ document.getElementById('pinCur').value='';
+ document.getElementById('pinNew').value='';
+ document.getElementById('pinConf').value='';
+ if(!pinDlg.open)pinDlg.showModal();
+ setTimeout(()=>document.getElementById(hasPin?'pinCur':'pinNew').focus(),50);
+}
+pinSettingsBtn.onclick=openPinModal;
+document.getElementById('pinDlgClose').onclick=()=>pinDlg.close();
+pinDlg.addEventListener('click',e=>{if(e.target===pinDlg)pinDlg.close()});
+document.getElementById('pinForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const hasPin=Boolean(getSavedPinHash());
+ const cur=normalizeDigits(document.getElementById('pinCur').value).trim();
+ const n1=normalizeDigits(document.getElementById('pinNew').value).trim();
+ const n2=normalizeDigits(document.getElementById('pinConf').value).trim();
+ if(hasPin){
+  if(!/^\d{4}$/.test(cur)||await hashPin(cur)!==getSavedPinHash()){toast('الرمز السري الحالي غير صحيح');document.getElementById('pinCur').focus();return}
+ }
+ if(!/^\d{4}$/.test(n1)){toast('أدخل رمزًا سريًا من 4 أرقام فقط');document.getElementById('pinNew').focus();return}
+ if(n1!==n2){toast('تأكيد الرمز غير مطابق');document.getElementById('pinConf').focus();return}
+ setSavedPinHash(await hashPin(n1));
+ try{sessionStorage.setItem(PIN_SS,'1')}catch(e){}
+ syncPinUi();pinDlg.close();
+ toast(hasPin?'تم تغيير الرمز السري بنجاح 🔐':'تم تفعيل قفل التطبيق بالرمز السري 🔐');
+});
+document.getElementById('pinDisableBtn').onclick=async()=>{
+ const cur=normalizeDigits(document.getElementById('pinCur').value).trim();
+ if(!/^\d{4}$/.test(cur)||await hashPin(cur)!==getSavedPinHash()){toast('أدخل الرمز السري الحالي أولًا لإلغاء القفل');document.getElementById('pinCur').focus();return}
+ setSavedPinHash('');try{sessionStorage.removeItem(PIN_SS)}catch(e){}
+ syncPinUi();pinDlg.close();toast('تم إلغاء القفل السري 🔓');
+};
+syncPinUi();
 /* التحديثات المهمة: غيّر رقم version فقط عند كل تحديث مهم لتظهر النافذة مرة واحدة للمستخدم */
 const APP_UPDATE={
- version:'2.8',
+ version:'2.9',
  title:'✨ جديد مِحساب',
- subtitle:'إغلاق الشهر وأرشيف الشهور + حدود الميزانية الشهرية للفئات!',
+ subtitle:'البحث الفوري في الحركات + التقرير الشهري PDF/واتساب + قفل الرمز السري!',
  items:[
-  {icon:'🔄',title:'بدء شهر جديد وأرشيف الشهور',desc:'من بطاقة «كم باقي معك الآن؟» اضغط «🔄 شهر جديد» لحفظ ملخص شهرك وترحيل المتبقي وإعادة فتح الالتزامات والمستلزمات الشهرية بضغطة واحدة مع مقارنة ذكية بالشهر السابق.'},
-  {icon:'🎯',title:'حدود الميزانية الشهرية للفئات + تنبيه التجاوز',desc:'من بطاقة «وين تروح فلوسك؟» اضغط «🎯 حدود الفئات» لوضع سقف شهري لأي فئة، وسينبهك التطبيق تلقائيًا عند 80% وعند التجاوز.'},
-  {icon:'⚖️',title:'توحيد حسبة الصافي في كل الأقسام',desc:'إجمالي الصرف والصافي في «الحركات» و«الرئيسية» يشملان المصاريف اليومية وما تم تأكيد أخذه أو سداده (✓) فقط بدقة تامة.'}
+  {icon:'🔍',title:'بحث فوري + مجموع نتائج البحث',desc:'في تبويب «الحركات» ابحث باسم أي متجر أو فئة (مثل: بنده، ستاربكس) ليظهر لك عدد الحركات وإجمالي ما صرفته عليها فورًا.'},
+  {icon:'📄',title:'تقرير شهري جاهز (PDF أو واتساب)',desc:'من بطاقة «وين تروح فلوسك؟» أو بطاقة الخصوصية اعرض ملخص شهرك الكامل وانسخه أو شاركه عبر واتساب أو احفظه كملف PDF.'},
+  {icon:'🔐',title:'قفل التطبيق برمز سري (PIN)',desc:'احمِ خصوصية أرقامك برمز سري من 4 أرقام يُحفظ مشفّرًا على جهازك فقط من بطاقة «🔒 خصوصيتك».'}
  ]
 };
 const SEEN_UPDATE_KEY='mihsab-seen-update';
@@ -2386,13 +2741,15 @@ function maybeShowWhatsNew(){
  document.getElementById('wnVer').textContent='الإصدار '+APP_UPDATE.version;
  document.getElementById('wnSub').textContent=APP_UPDATE.subtitle;
  document.getElementById('wnList').innerHTML=APP_UPDATE.items.map(x=>`<li class="wn-item"><span class="wn-ico" aria-hidden="true">${x.icon}</span><div><b>${esc(x.title)}</b><span>${esc(x.desc)}</span></div></li>`).join('');
- setTimeout(()=>{if(!document.querySelector('dialog[open]'))whatsNewDlg.showModal()},320);
+ setTimeout(()=>{if(!document.querySelector('dialog[open]')&&!pinOverlay.classList.contains('open'))whatsNewDlg.showModal()},320);
 }
 renderNotes();
 setInterval(renderHome,60000);
 renderAll();
 const handledAuto=handleIncomingUrl();
-if(!handledAuto)maybeShowWhatsNew();
+const isLockedInit=Boolean(getSavedPinHash())&&!(()=>{try{return sessionStorage.getItem(PIN_SS)==='1'}catch(e){return false}})();
+if(isLockedInit)showPinLock();
+else if(!handledAuto)maybeShowWhatsNew();
 </script>
 </body>
 </html>
