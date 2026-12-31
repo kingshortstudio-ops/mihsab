@@ -617,7 +617,7 @@ html[data-theme="dark"] .wel-hero h2{color:var(--text)}
   <div class="backup">
    <button id="exportBtn" type="button">⬇️ تصدير نسخة JSON</button>
    <button id="importBtn" type="button">⬆️ استيراد نسخة JSON</button>
-   <button id="exportCsvBtn" type="button">📑 تصدير إكسل (CSV)</button>
+   <button id="exportCsvBtn" type="button">📊 تصدير إكسل (XLSX)</button>
    <button id="reportOpenBtn" type="button">📄 التقرير الشهري / PDF</button>
    <button id="pinSettingsBtn" type="button">🔐 قفل برمز سري</button>
    <button id="shareAppBtn" class="share-app-btn" style="margin-top:0" type="button">📤 مشاركة التطبيق</button>
@@ -2072,10 +2072,11 @@ const SECTIONS={
 };
 const sorted=list=>[...list].sort((a,b)=>(a.paid?1:0)-(b.paid?1:0)||(a.priority||999)-(b.priority||999));
 let txSearchQuery='';
+const newestTx=list=>[...list].reverse().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
 function filterTxList(){
  const activeCat=secCatFilter.transactions||'all';
  const q=txSearchQuery.trim().toLowerCase();
- return db.transactions.filter(x=>{
+ return newestTx(db.transactions).filter(x=>{
   if(txFilter!=='all'&&x.type!==txFilter)return false;
   if(activeCat!=='all'&&(x.type!=='expense'||getTxCat(x,'transactions').id!==activeCat))return false;
   if(!q)return true;
@@ -2450,16 +2451,72 @@ document.getElementById('exportBtn').onclick=()=>{
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
  toast('تم تصدير النسخة الاحتياطية ⬇️');
 };
-function csvCell(v){
- let s=String(v??'').replace(/\r?\n/g,' ');
- if(/^[=+\-@\t]/.test(s))s="'"+s;
- return '"'+s.replace(/"/g,'""')+'"';
+function xmlEsc(v){
+ return String(v??'').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 }
-function buildCsvContent(){
- const rows=[['القسم','الاسم','النوع','الفئة','المبلغ (ريال)','التاريخ / يوم الاستحقاق','الحالة','ملاحظة']];
- db.transactions.forEach(x=>{
+function crc32Bytes(u8){
+ let c=0xFFFFFFFF;
+ for(let i=0;i<u8.length;i++){
+  c^=u8[i];
+  for(let k=0;k<8;k++)c=(c>>>1)^(0xEDB88320&(-(c&1)));
+ }
+ return (c^0xFFFFFFFF)>>>0;
+}
+function packZip(files){
+ const enc=new TextEncoder();
+ const parts=[],central=[];
+ let offset=0;
+ const u16=v=>[v&255,(v>>>8)&255];
+ const u32=v=>[v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];
+ for(const [name,text] of files){
+  const nBytes=enc.encode(name);
+  const dBytes=enc.encode(text);
+  const crc=crc32Bytes(dBytes);
+  const lfh=new Uint8Array([0x50,0x4B,0x03,0x04,20,0,0,8,0,0,0,0,0,0,...u32(crc),...u32(dBytes.length),...u32(dBytes.length),...u16(nBytes.length),0,0,...nBytes]);
+  parts.push(lfh,dBytes);
+  const cdh=new Uint8Array([0x50,0x4B,0x01,0x02,20,0,20,0,0,8,0,0,0,0,0,0,...u32(crc),...u32(dBytes.length),...u32(dBytes.length),...u16(nBytes.length),0,0,0,0,0,0,0,0,0,0,0,0,...u32(offset),...nBytes]);
+  central.push(cdh);
+  offset+=lfh.length+dBytes.length;
+ }
+ const cdLen=central.reduce((s,a)=>s+a.length,0);
+ const eocd=new Uint8Array([0x50,0x4B,0x05,0x06,0,0,0,0,...u16(files.length),...u16(files.length),...u32(cdLen),...u32(offset),0,0]);
+ const total=offset+cdLen+eocd.length;
+ const out=new Uint8Array(total);
+ let pos=0;
+ for(const a of [...parts,...central,eocd]){out.set(a,pos);pos+=a.length}
+ return out;
+}
+function colLetter(idx){
+ let s='',n=idx+1;
+ while(n>0){const r=(n-1)%26;s=String.fromCharCode(65+r)+s;n=Math.floor((n-1)/26)}
+ return s;
+}
+function makeSheetXml(rows,widths,autoFilterCols=0){
+ const NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+ const colsXml=widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('');
+ const rowsXml=rows.map((r,ri)=>{
+  const rNum=ri+1;
+  const cells=r.map((cell,ci)=>{
+   const ref=colLetter(ci)+rNum;
+   const val=cell&&typeof cell==='object'?cell.v:cell;
+   const st=cell&&typeof cell==='object'&&cell.s!=null?cell.s:(ri===0?1:0);
+   if(typeof val==='number'&&isFinite(val)){
+    return `<c r="${ref}" s="${st}" t="n"><v>${val}</v></c>`;
+   }
+   let txt=String(val??'');
+   if(/^[=+\-@\t]/.test(txt))txt="'"+txt;
+   return `<c r="${ref}" s="${st}" t="inlineStr"><is><t>${xmlEsc(txt)}</t></is></c>`;
+  }).join('');
+  return `<row r="${rNum}"${ri===0?' ht="24" customHeight="1"':''}>${cells}</row>`;
+ }).join('');
+ const af=autoFilterCols>0&&rows.length>1?`<autoFilter ref="A1:${colLetter(autoFilterCols-1)}${rows.length}"/>`:'';
+ return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="${NS}"><sheetViews><sheetView workbookViewId="0" rightToLeft="1"/></sheetViews><cols>${colsXml}</cols><sheetData>${rowsXml}</sheetData>${af}</worksheet>`;
+}
+function buildXlsxBytes(){
+ const dataRows=[['القسم','الاسم','النوع','الفئة','المبلغ (ريال)','التاريخ / الاستحقاق','الحالة','ملاحظة']];
+ newestTx(db.transactions).forEach(x=>{
   const catName=x.type==='expense'?getTxCat(x,'transactions').name:'دخل';
-  rows.push(['الحركات',x.title,x.type==='income'?'دخل':'مصروف',catName,x.amount,x.date||'','مكتمل',x.note||'']);
+  dataRows.push(['الحركات',x.title,x.type==='income'?'دخل':'مصروف',catName,{v:+x.amount||0,s:2},x.date||'','مكتمل',x.note||'']);
  });
  const secMeta=[
   ['commitments','الالتزامات','مسدّد','غير مسدّد'],
@@ -2473,23 +2530,70 @@ function buildCsvContent(){
    const catName=SPEND_SECS.includes(k)?getTxCat(x,k).name:'—';
    const when=x.date||(x.day?'يوم '+x.day+' شهريًا':'');
    const st=x.paid?(x.archived?doneTxt+' (شهر سابق)':doneTxt):openTxt;
-   rows.push([label,x.title,k==='receivables'?'مستحق لك':'بند',catName,x.amount,when,st,x.note||'']);
+   dataRows.push([label,x.title,k==='receivables'?'مستحق لك':'بند',catName,{v:+x.amount||0,s:2},when,st,x.note||'']);
   });
  });
  (db.goals||[]).forEach(x=>{
-  rows.push(['الأهداف',x.title,'هدف ادخار','—',x.amount,x.date||'','مدخر: '+(+x.saved||0)+' ر.س',x.note||'']);
+  dataRows.push(['الأهداف',x.title,'هدف ادخار','—',{v:+x.amount||0,s:2},x.date||'','مدخر: '+(+x.saved||0)+' ر.س',x.note||'']);
  });
- return '\uFEFF'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
+ const inc=sum(db.transactions.filter(x=>x.type==='income'));
+ const exp=sum(db.transactions.filter(x=>x.type==='expense'));
+ const paidAll=SPEND_SECS.reduce((s,sec)=>s+sum((db[sec]||[]).filter(x=>x.paid&&!x.archived)),0);
+ const spent=Math.round((exp+paidAll)*100)/100;
+ const unpaidCE=sum(db.commitments.filter(x=>!x.paid))+sum(db.essentials.filter(x=>!x.paid));
+ const unpaidDV=sum(db.debts.filter(x=>!x.paid))+sum(db.violations.filter(x=>!x.paid));
+ const unpaidRec=sum((db.receivables||[]).filter(x=>!x.paid));
+ const goalsSaved=sum(db.goals,x=>+x.saved||0);
+ const sumRows=[
+  ['البند المالي','المبلغ (ريال)'],
+  [{v:'إجمالي الدخل',s:3},{v:Math.round(inc*100)/100,s:4}],
+  [{v:'إجمالي الصرف والمسدّد',s:3},{v:spent,s:4}],
+  [{v:'الصافي المتبقي الآن',s:3},{v:Math.round((inc-spent)*100)/100,s:4}],
+  [{v:'التزامات ومستلزمات متبقية',s:3},{v:Math.round(unpaidCE*100)/100,s:4}],
+  [{v:'ديون ومخالفات متبقية',s:3},{v:Math.round(unpaidDV*100)/100,s:4}],
+  [{v:'لك عند الناس (القطّة)',s:3},{v:Math.round(unpaidRec*100)/100,s:4}],
+  [{v:'إجمالي مدخرات الأهداف',s:3},{v:Math.round(goalsSaved*100)/100,s:4}]
+ ];
+ const mTotals=getCatMonthTotals();
+ const catPairs=Object.entries(mTotals).sort((a,b)=>b[1]-a[1]);
+ if(catPairs.length){
+  sumRows.push(['','']);
+  sumRows.push([{v:'صرف هذا الشهر حسب الفئة',s:1},{v:'المبلغ (ريال)',s:1}]);
+  catPairs.forEach(([id,amt])=>{
+   const c=CAT_MAP[id]||CAT_MAP.other;
+   sumRows.push([c.name,{v:Math.round(amt*100)/100,s:2}]);
+  });
+ }
+ const NS_MAIN='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+ const NS_REL='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+ const NS_PKG='http://schemas.openxmlformats.org/package/2006/relationships';
+ const NS_CT='http://schemas.openxmlformats.org/package/2006/content-types';
+ const ctXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="${NS_CT}"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`;
+ const rootRels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="${NS_PKG}"><Relationship Id="rId1" Type="${NS_REL}/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
+ const wbXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="${NS_MAIN}" xmlns:r="${NS_REL}"><sheets><sheet name="كشف مِحساب" sheetId="1" r:id="rId1"/><sheet name="ملخص الشهر" sheetId="2" r:id="rId2"/></sheets></workbook>`;
+ const wbRels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="${NS_PKG}"><Relationship Id="rId1" Type="${NS_REL}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${NS_REL}/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="${NS_REL}/styles" Target="styles.xml"/></Relationships>`;
+ const stXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="${NS_MAIN}"><fonts count="3"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><b/><sz val="11"/><color rgb="FF12312C"/><name val="Arial"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF065F46"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEEF5F2"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFCBD5E1"/></left><right style="thin"><color rgb="FFCBD5E1"/></right><top style="thin"><color rgb="FFCBD5E1"/></top><bottom style="thin"><color rgb="FFCBD5E1"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center" readingOrder="2"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" readingOrder="2"/></xf><xf numFmtId="4" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center" readingOrder="2"/></xf><xf numFmtId="4" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf></cellXfs></styleSheet>`;
+ const s1=makeSheetXml(dataRows,[18,28,13,20,16,18,18,28],8);
+ const s2=makeSheetXml(sumRows,[32,18],0);
+ return packZip([
+  ['[Content_Types].xml',ctXml],
+  ['_rels/.rels',rootRels],
+  ['xl/workbook.xml',wbXml],
+  ['xl/_rels/workbook.xml.rels',wbRels],
+  ['xl/styles.xml',stXml],
+  ['xl/worksheets/sheet1.xml',s1],
+  ['xl/worksheets/sheet2.xml',s2]
+ ]);
 }
 document.getElementById('exportCsvBtn').onclick=()=>{
  const totalItems=Object.values(db).reduce((s,a)=>s+(Array.isArray(a)?a.length:0),0);
  if(!totalItems){toast('لا توجد بيانات لتصديرها إلى إكسل بعد');return}
- const csv=buildCsvContent();
- const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+ const bytes=buildXlsxBytes();
+ const blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
- a.download='mihsab-excel-'+dateIso(new Date())+'.csv';
- document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1200);
- toast('تم تصدير ملف إكسل (CSV) بنجاح 📑');
+ a.download='mihsab-excel-'+dateIso(new Date())+'.xlsx';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+ toast('تم تصدير ملف إكسل (.xlsx) مرتّب بالأعمدة 📊');
 };
 function sanitizeImported(raw){
  const src=raw&&raw.data&&typeof raw.data==='object'?raw.data:raw;
