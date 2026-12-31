@@ -1026,11 +1026,13 @@ html[data-theme="dark"] .wel-hero h2{color:var(--text)}
   <p class="small">قسّم فاتورة مطعم أو طلعة بين أصدقائك وأضف نصيب كل شخص تلقائيًا في قائمة «لي عند الناس» لتتابع من حوّل لك.</p>
   <form id="qattaForm" novalidate style="padding:0">
    <label for="qt-title">اسم الطلعة أو الفاتورة</label>
-   <input id="qt-title" required maxlength="80" placeholder="مثال: عشاء المطعم، قطّة استراحة">
+   <input id="qt-title" required maxlength="80" placeholder="مثال: قطّة الشقة، عشاء المطعم">
+   <label for="qt-items">تفاصيل البنود (اختياري — يُجمع الإجمالي تلقائيًا)</label>
+   <textarea id="qt-items" rows="3" maxlength="800" placeholder="250 الشقة&#10;250 النت&#10;300 الكهرباء"></textarea>
    <div class="q-add-grid" style="grid-template-columns:1fr 110px">
     <div>
-     <label for="qt-total" style="margin-top:8px">إجمالي الفاتورة (ريال)</label>
-     <input id="qt-total" type="number" min="0.01" max="10000000" step="0.01" inputmode="decimal" required placeholder="300">
+     <label for="qt-total" style="margin-top:8px">الإجمالي (ريال)</label>
+     <input id="qt-total" type="number" min="0.01" max="10000000" step="0.01" inputmode="decimal" required placeholder="800">
     </div>
     <div>
      <label for="qt-count" style="margin-top:8px">عدد الأشخاص</label>
@@ -1802,6 +1804,11 @@ function buildQattaReminderText(item,ib){
   'تذكير بسيط بخصوص ('+subject+')',
   'المبلغ: '+fmt(item.amount)
  ];
+ if(Array.isArray(item.qItems)&&item.qItems.length){
+  lines.push('');
+  lines.push('التفاصيل'+(item.qTotal?' (الإجمالي '+fmt(item.qTotal)+')':'')+':');
+  item.qItems.forEach(q=>lines.push('• '+q.title+': '+fmt(q.amount)));
+ }
  if(ib&&ib.iban){
   lines.push('');
   lines.push('بيانات التحويل:');
@@ -2635,6 +2642,11 @@ function sanitizeImported(raw){
     const oa=+x.origAmount,pt=+x.paidTotal;
     if(isFinite(oa)&&oa>0&&oa<=MAX_AMOUNT)item.origAmount=Math.round(oa*100)/100;
     if(isFinite(pt)&&pt>=0&&pt<=MAX_AMOUNT)item.paidTotal=Math.round(pt*100)/100;
+   }
+   if(k==='receivables'&&Array.isArray(x.qItems)){
+    const qi=x.qItems.filter(q=>q&&typeof q==='object'&&String(q.title||'').trim()&&+q.amount>0&&+q.amount<=MAX_AMOUNT).slice(0,30).map(q=>({title:String(q.title).trim().slice(0,60),amount:Math.round((+q.amount)*100)/100}));
+    if(qi.length)item.qItems=qi;
+    const qt=+x.qTotal;if(isFinite(qt)&&qt>0&&qt<=MAX_AMOUNT)item.qTotal=Math.round(qt*100)/100;
    }
    if(x.paid===true){
     item.paid=true;
@@ -3681,11 +3693,15 @@ document.getElementById('quickAddForm').addEventListener('submit',e=>{
 /* 🤝 حاسبة تقسيم القطّة وإضافتها إلى «لي عند الناس» */
 const qattaDlg=document.getElementById('qattaDlg');
 const qtTitleEl=document.getElementById('qt-title');
+const qtItemsEl=document.getElementById('qt-items');
 const qtTotalEl=document.getElementById('qt-total');
 const qtCountEl=document.getElementById('qt-count');
 const qtSelfEl=document.getElementById('qt-self');
 const qtNamesEl=document.getElementById('qt-names');
 const qattaPrevEl=document.getElementById('qattaPrev');
+function parseQattaItems(raw){
+ return parseBulkList(raw).filter(x=>x&&x.title&&+x.amount>0).slice(0,30).map(x=>({title:x.title.slice(0,60),amount:Math.round((+x.amount)*100)/100}));
+}
 function calcQattaShares(total,count,includeSelf,namesRaw){
  const t=+total,c=Math.floor(+count);
  if(!isFinite(t)||t<=0||t>MAX_AMOUNT||!Number.isInteger(c)||c<2||c>50)return null;
@@ -3699,39 +3715,54 @@ function calcQattaShares(total,count,includeSelf,namesRaw){
  return {share,othersCount,owedTotal:Math.round(share*othersCount*100)/100,shares};
 }
 function renderQattaPreview(){
+ const qItems=parseQattaItems(qtItemsEl.value);
+ const itemsSum=Math.round(qItems.reduce((s,x)=>s+x.amount,0)*100)/100;
  const res=calcQattaShares(qtTotalEl.value,qtCountEl.value,qtSelfEl.checked,qtNamesEl.value);
  if(!res){
-  qattaPrevEl.innerHTML='أدخل إجمالي الفاتورة وعدد الأشخاص (2 فأكثر) لعرض نصيب كل شخص فورًا.';
+  qattaPrevEl.innerHTML='اكتب تفاصيل البنود (مثال: 250 الشقة) أو أدخل الإجمالي وعدد الأشخاص (2 فأكثر) لعرض نصيب كل شخص فورًا.';
   return;
  }
- qattaPrevEl.innerHTML=`نصيب الشخص الواحد: <b>${fmt(res.share)}</b><br>سيُضاف <b>${res.othersCount}</b> ${res.othersCount===1?'مستحق':'مستحقات'} بإجمالي <b>${fmt(res.owedTotal)}</b> لك عند الناس: ${res.shares.map(s=>esc(s.person)).join('، ')}`;
+ const itemsLine=qItems.length?`مجموع البنود (${qItems.length}): <b>${fmt(itemsSum)}</b><br>`:'';
+ qattaPrevEl.innerHTML=`${itemsLine}نصيب الشخص الواحد: <b>${fmt(res.share)}</b><br>سيُضاف <b>${res.othersCount}</b> ${res.othersCount===1?'مستحق':'مستحقات'} بإجمالي <b>${fmt(res.owedTotal)}</b> لك عند الناس: ${res.shares.map(s=>esc(s.person)).join('، ')}`;
 }
 window.openQattaModal=()=>{
- qtTitleEl.value='';qtTotalEl.value='';qtCountEl.value='3';qtSelfEl.checked=true;qtNamesEl.value='';
+ qtTitleEl.value='';qtItemsEl.value='';qtTotalEl.value='';qtCountEl.value='3';qtSelfEl.checked=true;qtNamesEl.value='';
  renderQattaPreview();
  if(!qattaDlg.open)qattaDlg.showModal();
  setTimeout(()=>qtTitleEl.focus(),50);
 };
 document.getElementById('qattaClose').onclick=()=>qattaDlg.close();
 qattaDlg.addEventListener('click',e=>{if(e.target===qattaDlg)qattaDlg.close()});
+qtItemsEl.addEventListener('input',()=>{
+ const qItems=parseQattaItems(qtItemsEl.value);
+ if(qItems.length){
+  qtTotalEl.value=Math.round(qItems.reduce((s,x)=>s+x.amount,0)*100)/100;
+ }
+ renderQattaPreview();
+});
 [qtTotalEl,qtCountEl,qtSelfEl,qtNamesEl].forEach(el=>el.addEventListener('input',renderQattaPreview));
 qtSelfEl.addEventListener('change',renderQattaPreview);
 document.getElementById('qattaForm').addEventListener('submit',e=>{
  e.preventDefault();
  const title=qtTitleEl.value.trim();
  if(!title){toast('اكتب اسم الطلعة أو الفاتورة');qtTitleEl.focus();return}
- const res=calcQattaShares(qtTotalEl.value,qtCountEl.value,qtSelfEl.checked,qtNamesEl.value);
+ const qItems=parseQattaItems(qtItemsEl.value);
+ const qTotal=Math.round((+qtTotalEl.value||0)*100)/100;
+ const res=calcQattaShares(qTotal,qtCountEl.value,qtSelfEl.checked,qtNamesEl.value);
  if(!res){toast('تأكد من إدخال مبلغ صحيح وعدد أشخاص بين 2 و50');return}
  const todayStr=dateIso(new Date());
  const now=Date.now();
+ const detailsStr=qItems.length?('الإجمالي '+fmt(qTotal)+': '+qItems.map(q=>q.title+' '+fmt(q.amount)).join(' • ')):('قطّة (الإجمالي '+fmt(qTotal)+')');
  res.shares.forEach((s,i)=>{
-  db.receivables.push({
+  const rec={
    id:'rc'+now.toString(36)+i.toString(36)+Math.random().toString(36).slice(2,5),
    title:(s.person+' — '+title).slice(0,120),
    amount:s.amount,
    date:todayStr,
-   note:'قطّة (إجمالي الفاتورة '+fmt(+qtTotalEl.value)+')'
-  });
+   note:detailsStr.slice(0,300)
+  };
+  if(qItems.length){rec.qItems=qItems;rec.qTotal=qTotal}
+  db.receivables.push(rec);
  });
  save();renderAll();qattaDlg.close();
  toast('تمت إضافة '+res.othersCount+' مستحقات في القطّة 🤝');
