@@ -163,20 +163,30 @@ html[data-theme="dark"] .toast{background:#e7f2ee;color:#12312c;border-color:#d4
 .fab:active{transform:scale(.97)}
 .fab svg{width:20px;height:20px;flex:none}
 html[data-theme="dark"] .fab{background:linear-gradient(135deg,#10b981,#059669);color:#04241a;border-color:rgba(255,255,255,.22);box-shadow:0 8px 24px rgba(0,0,0,.5)}
-#whatsNewDlg{width:min(92vw,460px);border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.28)}
-.wn-box{padding:20px}
-.wn-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
-.wn-head h2{margin:0;font-size:1.22rem;color:var(--brand)}
-.wn-ver{font-size:.74rem;font-weight:800;padding:3px 9px;border-radius:999px;background:#e6f4f1;color:#065f46;white-space:nowrap}
-html[data-theme="dark"] .wn-ver{background:#123c30;color:#6ee7b7}
-.wn-sub{margin:0 0 14px;color:var(--muted);font-size:.86rem}
-.wn-list{display:flex;flex-direction:column;gap:9px;margin:0 0 18px;padding:0;list-style:none}
-.wn-item{display:flex;align-items:flex-start;gap:10px;background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:11px 12px}
-.wn-ico{width:34px;height:34px;border-radius:10px;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center;font-size:1.05rem;flex:none}
-.wn-item b{display:block;font-size:.9rem;margin-bottom:2px}
-.wn-item span{display:block;font-size:.82rem;color:var(--muted);line-height:1.5}
-.wn-btn{width:100%;min-height:48px;border:0;border-radius:12px;background:#065f46;color:#fff;font-weight:900;font-size:.96rem;cursor:pointer}
-html[data-theme="dark"] .wn-btn{background:#10b981;color:#04241a}
+#whatsNewDlg{width:min(92vw,450px);max-height:88dvh;border:1px solid var(--border);border-radius:22px;box-shadow:0 22px 54px rgba(0,0,0,.28);overflow:hidden}
+.wn-box{padding:18px 18px 20px;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain}
+.wn-box:focus{outline:none}
+.wn-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.wn-head-main{display:flex;align-items:center;gap:10px;min-width:0}
+.wn-head-logo{width:38px;height:38px;border-radius:11px;border:1px solid var(--border);flex:none;box-shadow:0 2px 8px rgba(6,78,59,.1)}
+.wn-head h2{margin:0;font-size:1.15rem;color:var(--brand2);font-weight:900;line-height:1.25}
+html[data-theme="dark"] .wn-head h2{color:var(--text)}
+.wn-ver{font-size:.73rem;font-weight:900;padding:4px 10px;border-radius:999px;background:#e6f4f1;color:#065f46;border:1px solid #c6e6da;white-space:nowrap;flex:none}
+html[data-theme="dark"] .wn-ver{background:#123c30;color:#6ee7b7;border-color:#2c594b}
+.wn-sub{margin:0 0 13px;color:var(--muted);font-size:.84rem;line-height:1.5}
+.wn-list{display:flex;flex-direction:column;gap:9px;margin:0 0 16px;padding:0;list-style:none}
+.wn-item{display:flex;align-items:flex-start;gap:11px;background:var(--surface2);border:1px solid var(--border);border-radius:15px;padding:11px 12px}
+.wn-ico{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#e6f4f1,#ffffff);border:1px solid #c6e6da;color:#065f46;display:flex;align-items:center;justify-content:center;line-height:1;flex:none}
+.wn-ico svg{width:20px;height:20px;display:block}
+html[data-theme="dark"] .wn-ico{background:#123c30;border-color:#2c594b;color:#6ee7b7}
+.wn-item b{display:block;font-size:.89rem;font-weight:900;margin-bottom:3px;color:var(--text);line-height:1.35}
+.wn-item div span{display:block;font-size:.79rem;color:var(--muted);line-height:1.55}
+.wn-btn{width:100%;min-height:48px;border:0;border-radius:13px;background:linear-gradient(135deg,#065f46,#047857);color:#fff;font-weight:900;font-size:.95rem;cursor:pointer;box-shadow:0 6px 16px rgba(6,95,70,.22)}
+html[data-theme="dark"] .wn-btn{background:#10b981;color:#04241a;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+html.modal-locked,body.modal-locked{overflow:hidden!important;overscroll-behavior:none!important;touch-action:none}
+body.modal-locked{position:fixed;inset-inline:0;width:100%}
+dialog,.more-sheet,.dialog-box,.info-box,.wn-box,.pin-box{overscroll-behavior:contain;touch-action:pan-y}
+dialog::backdrop,.more-backdrop,.pin-overlay{touch-action:none}
 /* Salary Split Card (6-bucket 50/25/10/5/5/5 + 50/30/20 switcher) */
 .budget-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:12px 14px;margin:12px 0;box-shadow:var(--shadow)}
 .budget-head-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:transparent;border:0;padding:2px 0;color:var(--text);cursor:pointer;text-align:right;min-height:42px}
@@ -1227,9 +1237,12 @@ html[data-theme="dark"] .rec-badge{background:#0c354c;color:#bae6fd}
  </article>
 </dialog>
 <dialog id="whatsNewDlg" aria-labelledby="wnTitle">
- <div class="wn-box">
+ <div class="wn-box" tabindex="-1">
   <div class="wn-head">
-   <h2 id="wnTitle"></h2>
+   <div class="wn-head-main">
+    <img class="wn-head-logo" src="icon.svg?v=5" alt="شعار مِحساب" width="38" height="38">
+    <h2 id="wnTitle"></h2>
+   </div>
    <span class="wn-ver" id="wnVer"></span>
   </div>
   <p class="wn-sub" id="wnSub"></p>
@@ -1238,7 +1251,7 @@ html[data-theme="dark"] .rec-badge{background:#0c354c;color:#bae6fd}
  </div>
 </dialog>
 <dialog id="welcomeDlg" aria-labelledby="welTitle">
- <div class="wn-box">
+ <div class="wn-box" tabindex="-1">
   <div class="wel-hero">
    <img src="icon.svg?v=5" alt="شعار مِحساب" width="44" height="44">
    <div>
@@ -1247,10 +1260,10 @@ html[data-theme="dark"] .rec-badge{background:#0c354c;color:#bae6fd}
    </div>
   </div>
   <ul class="wn-list">
-   <li class="wn-item"><span class="wn-ico" aria-hidden="true">💰</span><div><b>اعرف كم باقي معك الآن</b><span>سجّل دخلك ومصاريفك (أو بضغطة واحدة من الصرف السريع وقارئ رسائل البنك) وشاهد ميزانيتك اليومية لحد راتبك القادم.</span></div></li>
-   <li class="wn-item"><span class="wn-ico" aria-hidden="true">📌</span><div><b>التزاماتك ومواعيد السعودية في مكان واحد</b><span>ثبّت راتبك أو ساند أو الضمان، وتابع فواتيرك ومستلزماتك وأين تذهب فلوسك شهريًا.</span></div></li>
-   <li class="wn-item"><span class="wn-ico" aria-hidden="true">🤝</span><div><b>القطّة والديون والأهداف</b><span>قسّم الفواتير مع أصدقائك وتابع من حوّل لك، مع حفظ أهداف ادخارك وديونك بوضوح.</span></div></li>
-   <li class="wn-item"><span class="wn-ico" aria-hidden="true">🔒</span><div><b>محلي 100% — خصوصيتك خط أحمر</b><span>كل أرقامك تبقى في جهازك فقط بدون تسجيل دخول أو سيرفرات.</span></div></li>
+   <li class="wn-item"><span class="wn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="3"/><path d="M16 13h2M2 10h20"/></svg></span><div><b>اعرف كم باقي معك الآن</b><span>سجّل دخلك ومصاريفك بضغطة واحدة وشاهد ميزانيتك اليومية لحد راتبك القادم.</span></div></li>
+   <li class="wn-item"><span class="wn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><div><b>التزاماتك ومواعيد السعودية في مكان واحد</b><span>ثبّت راتبك أو ساند أو الضمان، وتابع فواتيرك ومستلزماتك وأين تذهب فلوسك شهريًا.</span></div></li>
+   <li class="wn-item"><span class="wn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><b>القطّة والديون والأهداف</b><span>قسّم الفواتير مع أصدقائك وتابع من حوّل لك، مع حفظ أهداف ادخارك وديونك بوضوح.</span></div></li>
+   <li class="wn-item"><span class="wn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>محلي 100% — خصوصيتك خط أحمر</b><span>كل أرقامك تبقى في جهازك فقط بدون تسجيل دخول أو سيرفرات.</span></div></li>
   </ul>
   <div class="wel-actions">
    <button type="button" class="wn-btn" id="welcomeStartBtn">ابدأ الآن 🚀</button>
@@ -4342,15 +4355,63 @@ customCatsListEl.addEventListener('click',e=>{
 });
 document.getElementById('customCatsClose').onclick=()=>customCatsDlg.close();
 customCatsDlg.addEventListener('click',e=>{if(e.target===customCatsDlg)customCatsDlg.close()});
+/* 🔒 تجميد تمرير الخلفية تلقائيًا عند فتح أي نافذة أو بطاقة منبثقة حتى إغلاقها */
+let modalLocked=false,lockedScrollY=0;
+function hasOpenModal(){
+ return Boolean(
+  document.querySelector('dialog[open]')
+  ||moreBackdrop.classList.contains('open')
+  ||pinOverlay.classList.contains('open')
+ );
+}
+function syncModalScrollLock(){
+ const open=hasOpenModal();
+ if(open&&!modalLocked){
+  lockedScrollY=window.scrollY||document.documentElement.scrollTop||0;
+  modalLocked=true;
+  document.documentElement.classList.add('modal-locked');
+  document.body.classList.add('modal-locked');
+  document.body.style.top=(-lockedScrollY)+'px';
+ }else if(!open&&modalLocked){
+  modalLocked=false;
+  document.documentElement.classList.remove('modal-locked');
+  document.body.classList.remove('modal-locked');
+  document.body.style.top='';
+  window.scrollTo(0,lockedScrollY);
+ }
+}
+const modalObs=new MutationObserver(syncModalScrollLock);
+document.querySelectorAll('dialog').forEach(d=>{
+ modalObs.observe(d,{attributes:true,attributeFilter:['open']});
+ d.addEventListener('close',syncModalScrollLock);
+});
+modalObs.observe(moreBackdrop,{attributes:true,attributeFilter:['class']});
+modalObs.observe(pinOverlay,{attributes:true,attributeFilter:['class']});
+document.addEventListener('touchmove',e=>{
+ if(!modalLocked)return;
+ let node=e.target;
+ while(node&&node!==document.body&&node!==document.documentElement){
+  if(node.matches&&node.matches('dialog[open],.more-sheet,.pin-box,.dialog-box,.info-box,.wn-box,.q-list,.lim-list,.sp-list')){
+   if(node.scrollHeight>node.clientHeight+1)return;
+  }
+  node=node.parentElement;
+ }
+ e.preventDefault();
+},{passive:false});
 /* التحديثات المهمة: غيّر رقم version فقط عند كل تحديث مهم لتظهر النافذة مرة واحدة للمستخدم */
+const WN_ICONS={
+ tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/><circle cx="7" cy="7" r="1.5" fill="currentColor" stroke="none"/></svg>',
+ repeat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>',
+ shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>'
+};
 const APP_UPDATE={
  version:'3.4',
- title:'✨ مِحساب 3.4 وصل!',
+ title:'مِحساب 3.4 وصل!',
  subtitle:'3 إضافات عملية لحماية بياناتك وتخصيص مصاريفك:',
  items:[
-  {icon:'🏷️',title:'فئاتك المخصصة في كل التطبيق',desc:'أضف فئاتك الخاصة (اشتراكات، سيارة، أطفال، مشروع...) من «🏷️ فئاتي» أو أثناء إضافة أي حركة لتظهر تلقائيًا في «وين تروح فلوسك؟».'},
-  {icon:'🔁',title:'تكرار المصاريف والدخل الشهري تلقائيًا',desc:'علّم أي دخل أو مصروف ثابت بـ «تكرار شهريًا» ليُعاد إضافته تلقائيًا عند بدء شهر جديد أو بضغطة «🔁 تكرار».'},
-  {icon:'🛡️',title:'تذكير لطيف بالنسخ الاحتياطي الشهري + تحسين بطاقة الزكاة',desc:'تذكير خفيف كل 30 يومًا لحفظ نسخة JSON من بياناتك بضغطة واحدة، مع تصميم متناسق لبطاقة حاسبة الزكاة.'}
+  {icon:WN_ICONS.tag,title:'فئاتك المخصصة في كل التطبيق',desc:'أضف فئاتك الخاصة (اشتراكات، سيارة، أطفال، مشروع) من «فئاتي» أو أثناء إضافة أي حركة لتظهر تلقائيًا في «وين تروح فلوسك؟».'},
+  {icon:WN_ICONS.repeat,title:'تكرار المصاريف والدخل الشهري تلقائيًا',desc:'علّم أي دخل أو مصروف ثابت بخيار «تكرار شهريًا» ليُعاد إضافته تلقائيًا عند بدء شهر جديد أو بضغطة واحدة.'},
+  {icon:WN_ICONS.shield,title:'تذكير النسخ الاحتياطي وتثبيت النوافذ',desc:'تذكير لطيف كل 30 يومًا لحفظ نسخة JSON من بياناتك، مع تحسين بطاقة الزكاة ومنع تحرّك الخلفية أثناء فتح أي نافذة.'}
  ]
 };
 const SEEN_UPDATE_KEY='mihsab-seen-update';
@@ -4368,12 +4429,18 @@ document.getElementById('welcomeStartBtn').onclick=closeWelcome;
 document.getElementById('welcomeAddIncBtn').onclick=()=>{closeWelcome();openForm('transactions',null,'income')};
 welcomeDlg.addEventListener('cancel',markWelcomed);
 welcomeDlg.addEventListener('click',e=>{if(e.target===welcomeDlg)closeWelcome()});
+function showDialogClean(dlg){
+ if(!dlg||dlg.open)return;
+ dlg.showModal();
+ const box=dlg.querySelector('.wn-box');
+ if(box)box.focus({preventScroll:true});
+}
 function maybeShowWhatsNew(){
  let seen='',welcomed='';
  try{seen=localStorage.getItem(SEEN_UPDATE_KEY)||'';welcomed=localStorage.getItem(WELCOMED_KEY)||''}catch(e){}
  const hasData=Object.values(db).some(a=>Array.isArray(a)&&a.length>0)||historyList.length>0;
  if(!welcomed&&!seen&&!hasData){
-  setTimeout(()=>{if(!document.querySelector('dialog[open]')&&!pinOverlay.classList.contains('open'))welcomeDlg.showModal()},280);
+  setTimeout(()=>{if(!document.querySelector('dialog[open]')&&!pinOverlay.classList.contains('open'))showDialogClean(welcomeDlg)},280);
   return;
  }
  if(!welcomed){try{localStorage.setItem(WELCOMED_KEY,'1')}catch(e){}}
@@ -4382,7 +4449,7 @@ function maybeShowWhatsNew(){
  document.getElementById('wnVer').textContent='الإصدار '+APP_UPDATE.version;
  document.getElementById('wnSub').textContent=APP_UPDATE.subtitle;
  document.getElementById('wnList').innerHTML=APP_UPDATE.items.map(x=>`<li class="wn-item"><span class="wn-ico" aria-hidden="true">${x.icon}</span><div><b>${esc(x.title)}</b><span>${esc(x.desc)}</span></div></li>`).join('');
- setTimeout(()=>{if(!document.querySelector('dialog[open]')&&!pinOverlay.classList.contains('open'))whatsNewDlg.showModal()},320);
+ setTimeout(()=>{if(!document.querySelector('dialog[open]')&&!pinOverlay.classList.contains('open'))showDialogClean(whatsNewDlg)},320);
 }
 renderNotes();
 setInterval(renderHome,60000);

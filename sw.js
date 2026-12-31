@@ -1,4 +1,4 @@
-const CACHE = 'mihsab-v46';
+const CACHE = 'mihsab-v47';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-m-192.png', './icon-m-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
