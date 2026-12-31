@@ -564,13 +564,16 @@ html[data-theme="dark"] .wel-hero h2{color:var(--text)}
 .tx-pace-pill b{display:block;font-size:1rem;font-weight:900;margin-top:2px;color:var(--text);white-space:nowrap}
 .tx-pace-pill b.spent{color:var(--expense)}
 .tx-pace-sub{display:block;font-size:.69rem;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.more-tool-btn{margin-top:9px;width:100%;border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:15px;padding:11px 13px;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:start;transition:border-color .15s,background .15s}
-.more-tool-btn:hover{border-color:var(--brand)}
-.more-tool-main{display:flex;align-items:center;gap:10px;min-width:0}
-.more-tool-ico{width:36px;height:36px;border-radius:11px;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center;font-size:1.15rem;flex:none}
-.more-tool-main b{display:block;font-size:.88rem;color:var(--text)}
-.more-tool-main span{display:block;font-size:.72rem;color:var(--muted);margin-top:1px}
-.more-tool-badge{font-size:.72rem;font-weight:900;padding:3px 9px;border-radius:999px;background:#e6f4f1;color:#065f46;white-space:nowrap;flex:none}
+.more-tool-btn{margin-top:10px;width:100%;border:1px solid #b7dfd2;background:linear-gradient(135deg,#f1fbf7,#ffffff);color:var(--text);border-radius:16px;padding:12px 13px;min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:11px;text-align:start;box-shadow:0 3px 10px rgba(6,95,70,.07);transition:border-color .15s,transform .1s,box-shadow .15s}
+.more-tool-btn:hover{border-color:var(--brand);box-shadow:0 5px 14px rgba(6,95,70,.12)}
+.more-tool-btn:active{transform:scale(.99)}
+.more-tool-main{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
+.more-tool-ico{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#e6f4f1,#fef3c7);border:1px solid #c6e6da;color:#065f46;display:flex;align-items:center;justify-content:center;flex:none}
+.more-tool-ico svg{width:22px;height:22px;display:block}
+.more-tool-txt{min-width:0}
+.more-tool-txt b{display:block;font-size:.92rem;font-weight:900;color:var(--text);line-height:1.25}
+.more-tool-txt span{display:block;font-size:.73rem;color:var(--muted);margin-top:2px;line-height:1.35}
+.more-tool-badge{display:inline-flex;align-items:center;gap:4px;font-size:.76rem;font-weight:900;padding:5px 11px;border-radius:999px;background:#065f46;color:#fff;white-space:nowrap;flex:none;letter-spacing:.01em}
 #zakatDlg{width:min(94vw,490px);max-height:88vh;border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.28);overflow:hidden}
 .zk-auto-btn{width:100%;min-height:40px;margin:6px 0 8px;border:1px dashed var(--brand);border-radius:11px;background:var(--surface2);color:var(--brand);font-size:.82rem;font-weight:800;padding:7px 10px}
 .zk-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
@@ -615,11 +618,40 @@ html[data-theme="dark"] progress,
 html[data-theme="dark"] .m-check input{accent-color:#34d399}
 html[data-theme="dark"] .item.paid{opacity:.72}
 html[data-theme="dark"] .due-banner.late .due-row{border-top-color:rgba(253,164,175,.28)}
-html[data-theme="dark"] .more-tool-badge{background:#123c30;color:#a7f3d0}
+html[data-theme="dark"] .more-tool-btn{border-color:#2c594b;background:linear-gradient(135deg,#132c24,#1b2f29);box-shadow:0 4px 14px rgba(0,0,0,.32)}
+html[data-theme="dark"] .more-tool-ico{background:linear-gradient(135deg,#123c30,#332a12);border-color:#2e604f;color:#fcd34d}
+html[data-theme="dark"] .more-tool-badge{background:#10b981;color:#04241a}
 html[data-theme="dark"] .zk-res.due{background:#0f2e24;border-color:#34d399}
 html[data-theme="dark"] .zk-big strong{color:#6ee7b7}
 html[data-theme="dark"] .tx-search-in{background:#0e1c18}
 html[data-theme="dark"] .more-sheet{box-shadow:0 18px 46px rgba(0,0,0,.62)}
+/* v3.4: Monthly Backup Reminder, Custom Categories & Recurring Transactions */
+.backup-banner{max-width:640px;margin:0 auto 9px;background:var(--surface);border:1px solid var(--brand);border-inline-start:4px solid var(--brand);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.backup-banner-txt{font-size:.8rem;line-height:1.5;color:var(--text)}
+.backup-banner-txt b{color:var(--brand)}
+.backup-banner-acts{display:flex;gap:7px}
+.backup-banner-acts button{min-height:36px;border-radius:10px;padding:5px 12px;font-size:.78rem;font-weight:800;border:1px solid var(--border);background:var(--surface2);color:var(--text)}
+.backup-banner-acts .bk-now{background:#065f46;border-color:#065f46;color:#fff;flex:1}
+html[data-theme="dark"] .backup-banner-acts .bk-now{background:#10b981;border-color:#10b981;color:#04241a}
+.backup-age{margin:4px 0 0;font-size:.75rem;color:var(--muted);font-weight:700}
+.cat-lbl-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:11px 0 4px}
+.cat-lbl-row label{margin:0}
+.cat-add-mini{border:1px dashed var(--brand);background:var(--surface2);color:var(--brand);border-radius:999px;padding:2px 9px;min-height:28px;font-size:.72rem;font-weight:800}
+#customCatsDlg{width:min(94vw,470px);max-height:88vh;border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.28);overflow:hidden}
+.cc-grid{display:grid;grid-template-columns:68px 1fr;gap:7px;margin-top:6px}
+.cc-grid input{min-height:42px;padding:8px;font-size:.88rem}
+.cc-emojis{display:flex;gap:5px;flex-wrap:wrap;margin:7px 0}
+.cc-emojis button{min-width:34px;min-height:34px;border:1px solid var(--border);border-radius:9px;background:var(--surface2);font-size:1rem;padding:2px}
+.cc-emojis button:hover{border-color:var(--brand)}
+.cc-colors{display:flex;align-items:center;gap:8px;margin:8px 0 10px;flex-wrap:wrap}
+.cc-colors span{font-size:.78rem;color:var(--muted);font-weight:700}
+.cc-col-dot{width:26px;height:26px;border-radius:999px;border:2px solid transparent;padding:0;cursor:pointer}
+.cc-col-dot.on{border-color:var(--text);transform:scale(1.14)}
+.rec-check{display:flex;align-items:center;gap:9px;margin:11px 0 2px;padding:9px 11px;border-radius:11px;background:var(--surface2);border:1px solid var(--border);cursor:pointer;font-size:.82rem;font-weight:800}
+.rec-check input{width:19px;height:19px;min-height:19px;margin:0;flex:none;accent-color:#065f46}
+html[data-theme="dark"] .rec-check input{accent-color:#34d399}
+.rec-badge{display:inline-flex;align-items:center;gap:2px;background:#e0f2fe;color:#075985;border-radius:999px;padding:2px 7px;font-size:.7rem;font-weight:800;white-space:nowrap;vertical-align:middle}
+html[data-theme="dark"] .rec-badge{background:#0c354c;color:#bae6fd}
 @media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -658,6 +690,7 @@ html[data-theme="dark"] .more-sheet{box-shadow:0 18px 46px rgba(0,0,0,.62)}
 <section id="tab-home" class="section active" role="tabpanel" aria-labelledby="tabbtn-home">
  <article id="walletCard" class="wallet-card" aria-label="كم باقي معي فلوس"></article>
  <div id="dueBanner"></div>
+ <div id="backupBanner"></div>
  <div id="quickBar" class="quick-bar" aria-label="صرف سريع بضغطة واحدة"></div>
  <div class="grid2">
   <article class="square"><div class="sq-head"><h2>في السعودية 🇸🇦</h2><button type="button" class="sq-pin-btn" id="saudiPinBtn" onclick="openSaudiPinModal()">📌 دخلي</button></div><div id="saudiMini"></div><button class="expand" type="button" data-panel="saudiPanel" aria-expanded="false" aria-controls="saudiPanel">توسيع ▾</button></article>
@@ -690,7 +723,7 @@ html[data-theme="dark"] .more-sheet{box-shadow:0 18px 46px rgba(0,0,0,.62)}
    <div class="budget-guide" id="budgetGuide"></div>
   </div>
  </article>
- <div class="card"><b>🔒 خصوصيتك</b><p class="small">هذه نسخة عامة فارغة. ما تدخله يُحفظ في متصفح جهازك فقط ولا يُرسل لأي خادم.</p>
+ <div class="card"><b>🔒 خصوصيتك</b><p class="small">هذه نسخة عامة فارغة. ما تدخله يُحفظ في متصفح جهازك فقط ولا يُرسل لأي خادم.</p><p class="backup-age" id="backupAgeTxt"></p>
   <div class="backup">
    <button id="exportBtn" type="button">⬇️ تصدير نسخة JSON</button>
    <button id="importBtn" type="button">⬆️ استيراد نسخة JSON</button>
@@ -764,10 +797,12 @@ html[data-theme="dark"] .more-sheet{box-shadow:0 18px 46px rgba(0,0,0,.62)}
   </div>
   <button type="button" class="more-tool-btn" id="openZakatBtn">
    <span class="more-tool-main">
-    <span class="more-tool-ico" aria-hidden="true">🌙</span>
-    <span><b>حاسبة الزكاة</b><span>احسب زكاة مالك ومدخراتك بضغطة واحدة</span></span>
+    <span class="more-tool-ico" aria-hidden="true">
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7Z"/><path d="M17.5 4.5v3M16 6h3" stroke-width="1.9"/></svg>
+    </span>
+    <span class="more-tool-txt"><b>حاسبة الزكاة</b><span>احسب زكاة مالك ومدخراتك فورًا</span></span>
    </span>
-   <span class="more-tool-badge">2.5%</span>
+   <span class="more-tool-badge">2.5% ◂</span>
   </button>
  </div>
 </div>
@@ -804,7 +839,7 @@ html[data-theme="dark"] .more-sheet{box-shadow:0 18px 46px rgba(0,0,0,.62)}
 <h3 id="formTitle"></h3>
 <input type="hidden" id="f-id">
 <div id="f-type-wrap"><label>النوع</label><input type="hidden" id="f-type" value="expense"><div class="type-seg" id="f-type-seg" role="group" aria-label="نوع الحركة"><button type="button" data-txtype="expense" class="active" aria-pressed="true">🧾 مصروف</button><button type="button" data-txtype="income" aria-pressed="false">💵 دخل</button></div></div>
-<div id="f-cat-wrap"><label for="f-cat">الفئة</label><select id="f-cat">
+<div id="f-cat-wrap"><div class="cat-lbl-row"><label for="f-cat">الفئة</label><button type="button" class="cat-add-mini" onclick="openCustomCatsModal(true)">+ فئة خاصة</button></div><select id="f-cat">
  <option value="food">🍔 مطاعم ومقاهي</option>
  <option value="grocery">🛒 بقالة ومقاضي</option>
  <option value="fuel">⛽ بنزين ومواصلات</option>
@@ -822,6 +857,7 @@ html[data-theme="dark"] .more-sheet{box-shadow:0 18px 46px rgba(0,0,0,.62)}
 <label id="amountLabel" for="f-amount">المبلغ (ريال)</label><input id="f-amount" type="number" min="0.01" max="10000000" step="0.01" required>
 <div id="saved-wrap"><label for="f-saved">المبلغ المدخر حتى الآن (ريال)</label><input id="f-saved" type="number" min="0" max="10000000" step="0.01" value="0"></div>
 <div id="date-wrap"><label for="f-date">التاريخ</label><input id="f-date" type="date"></div>
+<div id="f-recurring-wrap"><label class="rec-check"><input type="checkbox" id="f-recurring"><span>🔁 تكرار شهريًا (تُعاد إضافتها تلقائيًا عند بدء شهر جديد)</span></label></div>
 <div id="day-wrap"><label for="f-day">يوم الاستحقاق كل شهر</label><input id="f-day" type="number" min="1" max="31" step="1" placeholder="مثال: 25"></div>
 <div id="priority-wrap"><label for="f-priority">الأولوية</label><select id="f-priority"><option value="">بدون أولوية</option></select></div>
 <label for="f-note">ملاحظة (اختياري)</label><textarea id="f-note" rows="2" maxlength="300"></textarea>
@@ -991,6 +1027,7 @@ html[data-theme="dark"] .more-sheet{box-shadow:0 18px 46px rgba(0,0,0,.62)}
     <label class="m-check"><input type="checkbox" id="m-reset-paid" checked><span>إعادة فتح الالتزامات والمستلزمات الشهرية<small>تصفير علامة (✓) فقط بدون حذف أي بند لتستعد للشهر الجديد.</small></span></label>
     <label class="m-check"><input type="checkbox" id="m-clear-tx" checked><span>بدء سجل حركات جديد لهذا الشهر<small>يمسح حركات الشهر الماضي بعد حفظ ملخصها في الأرشيف.</small></span></label>
     <label class="m-check" id="m-rollover-wrap"><input type="checkbox" id="m-rollover" checked><span id="m-rollover-lbl">ترحيل المتبقي كرصيد افتتاحي<small>يضيف الصافي المتبقي كدخل افتتاحي في الشهر الجديد.</small></span></label>
+    <label class="m-check" id="m-recur-wrap" style="display:none"><input type="checkbox" id="m-recur" checked><span id="m-recur-lbl">🔁 تكرار الحركات الشهرية الثابتة<small>يعيد إضافة الدخل والمصاريف المعلّمة بـ «تكرار شهري» بتاريخ اليوم.</small></span></label>
    </div>
    <div class="form-actions">
     <button type="button" class="cancel" id="monthCloseBtn">إغلاق</button>
@@ -1249,6 +1286,33 @@ html[data-theme="dark"] .more-sheet{box-shadow:0 18px 46px rgba(0,0,0,.62)}
    <button type="button" id="zkCopyBtn">📋 نسخ النتيجة</button>
    <button type="button" id="zkCloseBtn">إغلاق</button>
   </div>
+ </div>
+</dialog>
+<dialog id="customCatsDlg" aria-labelledby="customCatsTitle">
+ <div class="dialog-box">
+  <h2 id="customCatsTitle">🏷️ فئاتي المخصصة</h2>
+  <p class="small">أضف فئاتك الخاصة (مثل: اشتراكات، سيارة، أطفال، مشروع) لتظهر في الإضافة والتصفية وإحصائيات «وين تروح فلوسك؟».</p>
+  <form id="customCatForm" novalidate>
+   <div class="cc-grid">
+    <input id="cc-icon" maxlength="4" value="🏷️" aria-label="أيقونة الفئة" style="text-align:center;font-size:1.1rem">
+    <input id="cc-name" maxlength="28" required placeholder="اسم الفئة (مثال: اشتراكات، أطفال، سيارة)">
+   </div>
+   <div class="cc-emojis" id="ccEmojiPicker" aria-label="أيقونات سريعة">
+    <button type="button" data-em="📱">📱</button><button type="button" data-em="🚗">🚗</button><button type="button" data-em="👶">👶</button><button type="button" data-em="🐾">🐾</button><button type="button" data-em="💼">💼</button><button type="button" data-em="🎓">🎓</button><button type="button" data-em="🏋️">🏋️</button><button type="button" data-em="✈️">✈️</button><button type="button" data-em="💈">💈</button><button type="button" data-em="🎁">🎁</button>
+   </div>
+   <div class="cc-colors" id="ccColorPicker">
+    <span>لون الفئة:</span>
+    <button type="button" class="cc-col-dot on" data-col="#0ea5e9" style="background:#0ea5e9" aria-label="أزرق سماوي"></button>
+    <button type="button" class="cc-col-dot" data-col="#8b5cf6" style="background:#8b5cf6" aria-label="بنفسجي"></button>
+    <button type="button" class="cc-col-dot" data-col="#ec4899" style="background:#ec4899" aria-label="وردي"></button>
+    <button type="button" class="cc-col-dot" data-col="#f59e0b" style="background:#f59e0b" aria-label="ذهبي"></button>
+    <button type="button" class="cc-col-dot" data-col="#10b981" style="background:#10b981" aria-label="زمردي"></button>
+    <button type="button" class="cc-col-dot" data-col="#ef4444" style="background:#ef4444" aria-label="أحمر"></button>
+   </div>
+   <button class="add" type="submit">+ إضافة الفئة المخصصة</button>
+  </form>
+  <div id="customCatsList" class="q-list" style="margin-top:12px"></div>
+  <button type="button" class="rep-close" id="customCatsClose">إغلاق</button>
  </div>
 </dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -2030,9 +2094,11 @@ function renderHome(){
  ].map(([t,tip,v])=>`<div class="stat" title="${tip}"><span class="small">${t}</span><b>${fmt(v)}</b></div>`).join('');
  renderSpendStats();
  renderBudgetRule(inc,exp,allCommitEss,goals,paidDebts);
+ if(typeof renderBackupReminder==='function')renderBackupReminder();
 }
-/* 🏷️ فئات المصاريف السعودية وإحصائيات «وين تروح فلوسك؟» (شاملة المصاريف والالتزامات والمستلزمات والديون والمخالفات) */
-const EXPENSE_CATS=[
+/* 🏷️ فئات المصاريف السعودية + فئات المستخدم المخصصة وإحصائيات «وين تروح فلوسك؟» */
+const CUSTOM_CATS_KEY='mihsab-custom-cats-v1';
+const BASE_EXPENSE_CATS=[
  {id:'food',icon:'🍔',name:'مطاعم ومقاهي',color:'#ea580c',rx:/ستاربكس|starbucks|دانكن|dunkin|بارنز|barns|كوفي|coffee|قهوة|البيك|albaik|ماك|mcdonald|كودو|kudu|شاورما|هرفي|herfy|مطعم|مقهى|كافيه|هنقر|hunger|جاهز|jahez|كيتا|keeta|تويو|toyou|مرسول|mrsool|فطور|غداء|عشاء|أكل|اكل|بيتزا|برجر|شاي|عصير|حلى|مخبز|دونات/i},
  {id:'grocery',icon:'🛒',name:'بقالة ومقاضي',color:'#16a34a',rx:/بنده|بندة|panda|العثيم|othaim|الدانوب|danube|التميمي|tamimi|لولو|lulu|كارفور|carrefour|بقالة|بقاله|تموينات|مقاضي|سوبرماركت|نينجا|ninja|نانا|nana|خضار|فواكه|خبز|حليب|رز|دجاج|لحم|ماء|مياه\s*شرب|سوق\s*خضار|مناديل|صابون|شامبو|زيت(?!\s*سيارة)/i},
  {id:'fuel',icon:'⛽',name:'بنزين ومواصلات',color:'#2563eb',rx:/بنزين|وقود|محطة|ساسكو|sasco|الدريس|aldrees|بترومين|petromin|أرامكو|aramco|أوبر|اوبر|uber|كريم|careem|بولت|bolt|سيارة|صيانة|غسيل|مواقف|مترو|قطار|حافلة|نقل|تاكسي|ليموزين|زيت\s*سيارة/i},
@@ -2046,13 +2112,42 @@ const EXPENSE_CATS=[
  {id:'charity',icon:'🤲',name:'صدقة وتبرعات',color:'#0284c7',rx:/صدقة|صدقه|إحسان|احسان|ehsan|تبرع|تبرعات|جود|زكاة|كفالة|وقف|جمعية\s*خيرية/i},
  {id:'other',icon:'📦',name:'أخرى',color:'#64748b',rx:null}
 ];
-const CAT_MAP=Object.fromEntries(EXPENSE_CATS.map(c=>[c.id,c]));
+let customCats=[];
+try{
+ const cc=JSON.parse(localStorage.getItem(CUSTOM_CATS_KEY));
+ if(Array.isArray(cc)){
+  customCats=cc.filter(x=>x&&typeof x==='object'&&/^c_[a-z0-9_]{2,24}$/i.test(String(x.id||''))&&String(x.name||'').trim())
+   .slice(0,15)
+   .map(x=>({id:String(x.id),icon:String(x.icon||'🏷️').trim().slice(0,4)||'🏷️',name:String(x.name).trim().slice(0,28),color:/^#[0-9a-f]{6}$/i.test(x.color||'')?x.color:'#0ea5e9',custom:true,rx:null}));
+ }
+}catch(e){}
+const saveCustomCats=()=>{try{localStorage.setItem(CUSTOM_CATS_KEY,JSON.stringify(customCats.map(({id,icon,name,color})=>({id,icon,name,color}))))}catch(e){}};
+let EXPENSE_CATS=[];
+let CAT_MAP={};
+function syncCatSelects(){
+ const opts=EXPENSE_CATS.map(c=>`<option value="${esc(c.id)}">${esc(c.icon)} ${esc(c.name)}</option>`).join('');
+ ['f-cat','q-cat'].forEach(selId=>{
+  const sel=document.getElementById(selId);if(!sel)return;
+  const prev=sel.value;
+  sel.innerHTML=opts;
+  if(prev&&CAT_MAP[prev])sel.value=prev;
+ });
+}
+function rebuildCatRegistry(){
+ EXPENSE_CATS=[...BASE_EXPENSE_CATS.slice(0,-1),...customCats,BASE_EXPENSE_CATS[BASE_EXPENSE_CATS.length-1]];
+ CAT_MAP=Object.fromEntries(EXPENSE_CATS.map(c=>[c.id,c]));
+ syncCatSelects();
+}
+rebuildCatRegistry();
 const CAT_MATCH_ORDER=['debts','fines','food','grocery','fuel','bills','shopping','health','fun','family','charity'];
 const SEC_DEFAULT_CAT={transactions:'other',commitments:'bills',essentials:'grocery',debts:'debts',violations:'fines'};
 const SPEND_SECS=['commitments','essentials','debts','violations'];
 function guessCategory(title,extra='',secKey=''){
  const txt=(String(title||'')+' '+String(extra||'')).trim();
  if(txt){
+  for(const c of customCats){
+   if(c.name&&txt.toLowerCase().includes(c.name.toLowerCase()))return c.id;
+  }
   for(const id of CAT_MATCH_ORDER){
    const c=CAT_MAP[id];
    if(c&&c.rx&&c.rx.test(txt))return id;
@@ -2134,6 +2229,7 @@ function renderSpendStats(){
   <div class="spend-head">
    <h3 id="spendHeading">📊 وين تروح فلوسك؟</h3>
    <div class="spend-controls">
+    <button type="button" class="spend-limit-btn" onclick="openCustomCatsModal(false)">🏷️ فئاتي${customCats.length?' ('+customCats.length+')':''}</button>
     <button type="button" class="spend-limit-btn" id="limitsOpenBtn" onclick="openLimitsModal()">🎯 حدود الفئات${limCount?' ('+limCount+')':''}</button>
     <div class="spend-period" role="group" aria-label="فترة الإحصائيات">
      <button type="button" class="${spendPeriod==='month'?'active':''}" onclick="setSpendPeriod('month')">الشهر الحالي</button>
@@ -2220,11 +2316,25 @@ function filterTxList(){
   return hay.includes(q);
  });
 }
+window.repeatTx=id=>{
+ const src=db.transactions.find(i=>i.id===id);if(!src)return;
+ const copy={
+  id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+  type:src.type,title:src.title,amount:src.amount,
+  date:dateIso(new Date()),note:src.note||'',recurring:true
+ };
+ if(src.type==='expense'&&src.cat)copy.cat=src.cat;
+ db.transactions.push(copy);save();renderAll();
+ if(copy.type==='expense'&&copy.cat&&checkCatLimitToast(copy.cat))return;
+ toast('🔁 تم تكرار «'+copy.title+'» بتاريخ اليوم ✅');
+};
 function renderTxCardHtml(x){
  const sign=x.type==='income'?'+ ':'− ',cls=x.type==='income'?'income':'expense';
  const catObj=x.type==='expense'?getTxCat(x,'transactions'):null;
- const catBadge=catObj?` <span class="cat-pill" style="border-color:${catObj.color}44">${catObj.icon} ${catObj.name}</span>`:'';
- return `<div class="item"><div class="item-main"><b>${x.type==='income'?'💵 ':'🧾 '}${esc(x.title)}</b>${catBadge}<br><span class="small">${x.date?dateText(new Date(x.date+'T00:00:00')):''}${x.note?' • '+esc(x.note):''}</span></div><div class="item-side"><div class="actions"><button type="button" onclick="openForm('transactions','${x.id}')">تعديل</button><button type="button" onclick="delItem('transactions','${x.id}')">حذف</button></div><div class="amount ${cls}">${sign}${fmt(x.amount)}</div></div></div>`;
+ const catBadge=catObj?` <span class="cat-pill" style="border-color:${catObj.color}44">${catObj.icon} ${esc(catObj.name)}</span>`:'';
+ const recBadge=x.recurring?` <span class="rec-badge">🔁 شهري</span>`:'';
+ const recBtn=x.recurring?`<button type="button" onclick="repeatTx('${x.id}')">🔁 تكرار</button>`:'';
+ return `<div class="item"><div class="item-main"><b>${x.type==='income'?'💵 ':'🧾 '}${esc(x.title)}</b>${catBadge}${recBadge}<br><span class="small">${x.date?dateText(new Date(x.date+'T00:00:00')):''}${x.note?' • '+esc(x.note):''}</span></div><div class="item-side"><div class="actions">${recBtn}<button type="button" onclick="openForm('transactions','${x.id}')">تعديل</button><button type="button" onclick="delItem('transactions','${x.id}')">حذف</button></div><div class="amount ${cls}">${sign}${fmt(x.amount)}</div></div></div>`;
 }
 function updateTxSearchResults(){
  const wrap=document.getElementById('txListWrap');
@@ -2391,12 +2501,14 @@ window.openForm=(key,id,defaultType,defaultTitle='')=>{
  document.getElementById('amountLabel').textContent=cfg.amountLabel||'المبلغ (ريال)';
  document.getElementById('f-cat').value=x.cat||(x.title?guessCategory(x.title,x.note,key):(key==='transactions'?'food':(SEC_DEFAULT_CAT[key]||'other')));
  document.getElementById('f-date').value=x.date||dateIso(new Date());
+ document.getElementById('f-recurring').checked=Boolean(x.recurring);
  document.getElementById('f-day').value=x.day||'';
  document.getElementById('f-saved').value=x.saved||0;
  document.getElementById('f-note').value=x.note||'';
  document.getElementById('f-type-wrap').style.display=cfg.type?'':'none';
  setFormType(x.type||defaultType||'expense');
  document.getElementById('date-wrap').style.display=cfg.date?'':'none';
+ document.getElementById('f-recurring-wrap').style.display=key==='transactions'?'':'none';
  document.getElementById('day-wrap').style.display=cfg.day?'':'none';
  document.getElementById('saved-wrap').style.display=cfg.saved?'':'none';
  document.getElementById('priority-wrap').style.display=cfg.priority?'':'none';
@@ -2533,6 +2645,7 @@ document.getElementById('form').addEventListener('submit',e=>{
   item.type=document.getElementById('f-type').value;
   if(item.type==='expense')item.cat=document.getElementById('f-cat').value||guessCategory(title,'',key);
   else delete item.cat;
+  if(document.getElementById('f-recurring').checked)item.recurring=true;
  }else if(cfg.cat){
   item.cat=document.getElementById('f-cat').value||guessCategory(title,'',key);
  }
@@ -2542,7 +2655,13 @@ document.getElementById('form').addEventListener('submit',e=>{
  if(cfg.priority){const p=+document.getElementById('f-priority').value||null;
   if(p){db[key].filter(x=>x.id!==id&&x.priority>=p).forEach(x=>x.priority++)}
   item.priority=p;}
- if(id){const i=db[key].findIndex(x=>x.id===id);db[key][i]={...db[key][i],...item}}else db[key].push(item);
+ if(id){
+  const i=db[key].findIndex(x=>x.id===id);
+  const merged={...db[key][i],...item};
+  if(key==='transactions'&&!item.recurring)delete merged.recurring;
+  if(key==='transactions'&&item.type==='income')delete merged.cat;
+  db[key][i]=merged;
+ }else db[key].push(item);
  save();renderAll();document.getElementById('dlg').close();
  if(key==='transactions'&&item.type==='expense'&&checkCatLimitToast(item.cat))return;
  toast('تم الحفظ ✅');
@@ -2607,17 +2726,18 @@ document.querySelectorAll('.expand').forEach(b=>b.onclick=()=>{
 });
 document.getElementById('resetBtn').onclick=async()=>{
  if(await askConfirm('تصفير كل البيانات؟ سيُحذف كل ما سجلته في هذا الجهاز ولا يمكن التراجع.','تصفير البيانات')){
-  db=empty();save();notes=[];saveNotes();historyList=[];saveHistory();catLimits={};saveCatLimits();saudiPins={ids:[],customDay:null};saveSaudiPins();quickPresets=DEFAULT_QUICK.map(x=>({...x}));saveQuickPresets();ibanInfo={bank:'',name:'',iban:''};saveIbanInfo();
+  db=empty();save();notes=[];saveNotes();historyList=[];saveHistory();catLimits={};saveCatLimits();saudiPins={ids:[],customDay:null};saveSaudiPins();quickPresets=DEFAULT_QUICK.map(x=>({...x}));saveQuickPresets();ibanInfo={bank:'',name:'',iban:''};saveIbanInfo();customCats=[];saveCustomCats();rebuildCatRegistry();
   try{localStorage.removeItem(BUDGET_KEY)}catch(e){}
   const bs=document.getElementById('budgetSalary');if(bs)bs.value='';
   renderNotes();renderAll();toast('تم تصفير كل البيانات ✅');
  }};
 document.getElementById('exportBtn').onclick=()=>{
- const payload={app:'mihsab',version:4,exportedAt:new Date().toISOString(),data:db,notes:notes,history:historyList,catLimits:catLimits,saudiPins:saudiPins,quickPresets:quickPresets};
+ const payload={app:'mihsab',version:5,exportedAt:new Date().toISOString(),data:db,notes:notes,history:historyList,catLimits:catLimits,saudiPins:saudiPins,quickPresets:quickPresets,customCats:customCats.map(({id,icon,name,color})=>({id,icon,name,color}))};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
  a.download='mihsab-backup-'+dateIso(new Date())+'.json';
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ if(typeof recordBackupNow==='function')recordBackupNow();
  toast('تم تصدير النسخة الاحتياطية ⬇️');
 };
 function xmlEsc(v){
@@ -2764,7 +2884,14 @@ document.getElementById('exportCsvBtn').onclick=()=>{
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
  toast('تم تصدير ملف إكسل (.xlsx) مرتّب بالأعمدة 📊');
 };
-function sanitizeImported(raw){
+function sanitizeCustomCats(raw){
+ if(!raw||typeof raw!=='object'||!('customCats' in raw))return null;
+ if(!Array.isArray(raw.customCats))return null;
+ return raw.customCats.filter(x=>x&&typeof x==='object'&&/^c_[a-z0-9_]{2,24}$/i.test(String(x.id||''))&&String(x.name||'').trim())
+  .slice(0,15)
+  .map(x=>({id:String(x.id),icon:String(x.icon||'🏷️').trim().slice(0,4)||'🏷️',name:String(x.name).trim().slice(0,28),color:/^#[0-9a-f]{6}$/i.test(x.color||'')?x.color:'#0ea5e9',custom:true,rx:null}));
+}
+function sanitizeImported(raw,validCats=CAT_MAP){
  const src=raw&&raw.data&&typeof raw.data==='object'?raw.data:raw;
  if(!src||typeof src!=='object')throw new Error('bad');
  const out=empty();
@@ -2780,8 +2907,9 @@ function sanitizeImported(raw){
    const item={id:String(x.id||Date.now().toString(36)+Math.random().toString(36).slice(2,8)),title:title.slice(0,120),amount:Math.round(amount*100)/100,note:String(x.note??'').slice(0,300)};
    if(k==='transactions'){
     item.type=x.type==='income'?'income':'expense';
-    if(item.type==='expense'&&x.cat&&CAT_MAP[x.cat])item.cat=x.cat;
-   }else if(SPEND_SECS.includes(k)&&x.cat&&CAT_MAP[x.cat]){
+    if(item.type==='expense'&&x.cat&&validCats[x.cat])item.cat=x.cat;
+    if(x.recurring===true)item.recurring=true;
+   }else if(SPEND_SECS.includes(k)&&x.cat&&validCats[x.cat]){
     item.cat=x.cat;
    }
    if(x.date&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&!isNaN(new Date(x.date+'T00:00:00')))item.date=x.date;
@@ -2819,7 +2947,7 @@ function sanitizeNotes(raw){
   return {id:String(x.id||Date.now().toString(36)+Math.random().toString(36).slice(2,8)),title:title.slice(0,120),text:text.slice(0,2000),createdAt};
  }).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
 }
-function sanitizeHistory(raw){
+function sanitizeHistory(raw,validCats=CAT_MAP){
  if(!raw||typeof raw!=='object'||!('history' in raw))return null;
  if(!Array.isArray(raw.history))return null;
  return raw.history.filter(x=>x&&typeof x==='object'&&String(x.label||'').trim()).slice(0,60).map(x=>({
@@ -2829,16 +2957,16 @@ function sanitizeHistory(raw){
   inc:Math.round((+x.inc||0)*100)/100,
   spent:Math.round((+x.spent||0)*100)/100,
   left:Math.round((+x.left||0)*100)/100,
-  topCat:x.topCat&&CAT_MAP[x.topCat.id]?{id:x.topCat.id,icon:CAT_MAP[x.topCat.id].icon,name:CAT_MAP[x.topCat.id].name,amt:Math.round((+x.topCat.amt||0)*100)/100}:null
+  topCat:x.topCat&&validCats[x.topCat.id]?{id:x.topCat.id,icon:validCats[x.topCat.id].icon,name:validCats[x.topCat.id].name,amt:Math.round((+x.topCat.amt||0)*100)/100}:null
  }));
 }
-function sanitizeCatLimits(raw){
+function sanitizeCatLimits(raw,validCats=CAT_MAP){
  if(!raw||typeof raw!=='object'||!('catLimits' in raw))return null;
  if(!raw.catLimits||typeof raw.catLimits!=='object'||Array.isArray(raw.catLimits))return null;
  const out={};
  for(const [k,v] of Object.entries(raw.catLimits)){
   const n=+v;
-  if(CAT_MAP[k]&&isFinite(n)&&n>0&&n<=MAX_AMOUNT)out[k]=Math.round(n*100)/100;
+  if(validCats[k]&&isFinite(n)&&n>0&&n<=MAX_AMOUNT)out[k]=Math.round(n*100)/100;
  }
  return out;
 }
@@ -2850,7 +2978,7 @@ function sanitizeSaudiPins(raw){
  const cd=+sp.customDay;
  return {ids,customDay:Number.isInteger(cd)&&cd>=1&&cd<=31?cd:null};
 }
-function sanitizeQuickPresets(raw){
+function sanitizeQuickPresets(raw,validCats=CAT_MAP){
  if(!raw||typeof raw!=='object'||!('quickPresets' in raw))return null;
  if(!Array.isArray(raw.quickPresets))return null;
  return raw.quickPresets.filter(x=>x&&typeof x==='object'&&String(x.title||'').trim()&&+x.amount>0&&+x.amount<=MAX_AMOUNT).slice(0,20).map(x=>({
@@ -2858,25 +2986,30 @@ function sanitizeQuickPresets(raw){
   icon:String(x.icon||'⚡').trim().slice(0,4)||'⚡',
   title:String(x.title).trim().slice(0,40),
   amount:Math.round((+x.amount)*100)/100,
-  cat:CAT_MAP[x.cat]?x.cat:'other'
+  cat:validCats[x.cat]?x.cat:'other'
  }));
 }
 document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
 document.getElementById('importFile').addEventListener('change',async e=>{
  const file=e.target.files[0];e.target.value='';if(!file)return;
- let imported,importedNotes,importedHistory,importedLimits,importedPins,importedQuick;
+ let imported,importedNotes,importedHistory,importedLimits,importedPins,importedQuick,importedCustomCats;
  try{
   const parsed=JSON.parse(await file.text());
-  imported=sanitizeImported(parsed);
+  importedCustomCats=sanitizeCustomCats(parsed);
+  const validCats=importedCustomCats!==null
+   ?Object.fromEntries([...BASE_EXPENSE_CATS,...importedCustomCats].map(c=>[c.id,c]))
+   :CAT_MAP;
+  imported=sanitizeImported(parsed,validCats);
   importedNotes=sanitizeNotes(parsed);
-  importedHistory=sanitizeHistory(parsed);
-  importedLimits=sanitizeCatLimits(parsed);
+  importedHistory=sanitizeHistory(parsed,validCats);
+  importedLimits=sanitizeCatLimits(parsed,validCats);
   importedPins=sanitizeSaudiPins(parsed);
-  importedQuick=sanitizeQuickPresets(parsed);
+  importedQuick=sanitizeQuickPresets(parsed,validCats);
  }catch(err){toast('الملف غير صالح، لم تُستبدل بياناتك');return}
  const count=Object.values(imported).reduce((s,a)=>s+a.length,0);
  const notesText=importedNotes===null?'الملف قديم ولا يحتوي ملاحظات، فستبقى ملاحظاتك الحالية كما هي.':'وسيتم استبدال ملاحظاتك بملاحظات الملف ('+importedNotes.length+' ملاحظة).';
  if(await askConfirm('سيتم استبدال بياناتك الحالية في هذا الجهاز ببيانات الملف ('+count+' بندًا). '+notesText+' هل تريد المتابعة؟','استيراد نسخة احتياطية')){
+  if(importedCustomCats!==null){customCats=importedCustomCats;saveCustomCats();rebuildCatRegistry()}
   db=imported;save();
   if(importedNotes!==null){notes=importedNotes;saveNotes();renderNotes()}
   if(importedHistory!==null){historyList=importedHistory;saveHistory()}
@@ -3369,8 +3502,21 @@ const mClearTxChk=document.getElementById('m-clear-tx');
 const mRolloverChk=document.getElementById('m-rollover');
 const mRolloverWrap=document.getElementById('m-rollover-wrap');
 const mRolloverLbl=document.getElementById('m-rollover-lbl');
+const mRecurChk=document.getElementById('m-recur');
+const mRecurWrap=document.getElementById('m-recur-wrap');
+const mRecurLbl=document.getElementById('m-recur-lbl');
 const monthArchiveList=document.getElementById('monthArchiveList');
 const monthArchiveTab=document.getElementById('monthArchiveTab');
+function getUniqueRecurringTx(){
+ const seen=new Set(),out=[];
+ db.transactions.forEach(x=>{
+  if(!x.recurring)return;
+  const sig=[x.type,String(x.title||'').trim(),+x.amount||0,x.cat||''].join('|');
+  if(seen.has(sig))return;
+  seen.add(sig);out.push(x);
+ });
+ return out;
+}
 function getCurrentMonthSnap(){
  const inc=sum(db.transactions.filter(x=>x.type==='income'));
  const exp=sum(db.transactions.filter(x=>x.type==='expense'));
@@ -3394,6 +3540,13 @@ function syncRolloverVisibility(){
  mRolloverWrap.style.display=show?'':'none';
  if(snap.left>0){
   mRolloverLbl.innerHTML='ترحيل المتبقي ('+fmt(snap.left)+') كرصيد افتتاحي<small>يضيف الصافي المتبقي كدخل افتتاحي في الشهر الجديد.</small>';
+ }
+ const recs=getUniqueRecurringTx();
+ const showRec=mClearTxChk.checked&&recs.length>0;
+ if(mRecurWrap)mRecurWrap.style.display=showRec?'':'none';
+ if(recs.length&&mRecurLbl){
+  const cntTxt=recs.length===1?'حركة واحدة':(recs.length===2?'حركتان':recs.length+' حركات');
+  mRecurLbl.innerHTML='🔁 تكرار الحركات الشهرية الثابتة ('+cntTxt+')<small>يعيد إضافة الدخل والمصاريف المعلّمة بـ «تكرار شهري» بتاريخ اليوم.</small>';
  }
 }
 function shortNum(n){
@@ -3477,7 +3630,7 @@ window.openMonthModal=(tab='close')=>{
   <div><span>الدخل</span><b class="income">+ ${fmt(snap.inc)}</b></div>
   <div><span>إجمالي الصرف</span><b class="expense">− ${fmt(snap.spent)}</b></div>
   <div><span>المتبقي</span><b>${fmt(snap.left)}</b></div>`;
- mArchiveChk.checked=true;mResetPaidChk.checked=true;mClearTxChk.checked=true;mRolloverChk.checked=snap.left>0;
+ mArchiveChk.checked=true;mResetPaidChk.checked=true;mClearTxChk.checked=true;mRolloverChk.checked=snap.left>0;if(mRecurChk)mRecurChk.checked=true;
  syncRolloverVisibility();
  renderMonthArchive();
  if(!monthDlg.open)monthDlg.showModal();
@@ -3496,9 +3649,10 @@ monthArchiveList.addEventListener('click',async e=>{
 });
 document.getElementById('monthStartBtn').onclick=async()=>{
  const label=mLabelEl.value.trim()||defaultMonthLabel();
- const doArchive=mArchiveChk.checked,doResetPaid=mResetPaidChk.checked,doClearTx=mClearTxChk.checked,doRollover=mRolloverChk.checked;
+ const doArchive=mArchiveChk.checked,doResetPaid=mResetPaidChk.checked,doClearTx=mClearTxChk.checked,doRollover=mRolloverChk.checked,doRecur=Boolean(mRecurChk&&mRecurChk.checked);
  if(!doArchive&&!doResetPaid&&!doClearTx){toast('اختر خيارًا واحدًا على الأقل');return}
  const snap=getCurrentMonthSnap();
+ const recurItems=doClearTx&&doRecur?getUniqueRecurringTx():[];
  if(doArchive&&(snap.inc>0||snap.spent>0)){
   historyList.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),label:label.slice(0,40),closedAt:new Date().toISOString(),inc:snap.inc,spent:snap.spent,left:snap.left,topCat:snap.topCat});
   historyList=historyList.slice(0,60);
@@ -3508,14 +3662,23 @@ document.getElementById('monthStartBtn').onclick=async()=>{
   ['commitments','essentials'].forEach(k=>db[k].forEach(x=>{delete x.paid;delete x.paidDate;delete x.archived}));
  }
  if(doClearTx){
+  const todayStr=dateIso(new Date());
   SPEND_SECS.forEach(k=>(db[k]||[]).forEach(x=>{if(x.paid)x.archived=true}));
   db.transactions=[];
   if(doRollover&&snap.left>0){
-   db.transactions.push({id:Date.now().toString(36)+'ro',title:'رصيد مرحّل من '+label,amount:snap.left,type:'income',date:dateIso(new Date()),note:'ترحيل تلقائي عند بدء شهر جديد'});
+   db.transactions.push({id:Date.now().toString(36)+'ro',title:'رصيد مرحّل من '+label,amount:snap.left,type:'income',date:todayStr,note:'ترحيل تلقائي عند بدء شهر جديد'});
   }
+  recurItems.forEach((src,idx)=>{
+   const item={
+    id:Date.now().toString(36)+'rc'+idx+Math.random().toString(36).slice(2,5),
+    type:src.type,title:src.title,amount:src.amount,date:todayStr,note:src.note||'',recurring:true
+   };
+   if(src.type==='expense'&&src.cat)item.cat=src.cat;
+   db.transactions.push(item);
+  });
  }
  save();renderAll();monthDlg.close();
- toast('🔄 تم بدء الشهر الجديد بنجاح ✅');
+ toast(recurItems.length?'🔄 تم بدء الشهر الجديد وتكرار '+recurItems.length+' حركات ثابتة ✅':'🔄 تم بدء الشهر الجديد بنجاح ✅');
 };
 /* 🎯 حدود الميزانية الشهرية للفئات */
 const limitsDlg=document.getElementById('limitsDlg');
@@ -4062,15 +4225,132 @@ document.getElementById('zkCopyBtn').onclick=async()=>{
 };
 document.getElementById('zkCloseBtn').onclick=()=>zakatDlg.close();
 zakatDlg.addEventListener('click',e=>{if(e.target===zakatDlg)zakatDlg.close()});
+/* 🛡️ تذكير لطيف بالنسخ الاحتياطي الشهري (كل 30 يومًا) */
+const FIRST_SEEN_KEY='mihsab-first-seen-v1';
+const LAST_BACKUP_KEY='mihsab-last-backup-v1';
+const BACKUP_SNOOZE_KEY='mihsab-backup-snooze-v1';
+const DAY_MS=86400000;
+function getStoredTs(k){try{const n=+localStorage.getItem(k);return isFinite(n)&&n>0?n:0}catch(e){return 0}}
+if(!getStoredTs(FIRST_SEEN_KEY)){try{localStorage.setItem(FIRST_SEEN_KEY,String(Date.now()))}catch(e){}}
+function recordBackupNow(){
+ try{localStorage.setItem(LAST_BACKUP_KEY,String(Date.now()));localStorage.removeItem(BACKUP_SNOOZE_KEY)}catch(e){}
+ renderBackupReminder();
+}
+window.snoozeBackupReminder=()=>{
+ try{localStorage.setItem(BACKUP_SNOOZE_KEY,String(Date.now()))}catch(e){}
+ renderBackupReminder();
+ toast('سنذكّرك بالنسخ الاحتياطي بعد أسبوع 👍');
+};
+function renderBackupReminder(){
+ const box=document.getElementById('backupBanner');
+ const ageEl=document.getElementById('backupAgeTxt');
+ const now=Date.now();
+ const lastBk=getStoredTs(LAST_BACKUP_KEY);
+ const firstSeen=getStoredTs(FIRST_SEEN_KEY)||now;
+ const snoozeAt=getStoredTs(BACKUP_SNOOZE_KEY);
+ const totalItems=Object.values(db).reduce((s,a)=>s+(Array.isArray(a)?a.length:0),0);
+ if(ageEl){
+  if(lastBk){
+   const d=Math.max(0,Math.floor((now-lastBk)/DAY_MS));
+   ageEl.textContent='🛡️ آخر نسخة احتياطية محفوظة: '+(d===0?'اليوم ✓':(d===1?'أمس':(d===2?'قبل يومين':(d<=10?'قبل '+d+' أيام':'قبل '+d+' يومًا'))));
+  }else if(totalItems>0){
+   ageEl.textContent='💡 نصيحة: احفظ نسخة احتياطية JSON بين فترة وأخرى لحماية بياناتك عند تغيير الجوال.';
+  }else{
+   ageEl.textContent='';
+  }
+ }
+ if(!box)return;
+ const refTs=lastBk||firstSeen;
+ const daysSince=Math.floor((now-refTs)/DAY_MS);
+ const snoozed=snoozeAt&&(now-snoozeAt)<7*DAY_MS;
+ if(totalItems<3||daysSince<30||snoozed){box.innerHTML='';return}
+ const msg=lastBk
+  ?`مرّ <b>${daysSince} يومًا</b> منذ آخر نسخة احتياطية — احفظ نسخة JSON الآن بضغطة حتى لا تضيع بياناتك عند تغيير أو فرمتة الجوال.`
+  :`مرّ أكثر من <b>30 يومًا</b> على استخدامك مِحساب دون نسخة احتياطية — احفظ نسخة JSON الآن بضغطة لحماية بياناتك.`;
+ box.innerHTML=`<div class="backup-banner" role="region" aria-label="تذكير النسخ الاحتياطي">
+  <div class="backup-banner-txt">🛡️ <b>تذكير لطيف:</b> ${msg}</div>
+  <div class="backup-banner-acts">
+   <button type="button" class="bk-now" onclick="document.getElementById('exportBtn').click()">⬇️ حفظ نسخة الآن</button>
+   <button type="button" onclick="snoozeBackupReminder()">لاحقًا</button>
+  </div>
+ </div>`;
+}
+/* 🏷️ إدارة الفئات المخصصة للمستخدم */
+const customCatsDlg=document.getElementById('customCatsDlg');
+const ccIconEl=document.getElementById('cc-icon');
+const ccNameEl=document.getElementById('cc-name');
+const customCatsListEl=document.getElementById('customCatsList');
+let ccSelectedColor='#0ea5e9';
+let ccSelectIntoForm=false;
+function paintCcColorDots(){
+ document.querySelectorAll('#ccColorPicker .cc-col-dot').forEach(b=>{
+  b.classList.toggle('on',b.dataset.col===ccSelectedColor);
+ });
+}
+function renderCustomCatsList(){
+ if(!customCats.length){
+  customCatsListEl.innerHTML='<div class="small" style="text-align:center;padding:8px 0">لم تضف فئات خاصة بعد — اكتب اسم فئتك بالأعلى واضغط «إضافة».</div>';
+  return;
+ }
+ customCatsListEl.innerHTML=customCats.map(c=>`<div class="q-row">
+  <div class="q-row-main"><span class="cat-pill" style="border-color:${c.color}66">${esc(c.icon)} ${esc(c.name)}</span></div>
+  <button type="button" class="q-del" data-cc-del="${esc(c.id)}" aria-label="حذف الفئة">✕</button>
+ </div>`).join('');
+}
+window.openCustomCatsModal=(fromForm=false)=>{
+ ccSelectIntoForm=Boolean(fromForm);
+ ccIconEl.value='🏷️';
+ ccNameEl.value='';
+ paintCcColorDots();
+ renderCustomCatsList();
+ if(!customCatsDlg.open)customCatsDlg.showModal();
+ setTimeout(()=>ccNameEl.focus(),50);
+};
+document.getElementById('ccEmojiPicker').addEventListener('click',e=>{
+ const b=e.target.closest('[data-em]');if(b)ccIconEl.value=b.dataset.em;
+});
+document.getElementById('ccColorPicker').addEventListener('click',e=>{
+ const b=e.target.closest('[data-col]');if(!b)return;
+ ccSelectedColor=b.dataset.col;paintCcColorDots();
+});
+document.getElementById('customCatForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const icon=(ccIconEl.value.trim().slice(0,4))||'🏷️';
+ const name=ccNameEl.value.trim().slice(0,28);
+ if(!name){toast('اكتب اسم الفئة أولًا');ccNameEl.focus();return}
+ if(customCats.length>=15){toast('الحد الأقصى 15 فئة مخصصة');return}
+ if(EXPENSE_CATS.some(c=>c.name.toLowerCase()===name.toLowerCase())){toast('هذه الفئة موجودة مسبقًا');ccNameEl.focus();return}
+ const newCat={id:'c_'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),icon,name,color:ccSelectedColor,custom:true,rx:null};
+ customCats.push(newCat);
+ saveCustomCats();rebuildCatRegistry();renderCustomCatsList();renderAll();
+ ccNameEl.value='';
+ if(ccSelectIntoForm&&document.getElementById('dlg').open){
+  document.getElementById('f-cat').value=newCat.id;
+  catTouched=true;
+  customCatsDlg.close();
+ }
+ toast('تمت إضافة فئة «'+icon+' '+name+'» 🏷️');
+});
+customCatsListEl.addEventListener('click',e=>{
+ const b=e.target.closest('[data-cc-del]');if(!b)return;
+ const delId=b.dataset.ccDel;
+ customCats=customCats.filter(c=>c.id!==delId);
+ delete catLimits[delId];saveCatLimits();
+ Object.keys(secCatFilter).forEach(k=>{if(secCatFilter[k]===delId)secCatFilter[k]='all'});
+ saveCustomCats();rebuildCatRegistry();renderCustomCatsList();renderAll();
+ toast('تم حذف الفئة المخصصة');
+});
+document.getElementById('customCatsClose').onclick=()=>customCatsDlg.close();
+customCatsDlg.addEventListener('click',e=>{if(e.target===customCatsDlg)customCatsDlg.close()});
 /* التحديثات المهمة: غيّر رقم version فقط عند كل تحديث مهم لتظهر النافذة مرة واحدة للمستخدم */
 const APP_UPDATE={
- version:'3.3',
- title:'✨ مِحساب 3.3 وصل!',
- subtitle:'تحسينات ذكية لمراقبة صرفك اليومي وراحة العين بالليل:',
+ version:'3.4',
+ title:'✨ مِحساب 3.4 وصل!',
+ subtitle:'3 إضافات عملية لحماية بياناتك وتخصيص مصاريفك:',
  items:[
-  {icon:'📊',title:'سطر «صرفت اليوم / هذا الأسبوع» في الحركات',desc:'راقب صرفك اليومي ومتوسط آخر 7 أيام بلمحة واحدة في أعلى تبويب الحركات (شامل المستلزمات والالتزامات المسدّدة).'},
-  {icon:'🌙',title:'حاسبة الزكاة (2.5%) داخل «المزيد»',desc:'احسب زكاة مالك ومدخراتك والذهب بضغطة واحدة مع جلب تلقائي لأرصدتك وإمكانية تسجيلها في الحركات فورًا.'},
-  {icon:'🖤',title:'تحسين شامل للوضع الداكن وإحصائيات المستلزمات',desc:'تباين أوضح للأزرار والحقول بالليل، وضمان احتساب كل المستلزمات المسدّدة فورًا في «وين تروح فلوسك؟».'}
+  {icon:'🏷️',title:'فئاتك المخصصة في كل التطبيق',desc:'أضف فئاتك الخاصة (اشتراكات، سيارة، أطفال، مشروع...) من «🏷️ فئاتي» أو أثناء إضافة أي حركة لتظهر تلقائيًا في «وين تروح فلوسك؟».'},
+  {icon:'🔁',title:'تكرار المصاريف والدخل الشهري تلقائيًا',desc:'علّم أي دخل أو مصروف ثابت بـ «تكرار شهريًا» ليُعاد إضافته تلقائيًا عند بدء شهر جديد أو بضغطة «🔁 تكرار».'},
+  {icon:'🛡️',title:'تذكير لطيف بالنسخ الاحتياطي الشهري + تحسين بطاقة الزكاة',desc:'تذكير خفيف كل 30 يومًا لحفظ نسخة JSON من بياناتك بضغطة واحدة، مع تصميم متناسق لبطاقة حاسبة الزكاة.'}
  ]
 };
 const SEEN_UPDATE_KEY='mihsab-seen-update';
