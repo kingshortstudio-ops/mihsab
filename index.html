@@ -491,6 +491,42 @@ html[data-theme="dark"] .share-app-btn{background:#123c30;border-color:#34d399;c
 .q-add-grid input{min-height:42px;padding:8px;font-size:.86rem}
 .qatta-prev{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:.84rem;line-height:1.6}
 .qatta-prev b{color:var(--brand)}
+/* v3.1: Daily Allowance, Privacy Mask, IBAN & WhatsApp Qatta Reminder */
+.wallet-main-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 2px}
+.wallet-main-row .wallet-main{margin:0}
+.hide-nums-btn{min-height:32px;padding:4px 10px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-size:.73rem;font-weight:800;white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:4px}
+.hide-nums-btn:hover{background:rgba(255,255,255,.24)}
+.wallet-daily{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:6px 10px;margin:0 0 8px;font-size:.74rem;font-weight:700;color:#ecfdf5}
+.wallet-daily b{font-size:.84rem;font-weight:900;color:#fef08a;white-space:nowrap}
+.wallet-daily.warn{background:rgba(251,191,36,.22);border-color:rgba(251,191,36,.4)}
+.iban-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface);border:1px dashed var(--border);border-radius:12px;padding:8px 11px;margin:8px 0;font-size:.78rem}
+.iban-bar-txt{min-width:0;overflow-wrap:anywhere;color:var(--muted);font-weight:700}
+.iban-bar-txt b{color:var(--text);direction:ltr;unicode-bidi:embed}
+.iban-bar-btn{flex:none;border:1px solid var(--border);background:var(--surface2);color:var(--brand);border-radius:9px;padding:5px 10px;min-height:34px;font-size:.75rem;font-weight:800;white-space:nowrap}
+.actions .wa-rem-btn{background:#dcfce7;border-color:#86efac;color:#166534}
+html[data-theme="dark"] .actions .wa-rem-btn{background:#123c26;border-color:#22c55e66;color:#86efac}
+#ibanDlg{width:min(94vw,460px);max-height:88vh;border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.28);overflow:hidden}
+html.privacy-mask .wallet-main,
+html.privacy-mask .wallet-sub,
+html.privacy-mask .wallet-daily b,
+html.privacy-mask .wallet-pill b,
+html.privacy-mask .stat b,
+html.privacy-mask .amount,
+html.privacy-mask .spend-top-meta .s-sub,
+html.privacy-mask .spend-row-top span:last-child,
+html.privacy-mask .budget-vis-meta b,
+html.privacy-mask .budget-box .b-val,
+html.privacy-mask .budget-box .b-actual,
+html.privacy-mask .hist-nums b,
+html.privacy-mask .m-summary b,
+html.privacy-mask .rep-grid b,
+html.privacy-mask .rep-row b,
+html.privacy-mask .due-row-main .small,
+html.privacy-mask .sec-hdr-sum b,
+html.privacy-mask .tx-search-meta span:last-child{filter:blur(7px);user-select:none;transition:filter .15s}
+@media print{
+ html.privacy-mask .rep-grid b,html.privacy-mask .rep-row b{filter:none!important}
+}
 @media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -567,10 +603,11 @@ html[data-theme="dark"] .share-app-btn{background:#123c30;border-color:#34d399;c
   <div class="backup">
    <button id="exportBtn" type="button">⬇️ تصدير نسخة JSON</button>
    <button id="importBtn" type="button">⬆️ استيراد نسخة JSON</button>
+   <button id="exportCsvBtn" type="button">📑 تصدير إكسل (CSV)</button>
    <button id="reportOpenBtn" type="button">📄 التقرير الشهري / PDF</button>
    <button id="pinSettingsBtn" type="button">🔐 قفل برمز سري</button>
+   <button id="shareAppBtn" class="share-app-btn" style="margin-top:0" type="button">📤 مشاركة التطبيق</button>
   </div>
-  <button id="shareAppBtn" class="share-app-btn" type="button">📤 مشاركة تطبيق مِحساب مع أصدقائك</button>
   <input id="importFile" type="file" accept="application/json,.json" hidden aria-label="اختيار ملف النسخة الاحتياطية">
  </div>
  <button class="danger" id="resetBtn" type="button">🗑️ تصفير كل البيانات</button>
@@ -982,6 +1019,26 @@ html[data-theme="dark"] .share-app-btn{background:#123c30;border-color:#34d399;c
    <div class="form-actions">
     <button type="button" class="cancel" id="qattaClose">إغلاق</button>
     <button type="submit" class="save">إضافة القطّة 🤝</button>
+   </div>
+  </form>
+ </div>
+</dialog>
+
+<dialog id="ibanDlg" aria-labelledby="ibanDlgTitle">
+ <div class="dialog-box">
+  <h2 id="ibanDlgTitle">🏦 بيانات التحويل (الآيبان)</h2>
+  <p class="small">تُحفظ هذه البيانات <b>محليًا في متصفح جهازك فقط</b> لتُضاف تلقائيًا عند إرسال رسالة تذكير قطّة عبر واتساب.</p>
+  <form id="ibanForm" novalidate style="padding:0">
+   <label for="ib-bank">اسم البنك (اختياري)</label>
+   <input id="ib-bank" maxlength="50" placeholder="مثال: مصرف الراجحي، البنك الأهلي، STC Bank">
+   <label for="ib-name">اسم صاحب الحساب (اختياري)</label>
+   <input id="ib-name" maxlength="80" placeholder="مثال: محمد العتيبي">
+   <label for="ib-iban">رقم الآيبان (IBAN)</label>
+   <input id="ib-iban" maxlength="34" dir="ltr" placeholder="SA00 0000 0000 0000 0000 0000" style="text-align:left;font-family:monospace">
+   <div class="form-actions">
+    <button type="button" class="cancel" id="ibanClose">إغلاق</button>
+    <button type="button" class="cancel" id="ibanClearBtn" style="flex:.6;color:var(--danger)">مسح</button>
+    <button type="submit" class="save">حفظ محليًا 🔒</button>
    </div>
   </form>
  </div>
@@ -1561,6 +1618,65 @@ function renderDueBanner(mine){
   }).join('')}</div>
  </div>`;
 }
+const PRIVACY_KEY='mihsab-hide-nums';
+try{if(localStorage.getItem(PRIVACY_KEY)==='1')document.documentElement.classList.add('privacy-mask')}catch(e){}
+window.togglePrivacyMask=()=>{
+ const hidden=document.documentElement.classList.toggle('privacy-mask');
+ try{hidden?localStorage.setItem(PRIVACY_KEY,'1'):localStorage.removeItem(PRIVACY_KEY)}catch(e){}
+ const btn=document.getElementById('hideNumsBtn');
+ if(btn){btn.textContent=hidden?'🙈 إظهار':'👁️ إخفاء';btn.setAttribute('aria-pressed',hidden?'true':'false')}
+ toast(hidden?'🙈 تم إخفاء الأرقام للخصوصية':'👁️ تم إظهار الأرقام');
+};
+function calcDailyAllowance(afterCommit,saudiList){
+ if(!Array.isArray(saudiList)||!saudiList.length)return null;
+ const pinned=saudiList.filter(x=>x.pinned);
+ const target=pinned.length?pinned[0]:(saudiList.find(x=>x.id==='salary')||saudiList[0]);
+ if(!target||!target.date)return null;
+ const d=daysTo(target.date);
+ const label=pinned.length?target.name:'الراتب';
+ if(d<=0)return {today:true,label,days:0,perDay:Math.max(0,Math.round(afterCommit*100)/100)};
+ return {today:false,label,days:d,perDay:Math.round((Math.max(0,afterCommit)/d)*100)/100};
+}
+const IBAN_KEY='mihsab-iban-v1';
+let ibanInfo={bank:'',name:'',iban:''};
+try{
+ const ib=JSON.parse(localStorage.getItem(IBAN_KEY));
+ if(ib&&typeof ib==='object'){
+  ibanInfo={
+   bank:String(ib.bank||'').trim().slice(0,50),
+   name:String(ib.name||'').trim().slice(0,80),
+   iban:String(ib.iban||'').trim().toUpperCase().replace(/[^A-Z0-9\s]/g,'').slice(0,34)
+  };
+ }
+}catch(e){}
+const saveIbanInfo=()=>{try{localStorage.setItem(IBAN_KEY,JSON.stringify(ibanInfo))}catch(e){}};
+function formatIbanShort(raw){
+ const clean=String(raw||'').replace(/\s+/g,'').toUpperCase();
+ if(!clean)return '';
+ if(clean.length<=8)return clean;
+ return clean.slice(0,4)+'••••'+clean.slice(-4);
+}
+function buildQattaReminderText(item,ib){
+ const lines=[
+  'السلام عليكم، تذكير لطيف بخصوص: '+item.title+' 🤍',
+  'المبلغ: '+fmt(item.amount)
+ ];
+ if(ib&&ib.iban){
+  lines.push('');
+  lines.push('بيانات التحويل:');
+  if(ib.bank)lines.push('• البنك: '+ib.bank);
+  if(ib.name)lines.push('• الاسم: '+ib.name);
+  lines.push('• الآيبان: '+ib.iban);
+ }
+ lines.push('');
+ lines.push('يعطيك العافية 🌸');
+ return lines.join('\n');
+}
+window.sendQattaReminder=id=>{
+ const x=(db.receivables||[]).find(i=>i.id===id);if(!x)return;
+ const txt=buildQattaReminderText(x,ibanInfo);
+ window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');
+};
 function renderHome(){
  const SAUDI=getSaudiDates();
  const pinTotal=saudiPins.ids.length+(saudiPins.customDay?1:0);
@@ -1601,6 +1717,21 @@ function renderHome(){
   else if(diffPct>=2)cmpHtml=`<div class="wallet-cmp bad">📈 صرفت أكثر بـ ${diffPct}% عن ${esc(prevM.label)}</div>`;
   else cmpHtml=`<div class="wallet-cmp">⚖️ صرفك مطابق تقريبًا لشهر ${esc(prevM.label)}</div>`;
  }
+ let dailyHtml='';
+ if(inc>0){
+  const da=calcDailyAllowance(afterCommit,SAUDI);
+  if(da){
+   if(da.today){
+    dailyHtml=`<div class="wallet-daily"><span>🎉 اليوم موعد نزول ${esc(da.label)}</span><b>${fmt(Math.max(0,afterCommit))}</b></div>`;
+   }else{
+    const dTxt=da.days===1?'يوم واحد':(da.days===2?'يومين':(da.days<=10?da.days+' أيام':da.days+' يومًا'));
+    dailyHtml=afterCommit>0
+     ?`<div class="wallet-daily"><span>📆 المسموح يوميًا لحد ${esc(da.label)} (${dTxt})</span><b>${fmt(da.perDay)} / يوم</b></div>`
+     :`<div class="wallet-daily warn"><span>⚠️ المتبقي بعد الالتزامات نفد (باقي ${dTxt} على ${esc(da.label)})</span><b>0 ر.س / يوم</b></div>`;
+   }
+  }
+ }
+ const isHidden=document.documentElement.classList.contains('privacy-mask');
  const wc=document.getElementById('walletCard');
  if(wc){
   wc.classList.toggle('deficit',cashLeft<0);
@@ -1612,8 +1743,12 @@ function renderHome(){
      <button type="button" class="wallet-inc-btn" id="monthOpenBtn" onclick="openMonthModal('close')">🔄 شهر جديد${historyList.length?' ('+historyList.length+')':''}</button>
     </div>
    </div>
-   <div class="wallet-main">${fmt(cashLeft)}</div>
+   <div class="wallet-main-row">
+    <div class="wallet-main">${fmt(cashLeft)}</div>
+    <button type="button" class="hide-nums-btn" id="hideNumsBtn" onclick="togglePrivacyMask()" aria-pressed="${isHidden?'true':'false'}" title="إخفاء أو إظهار المبالغ">${isHidden?'🙈 إظهار':'👁️ إخفاء'}</button>
+   </div>
    <div class="wallet-sub">${inc>0?`صُرف وسُدِّد ${fmt(spentTotal)} (${spentPct}%) من أصل ${fmt(inc)}`:'سجّل دخلك أو راتبك لتظهر لك الحسبة تلقائيًا'}</div>
+   ${dailyHtml}
    ${cmpHtml}
    ${inc>0?`<div class="wallet-bar" aria-hidden="true"><span style="width:${spentPct}%"></span></div>`:''}
    <div class="wallet-grid">
@@ -1892,13 +2027,13 @@ function renderSection(key){
   </div>`:'';
   const unpaidLbl=key==='essentials'?'المتبقي لم يُؤخذ':(key==='receivables'?'باقي لك عند الناس':'المتبقي غير المسدد');
   const paidLbl=key==='essentials'?'تم أخذه':(key==='receivables'?'تم استلامه':'المسدد');
-  header=`<p class="small">${unpaidLbl}: <b>${fmt(unpaid)}</b>${paid?' • '+paidLbl+': <b>'+fmt(paid)+'</b>':''}</p>${secChips}`;
+  header=`<p class="small sec-hdr-sum">${unpaidLbl}: <b>${fmt(unpaid)}</b>${paid?' • '+paidLbl+': <b>'+fmt(paid)+'</b>':''}</p>${secChips}`;
   if(cfg.cat&&activeCat!=='all')list=list.filter(x=>getTxCat(x,key).id===activeCat);
  }else if(key==='goals'){
-  header=`<p class="small">إجمالي الأهداف: <b>${fmt(sum(db.goals))}</b> • المدخر: <b>${fmt(sum(db.goals,x=>+x.saved||0))}</b></p>`;
+  header=`<p class="small sec-hdr-sum">إجمالي الأهداف: <b>${fmt(sum(db.goals))}</b> • المدخر: <b>${fmt(sum(db.goals,x=>+x.saved||0))}</b></p>`;
  }
  const addBar=key==='receivables'
-  ?`<div class="tx-add-row"><button class="add" type="button" onclick="openForm('receivables')">${cfg.add}</button><button class="sms-quick-btn" type="button" onclick="openQattaModal()">🧮 تقسيم قطّة</button></div>`
+  ?`<div class="tx-add-row"><button class="add" type="button" onclick="openForm('receivables')">${cfg.add}</button><button class="sms-quick-btn" type="button" onclick="openQattaModal()">🧮 تقسيم قطّة</button></div><div class="iban-bar"><span class="iban-bar-txt">${ibanInfo.iban?`🏦 الآيبان المحفوظ: <b>${esc(formatIbanShort(ibanInfo.iban))}</b>${ibanInfo.bank?' ('+esc(ibanInfo.bank)+')':''}`:'🏦 احفظ رقم الآيبان محليًا ليُضاف تلقائيًا في تذكير واتساب'}</span><button type="button" class="iban-bar-btn" id="ibanOpenBtn" onclick="openIbanModal()">${ibanInfo.iban?'تعديل الآيبان':'+ حفظ الآيبان'}</button></div>`
   :(['essentials','commitments','debts'].includes(key)
    ?`<div class="tx-add-row"><button class="add" type="button" onclick="openForm('${key}')">${cfg.add}</button><button class="sms-quick-btn" type="button" onclick="openBulkModal('${key}')">📋 لصق قائمة</button></div>`
    :`<button class="add" type="button" onclick="openForm('${key}')">${cfg.add}</button>`);
@@ -1909,7 +2044,8 @@ function renderSection(key){
   const catObj=cfg.cat?getTxCat(x,key):null;
   const catBadge=catObj?` <span class="cat-pill" style="border-color:${catObj.color}44">${catObj.icon} ${catObj.name}</span>`:'';
   const paidTag=x.paid?`<span class="badge paid-badge">${x.archived?'مسدّد (شهر سابق) ✓':doneBadge}</span>`:'';
-  return `<div class="item${x.paid?' paid':''}"><div class="item-main"><b>${esc(x.title)}</b>${catBadge} ${x.priority?`<span class="badge">الأولوية ${x.priority}</span>`:''} ${paidTag}<br><span class="small">${x.date?dateText(new Date(x.date+'T00:00:00')):''}${x.day?'يوم '+x.day+' من كل شهر':''}${x.note?' • '+esc(x.note):''}</span>${key==='goals'?`<br><span class="small">ادخرت ${fmt(x.saved||0)} من ${fmt(x.amount)}</span><progress max="${x.amount||1}" value="${Math.min(x.saved||0,x.amount||0)}"></progress>`:''}</div><div class="item-side"><div class="actions">${cfg.paid?`<button type="button" onclick="togglePaid('${key}','${x.id}')">${x.paid?'↩ تراجع':doneBtn}</button>`:''}${key==='goals'?`<button type="button" onclick="openDeposit('${x.id}')">+ إيداع</button>`:''}<button type="button" onclick="openForm('${key}','${x.id}')">تعديل</button><button type="button" onclick="delItem('${key}','${x.id}')">حذف</button></div><div class="amount">${fmt(x.amount)}</div></div></div>`;
+  const waRem=key==='receivables'&&!x.paid?`<button type="button" class="wa-rem-btn" onclick="sendQattaReminder('${x.id}')">💬 تذكير</button>`:'';
+  return `<div class="item${x.paid?' paid':''}"><div class="item-main"><b>${esc(x.title)}</b>${catBadge} ${x.priority?`<span class="badge">الأولوية ${x.priority}</span>`:''} ${paidTag}<br><span class="small">${x.date?dateText(new Date(x.date+'T00:00:00')):''}${x.day?'يوم '+x.day+' من كل شهر':''}${x.note?' • '+esc(x.note):''}</span>${key==='goals'?`<br><span class="small">ادخرت ${fmt(x.saved||0)} من ${fmt(x.amount)}</span><progress max="${x.amount||1}" value="${Math.min(x.saved||0,x.amount||0)}"></progress>`:''}</div><div class="item-side"><div class="actions">${waRem}${cfg.paid?`<button type="button" onclick="togglePaid('${key}','${x.id}')">${x.paid?'↩ تراجع':doneBtn}</button>`:''}${key==='goals'?`<button type="button" onclick="openDeposit('${x.id}')">+ إيداع</button>`:''}<button type="button" onclick="openForm('${key}','${x.id}')">تعديل</button><button type="button" onclick="delItem('${key}','${x.id}')">حذف</button></div><div class="amount">${fmt(x.amount)}</div></div></div>`;
  }).join(''):'<div class="empty">لا شيء هنا بعد. اضغط زر الإضافة للبدء.</div>');
 }
 function renderAll(){renderHome();Object.keys(SECTIONS).forEach(renderSection)}
@@ -2112,7 +2248,7 @@ document.querySelectorAll('.expand').forEach(b=>b.onclick=()=>{
 });
 document.getElementById('resetBtn').onclick=async()=>{
  if(await askConfirm('تصفير كل البيانات؟ سيُحذف كل ما سجلته في هذا الجهاز ولا يمكن التراجع.','تصفير البيانات')){
-  db=empty();save();notes=[];saveNotes();historyList=[];saveHistory();catLimits={};saveCatLimits();saudiPins={ids:[],customDay:null};saveSaudiPins();quickPresets=DEFAULT_QUICK.map(x=>({...x}));saveQuickPresets();
+  db=empty();save();notes=[];saveNotes();historyList=[];saveHistory();catLimits={};saveCatLimits();saudiPins={ids:[],customDay:null};saveSaudiPins();quickPresets=DEFAULT_QUICK.map(x=>({...x}));saveQuickPresets();ibanInfo={bank:'',name:'',iban:''};saveIbanInfo();
   try{localStorage.removeItem(BUDGET_KEY)}catch(e){}
   const bs=document.getElementById('budgetSalary');if(bs)bs.value='';
   renderNotes();renderAll();toast('تم تصفير كل البيانات ✅');
@@ -2124,6 +2260,47 @@ document.getElementById('exportBtn').onclick=()=>{
  a.download='mihsab-backup-'+new Date().toISOString().slice(0,10)+'.json';
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
  toast('تم تصدير النسخة الاحتياطية ⬇️');
+};
+function csvCell(v){
+ let s=String(v??'').replace(/\r?\n/g,' ');
+ if(/^[=+\-@\t]/.test(s))s="'"+s;
+ return '"'+s.replace(/"/g,'""')+'"';
+}
+function buildCsvContent(){
+ const rows=[['القسم','الاسم','النوع','الفئة','المبلغ (ريال)','التاريخ / يوم الاستحقاق','الحالة','ملاحظة']];
+ db.transactions.forEach(x=>{
+  const catName=x.type==='expense'?getTxCat(x,'transactions').name:'دخل';
+  rows.push(['الحركات',x.title,x.type==='income'?'دخل':'مصروف',catName,x.amount,x.date||'','مكتمل',x.note||'']);
+ });
+ const secMeta=[
+  ['commitments','الالتزامات','مسدّد','غير مسدّد'],
+  ['essentials','المستلزمات','تم الأخذ','لم يُؤخذ'],
+  ['debts','الديون','مسدّد','غير مسدّد'],
+  ['violations','المخالفات','مسدّد','غير مسدّد'],
+  ['receivables','القطّة / لي عند الناس','تم الاستلام','باقي لك']
+ ];
+ secMeta.forEach(([k,label,doneTxt,openTxt])=>{
+  (db[k]||[]).forEach(x=>{
+   const catName=SPEND_SECS.includes(k)?getTxCat(x,k).name:'—';
+   const when=x.date||(x.day?'يوم '+x.day+' شهريًا':'');
+   const st=x.paid?(x.archived?doneTxt+' (شهر سابق)':doneTxt):openTxt;
+   rows.push([label,x.title,k==='receivables'?'مستحق لك':'بند',catName,x.amount,when,st,x.note||'']);
+  });
+ });
+ (db.goals||[]).forEach(x=>{
+  rows.push(['الأهداف',x.title,'هدف ادخار','—',x.amount,x.date||'','مدخر: '+(+x.saved||0)+' ر.س',x.note||'']);
+ });
+ return '\uFEFF'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
+}
+document.getElementById('exportCsvBtn').onclick=()=>{
+ const totalItems=Object.values(db).reduce((s,a)=>s+(Array.isArray(a)?a.length:0),0);
+ if(!totalItems){toast('لا توجد بيانات لتصديرها إلى إكسل بعد');return}
+ const csv=buildCsvContent();
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download='mihsab-excel-'+dateIso(new Date())+'.csv';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1200);
+ toast('تم تصدير ملف إكسل (CSV) بنجاح 📑');
 };
 function sanitizeImported(raw){
  const src=raw&&raw.data&&typeof raw.data==='object'?raw.data:raw;
@@ -3044,7 +3221,7 @@ document.addEventListener('keydown',e=>{
 lockNowBtn.onclick=()=>{try{sessionStorage.removeItem(PIN_SS)}catch(e){}showPinLock()};
 document.getElementById('pinForgotBtn').onclick=async()=>{
  if(await askConfirm('لأن مِحساب محلي 100% بدون خادم، لا يمكن استعادة الرمز السري عند نسيانه إلا بإزالة القفل وتصفير البيانات المحفوظة على هذا الجهاز. هل تريد المتابعة؟','نسيت الرمز السري؟')){
-  db=empty();save();notes=[];saveNotes();historyList=[];saveHistory();catLimits={};saveCatLimits();saudiPins={ids:[],customDay:null};saveSaudiPins();quickPresets=DEFAULT_QUICK.map(x=>({...x}));saveQuickPresets();
+  db=empty();save();notes=[];saveNotes();historyList=[];saveHistory();catLimits={};saveCatLimits();saudiPins={ids:[],customDay:null};saveSaudiPins();quickPresets=DEFAULT_QUICK.map(x=>({...x}));saveQuickPresets();ibanInfo={bank:'',name:'',iban:''};saveIbanInfo();
   setSavedPinHash('');hidePinLock();syncPinUi();renderNotes();renderAll();
   toast('تمت إزالة القفل وتصفير البيانات');
  }
@@ -3235,6 +3412,36 @@ document.getElementById('qattaForm').addEventListener('submit',e=>{
  save();renderAll();qattaDlg.close();
  toast('تمت إضافة '+res.othersCount+' مستحقات في القطّة 🤝');
 });
+/* 🏦 نافذة حفظ الآيبان محليًا للقطّة */
+const ibanDlg=document.getElementById('ibanDlg');
+const ibBankEl=document.getElementById('ib-bank');
+const ibNameEl=document.getElementById('ib-name');
+const ibIbanEl=document.getElementById('ib-iban');
+window.openIbanModal=()=>{
+ ibBankEl.value=ibanInfo.bank||'';
+ ibNameEl.value=ibanInfo.name||'';
+ ibIbanEl.value=ibanInfo.iban||'';
+ if(!ibanDlg.open)ibanDlg.showModal();
+ setTimeout(()=>ibIbanEl.focus(),50);
+};
+document.getElementById('ibanClose').onclick=()=>ibanDlg.close();
+ibanDlg.addEventListener('click',e=>{if(e.target===ibanDlg)ibanDlg.close()});
+document.getElementById('ibanClearBtn').onclick=()=>{
+ ibanInfo={bank:'',name:'',iban:''};saveIbanInfo();renderSection('receivables');ibanDlg.close();
+ toast('تم مسح بيانات الآيبان');
+};
+document.getElementById('ibanForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const rawIban=normalizeDigits(ibIbanEl.value).trim().toUpperCase().replace(/[^A-Z0-9\s]/g,'').replace(/\s+/g,' ');
+ if(!rawIban||rawIban.replace(/\s/g,'').length<10){toast('أدخل رقم آيبان صحيحًا (مثال: SA...)');ibIbanEl.focus();return}
+ ibanInfo={
+  bank:ibBankEl.value.trim().slice(0,50),
+  name:ibNameEl.value.trim().slice(0,80),
+  iban:rawIban.slice(0,34)
+ };
+ saveIbanInfo();renderSection('receivables');ibanDlg.close();
+ toast('تم حفظ الآيبان محليًا في جهازك 🏦');
+});
 /* 📤 مشاركة التطبيق */
 const shareAppBtn=document.getElementById('shareAppBtn');
 if(shareAppBtn){
@@ -3258,15 +3465,14 @@ if(shareAppBtn){
 }
 /* التحديثات المهمة: غيّر رقم version فقط عند كل تحديث مهم لتظهر النافذة مرة واحدة للمستخدم */
 const APP_UPDATE={
- version:'3.0',
- title:'🚀 مِحساب 3.0 وصل!',
- subtitle:'5 ترقيات ذكية تجعل إدارة فلوسك أسرع وأوضح من أي وقت:',
+ version:'3.1',
+ title:'✨ مِحساب 3.1 وصل!',
+ subtitle:'4 لمسات ذكية جديدة ليومك المالي وخصوصيتك:',
  items:[
-  {icon:'⚡',title:'أزرار الصرف السريع بضغطة واحدة',desc:'سجّل قهوتك أو بنزينك أو بقالتك بلمسة واحدة من الشاشة الرئيسية مع إمكانية تخصيص أزرارك الخاصة.'},
-  {icon:'🤝',title:'قسم «القطّة / لي عند الناس» وحاسبة التقسيم',desc:'قسّم فاتورة المطعم أو الاستراحة في ثوانٍ وتابع من حوّل لك من قائمة «المزيد».'},
-  {icon:'🔔',title:'تنبيه المواعيد القريبة + إضافة لتقويم الجوال',desc:'تنبيه تلقائي قبل الاستحقاق بـ 3 أيام مع زر 📅 لحفظ أي موعد أو راتب في تقويم الآيفون والأندرويد.'},
-  {icon:'📈',title:'رسم بياني لتطور آخر 6 أشهر',desc:'في «🔄 شهر جديد ← الأرشيف» شاهد مقارنة مرئية بين دخلك وصرفك عبر الشهور.'},
-  {icon:'📌',title:'تثبيت مصادر دخلك ومشاركة التطبيق',desc:'ثبّت راتبك أو ساند أو الضمان في أول بطاقة المواعيد، وشارك التطبيق ببطاقة معاينة احترافية.'}
+  {icon:'📆',title:'كم يمديك تصرف يوميًا لحد الراتب؟',desc:'تظهر تلقائيًا داخل بطاقة الرصيد حسبة المبلغ المسموح صرفه يوميًا حتى موعد راتبك المثبّت.'},
+  {icon:'👁️',title:'زر إخفاء الأرقام السريع للخصوصية',desc:'اضغط «👁️ إخفاء» بجانب رصيدك لتغبيش كل المبالغ فورًا عندما يكون أحد بجانبك.'},
+  {icon:'💬',title:'تذكير واتساب + الآيبان داخل «القطّة»',desc:'أرسل رسالة تذكير لطيفة بضغطة واحدة مع إمكانية حفظ الآيبان محليًا ليُضاف تلقائيًا.'},
+  {icon:'📑',title:'تصدير حركاتك إلى إكسل (CSV عربي)',desc:'نزّل كل حركاتك والتزاماتك كملف إكسل مرتّب يدعم العربية مباشرة من بطاقة «🔒 خصوصيتك».'}
  ]
 };
 const SEEN_UPDATE_KEY='mihsab-seen-update';
