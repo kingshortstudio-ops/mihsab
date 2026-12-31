@@ -765,6 +765,7 @@ html[data-theme="dark"] .rec-badge{background:#0c354c;color:#bae6fd}
    </button>
   </div>
   <div class="footer-inline">
+   <button type="button" onclick="openWhatsNewModal()">ما الجديد</button><span class="footer-dot" aria-hidden="true">·</span>
    <button type="button" data-info="about">من نحن</button><span class="footer-dot" aria-hidden="true">·</span>
    <button type="button" data-info="privacy">الخصوصية</button><span class="footer-dot" aria-hidden="true">·</span>
    <button type="button" data-info="terms">الشروط</button><span class="footer-dot" aria-hidden="true">·</span>
@@ -4405,7 +4406,7 @@ const WN_ICONS={
  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>'
 };
 const APP_UPDATE={
- version:'3.4',
+ version:'3.4.1',
  title:'مِحساب 3.4 وصل!',
  subtitle:'3 إضافات عملية لحماية بياناتك وتخصيص مصاريفك:',
  items:[
@@ -4435,6 +4436,13 @@ function showDialogClean(dlg){
  const box=dlg.querySelector('.wn-box');
  if(box)box.focus({preventScroll:true});
 }
+window.openWhatsNewModal=()=>{
+ document.getElementById('wnTitle').textContent=APP_UPDATE.title;
+ document.getElementById('wnVer').textContent='الإصدار '+APP_UPDATE.version;
+ document.getElementById('wnSub').textContent=APP_UPDATE.subtitle;
+ document.getElementById('wnList').innerHTML=APP_UPDATE.items.map(x=>`<li class="wn-item"><span class="wn-ico" aria-hidden="true">${x.icon}</span><div><b>${esc(x.title)}</b><span>${esc(x.desc)}</span></div></li>`).join('');
+ showDialogClean(whatsNewDlg);
+};
 function maybeShowWhatsNew(){
  let seen='',welcomed='';
  try{seen=localStorage.getItem(SEEN_UPDATE_KEY)||'';welcomed=localStorage.getItem(WELCOMED_KEY)||''}catch(e){}
@@ -4445,11 +4453,7 @@ function maybeShowWhatsNew(){
  }
  if(!welcomed){try{localStorage.setItem(WELCOMED_KEY,'1')}catch(e){}}
  if(seen===APP_UPDATE.version)return;
- document.getElementById('wnTitle').textContent=APP_UPDATE.title;
- document.getElementById('wnVer').textContent='الإصدار '+APP_UPDATE.version;
- document.getElementById('wnSub').textContent=APP_UPDATE.subtitle;
- document.getElementById('wnList').innerHTML=APP_UPDATE.items.map(x=>`<li class="wn-item"><span class="wn-ico" aria-hidden="true">${x.icon}</span><div><b>${esc(x.title)}</b><span>${esc(x.desc)}</span></div></li>`).join('');
- setTimeout(()=>{if(!document.querySelector('dialog[open]')&&!pinOverlay.classList.contains('open'))showDialogClean(whatsNewDlg)},320);
+ setTimeout(()=>{if(!document.querySelector('dialog[open]')&&!pinOverlay.classList.contains('open'))openWhatsNewModal()},320);
 }
 renderNotes();
 setInterval(renderHome,60000);
