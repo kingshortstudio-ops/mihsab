@@ -618,10 +618,10 @@ html[data-theme="dark"] .share-app-btn{background:#123c30;border-color:#34d399;c
     <span>الديون</span>
     <span class="more-count" id="moreCount-debts"></span>
    </button>
-   <button type="button" class="more-item" id="tabbtn-essentials" data-more-tab="essentials">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21 8H7"/></svg>
-    <span>المستلزمات</span>
-    <span class="more-count" id="moreCount-essentials"></span>
+   <button type="button" class="more-item" id="tabbtn-goals" data-more-tab="goals">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+    <span>الأهداف</span>
+    <span class="more-count" id="moreCount-goals"></span>
    </button>
    <button type="button" class="more-item" id="tabbtn-violations" data-more-tab="violations">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.2-6.2A2 2 0 0 1 9.1 9h5.8a2 2 0 0 1 1.9 1.8L18 17"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M12 3v3"/></svg>
@@ -650,9 +650,9 @@ html[data-theme="dark"] .share-app-btn{background:#123c30;border-color:#34d399;c
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
   <span>الالتزامات</span>
  </button>
- <button id="tabbtn-goals" data-tab="goals" type="button" role="tab" aria-selected="false" aria-controls="tab-goals">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
-  <span>الأهداف</span>
+ <button id="tabbtn-essentials" data-tab="essentials" type="button" role="tab" aria-selected="false" aria-controls="tab-essentials">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21 8H7"/></svg>
+  <span>المستلزمات</span>
  </button>
  <button id="tabbtn-more" data-more="true" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="moreBackdrop">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>
@@ -2052,13 +2052,18 @@ document.getElementById('form').addEventListener('submit',e=>{
  if(key==='transactions'&&item.type==='expense'&&checkCatLimitToast(item.cat))return;
  toast('تم الحفظ ✅');
 });
-const MORE_TABS={debts:'الديون',essentials:'المستلزمات',violations:'المخالفات',receivables:'القطّة'};
+const MORE_TABS={debts:'الديون',goals:'الأهداف',violations:'المخالفات',receivables:'القطّة'};
 const moreBackdrop=document.getElementById('moreBackdrop');
 const moreBtn=document.getElementById('tabbtn-more');
 const moreLabel=document.getElementById('moreBtnLabel');
 function updateMoreCounts(){
- ['debts','essentials','violations','receivables'].forEach(k=>{
+ ['debts','goals','violations','receivables'].forEach(k=>{
   const el=document.getElementById('moreCount-'+k);if(!el)return;
+  if(k==='goals'){
+   const cnt=(db.goals||[]).length;
+   el.textContent=cnt?(cnt===1?'هدف واحد':(cnt===2?'هدفان':cnt+' أهداف')):'فارغ';
+   return;
+  }
   const openCount=(db[k]||[]).filter(x=>!x.paid).length;
   el.textContent=openCount?(openCount+(k==='receivables'?' مستحق':' غير مسدد')):'فارغ';
  });
