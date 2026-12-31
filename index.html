@@ -461,17 +461,23 @@ html[data-theme="dark"] .pin-row-btn.on{background:#123c30;border-color:#34d399;
 .quick-chip:hover{border-color:var(--brand)}
 .quick-chip .q-amt{color:var(--brand);font-size:.76rem}
 .quick-chip.edit{border-style:dashed;background:var(--surface2);color:var(--muted)}
-.due-banner{max-width:640px;margin:0 auto 10px;background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:16px;padding:10px 12px;box-shadow:var(--shadow)}
+.due-banner{max-width:640px;margin:0 auto 8px;background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:13px;padding:7px 10px;box-shadow:var(--shadow)}
 .due-banner.late{background:var(--danger-bg);border-color:#fca5a5}
 html[data-theme="dark"] .due-banner.late{border-color:#9f1239}
-.due-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:.86rem;font-weight:900}
-.due-list{display:flex;flex-direction:column;gap:6px}
-.due-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:7px 10px;font-size:.8rem}
-.due-row-main{min-width:0;overflow-wrap:anywhere}
-.due-row-main b{display:block;font-size:.83rem}
-.due-row-side{display:flex;align-items:center;gap:6px;flex:none}
-.due-ics-btn,.ics-mini-btn{border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:999px;padding:3px 9px;min-height:30px;font-size:.72rem;font-weight:800;white-space:nowrap}
-.due-ics-btn:hover,.ics-mini-btn:hover{border-color:var(--brand);color:var(--brand)}
+.due-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:.76rem;font-weight:900;color:var(--text)}
+.due-more-btn{border:0;background:transparent;color:var(--brand);font-size:.72rem;font-weight:800;padding:2px 4px;cursor:pointer}
+.due-list{display:flex;flex-direction:column}
+.due-row{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:4px 0;font-size:.78rem;border-top:1px dashed var(--warn-border)}
+.due-banner.late .due-row{border-top-color:#fca5a566}
+.due-row:first-child{border-top:0;padding-top:0}
+.due-row:last-child{padding-bottom:0}
+.due-row-main{min-width:0;flex:1;overflow:hidden}
+.due-row-title{display:flex;align-items:center;gap:5px;min-width:0}
+.due-row-title b{font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.due-row-meta{display:flex;align-items:center;gap:5px;font-size:.71rem;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.due-row-side{display:flex;align-items:center;gap:5px;flex:none}
+.due-ics-btn,.ics-mini-btn{border:1px solid var(--border);background:var(--surface);color:var(--brand);border-radius:999px;padding:3px 9px;min-height:30px;font-size:.72rem;font-weight:800;white-space:nowrap}
+.due-ics-btn:hover,.ics-mini-btn:hover{border-color:var(--brand);background:var(--surface2)}
 .row-btns{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end}
 .share-app-btn{width:100%;margin-top:8px;min-height:46px;border:1px solid #065f46;border-radius:12px;background:#e6f4f1;color:#065f46;font-weight:800;font-size:.9rem;padding:10px 12px;cursor:pointer}
 html[data-theme="dark"] .share-app-btn{background:#123c30;border-color:#34d399;color:#a7f3d0}
@@ -519,7 +525,7 @@ html.privacy-mask .hist-nums b,
 html.privacy-mask .m-summary b,
 html.privacy-mask .rep-grid b,
 html.privacy-mask .rep-row b,
-html.privacy-mask .due-row-main .small,
+html.privacy-mask .due-row-meta,
 html.privacy-mask .sec-hdr-sum b,
 html.privacy-mask .tx-search-meta span:last-child{filter:blur(7px);user-select:none;transition:filter .15s}
 @media print{
@@ -1301,15 +1307,33 @@ function dateIso(d){
  return `${y}-${m}-${day}`;
 }
 function icsEsc(s){return String(s??'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
-function downloadIcs(title,ymd,desc=''){
- if(!/^\d{4}-\d{2}-\d{2}$/.test(ymd||'')){toast('تاريخ غير صالح للتقويم');return}
- const dt=ymd.replace(/-/g,'');
+function buildCalendarEventInfo(title,ymd,desc='',amount=0){
+ const cleanTitle=String(title||'موعد مِحساب').trim();
+ const amt=+amount||0;
+ const fullTitle=amt>0?`${cleanTitle} (${fmt(amt)}) — مِحساب`:`${cleanTitle} — مِحساب`;
  const dObj=new Date(ymd+'T00:00:00');
- dObj.setDate(dObj.getDate()+1);
- const dtEnd=dateIso(dObj).replace(/-/g,'');
+ const lines=['الموعد: '+cleanTitle];
+ if(amt>0)lines.push('المبلغ: '+fmt(amt));
+ if(!isNaN(dObj))lines.push('التاريخ: '+dateText(dObj));
+ if(desc&&String(desc).trim())lines.push('التفاصيل: '+String(desc).trim());
+ lines.push('تذكير من تطبيق مِحساب');
+ return {fullTitle,fullDesc:lines.join('\n')};
+}
+function buildGoogleCalendarUrl(fullTitle,ymd,fullDesc){
+ const dt=ymd.replace(/-/g,'');
+ const dates=`${dt}T090000/${dt}T093000`;
+ return 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+  +'&text='+encodeURIComponent(fullTitle)
+  +'&dates='+encodeURIComponent(dates)
+  +'&ctz=Asia/Riyadh'
+  +'&details='+encodeURIComponent(fullDesc)
+  +'&sf=true&output=xml';
+}
+function buildIcsContent(fullTitle,ymd,fullDesc){
+ const dt=ymd.replace(/-/g,'');
  const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');
  const uid='mihsab-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)+'@mihsab.local';
- const ics=[
+ return [
   'BEGIN:VCALENDAR',
   'VERSION:2.0',
   'PRODID:-//Mihsab//Saudi Finance App//AR',
@@ -1317,34 +1341,50 @@ function downloadIcs(title,ymd,desc=''){
   'BEGIN:VEVENT',
   'UID:'+uid,
   'DTSTAMP:'+stamp,
-  'DTSTART;VALUE=DATE:'+dt,
-  'DTEND;VALUE=DATE:'+dtEnd,
-  'SUMMARY:'+icsEsc('مِحساب: '+title),
-  'DESCRIPTION:'+icsEsc(desc||'تذكير موعد من تطبيق مِحساب'),
+  'DTSTART;TZID=Asia/Riyadh:'+dt+'T090000',
+  'DTEND;TZID=Asia/Riyadh:'+dt+'T093000',
+  'SUMMARY:'+icsEsc(fullTitle),
+  'DESCRIPTION:'+icsEsc(fullDesc),
   'BEGIN:VALARM',
   'TRIGGER:-P1D',
   'ACTION:DISPLAY',
-  'DESCRIPTION:'+icsEsc('تذكير غدًا: '+title),
+  'DESCRIPTION:'+icsEsc('تذكير غدًا: '+fullTitle),
+  'END:VALARM',
+  'BEGIN:VALARM',
+  'TRIGGER:-PT15M',
+  'ACTION:DISPLAY',
+  'DESCRIPTION:'+icsEsc('موعد اليوم: '+fullTitle),
   'END:VALARM',
   'END:VEVENT',
   'END:VCALENDAR'
  ].join('\r\n');
- const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'});
- const a=document.createElement('a');
- a.href=URL.createObjectURL(blob);
- a.download='mihsab-'+ymd+'.ics';
- document.body.appendChild(a);a.click();a.remove();
- setTimeout(()=>URL.revokeObjectURL(a.href),1500);
- toast('تم تنزيل ملف التقويم (.ics) 📅');
+}
+function isIosDevice(){
+ const ua=navigator.userAgent||'';
+ return /iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1);
+}
+function openDirectCalendar(title,ymd,desc='',amount=0){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(ymd||'')){toast('تاريخ غير صالح للتقويم');return}
+ const info=buildCalendarEventInfo(title,ymd,desc,amount);
+ if(isIosDevice()){
+  const ics=buildIcsContent(info.fullTitle,ymd,info.fullDesc);
+  window.location.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
+  toast('تم فتح تقويم الجوال لإضافة الموعد 📅');
+  return;
+ }
+ const url=buildGoogleCalendarUrl(info.fullTitle,ymd,info.fullDesc);
+ const w=window.open(url,'_blank','noopener');
+ if(!w)window.location.href=url;
+ toast('تم فتح التقويم جاهزًا ببيانات الموعد 📅');
 }
 function myDates(){
  const out=[];
- const add=(icon,name,date,amount,isBill=true)=>{if(date&&!isNaN(date))out.push({icon,name,date,amount,isBill})};
- db.commitments.forEach(x=>{if(!x.paid&&x.day)add('📌',x.title,nextMonthly(+x.day),x.amount,true)});
- db.debts.forEach(x=>{if(!x.paid&&x.day)add('💳',x.title,nextMonthly(+x.day),x.amount,true)});
- db.essentials.forEach(x=>{if(!x.paid&&x.day)add('🛒',x.title,nextMonthly(+x.day),x.amount,true)});
- db.violations.forEach(x=>{if(!x.paid&&x.date)add('🚗',x.title,new Date(x.date+'T00:00:00'),x.amount,true)});
- db.goals.forEach(x=>x.date&&add('🎯',x.title,new Date(x.date+'T00:00:00'),x.amount,false));
+ const add=(icon,name,date,amount,isBill=true,note='')=>{if(date&&!isNaN(date))out.push({icon,name,date,amount,isBill,note})};
+ db.commitments.forEach(x=>{if(!x.paid&&x.day)add('📌',x.title,nextMonthly(+x.day),x.amount,true,x.note||'')});
+ db.debts.forEach(x=>{if(!x.paid&&x.day)add('💳',x.title,nextMonthly(+x.day),x.amount,true,x.note||'')});
+ db.essentials.forEach(x=>{if(!x.paid&&x.day)add('🛒',x.title,nextMonthly(+x.day),x.amount,true,x.note||'')});
+ db.violations.forEach(x=>{if(!x.paid&&x.date)add('🚗',x.title,new Date(x.date+'T00:00:00'),x.amount,true,x.note||'')});
+ db.goals.forEach(x=>x.date&&add('🎯',x.title,new Date(x.date+'T00:00:00'),x.amount,false,x.note||''));
  const upcoming=out.filter(x=>daysTo(x.date)>=0).sort((a,b)=>a.date-b.date);
  const overdue=out.filter(x=>daysTo(x.date)<0).sort((a,b)=>b.date-a.date);
  return {all:[...upcoming,...overdue],upcoming,overdue};
@@ -1592,27 +1632,33 @@ window.runQuickPreset=id=>{
  if(checkCatLimitToast(cat))return;
  toast('⚡ تم تسجيل '+q.icon+' '+q.title+' ('+fmt(q.amount)+')');
 };
+let dueExpanded=false;
+window.toggleDueExpanded=()=>{dueExpanded=!dueExpanded;renderDueBanner(myDates())};
 function renderDueBanner(mine){
  const box=document.getElementById('dueBanner');if(!box)return;
  const urgent=mine.all.filter(x=>x.isBill&&daysTo(x.date)<=3);
- if(!urgent.length){box.innerHTML='';return}
+ if(!urgent.length){dueExpanded=false;box.innerHTML='';return}
  const hasLate=urgent.some(x=>daysTo(x.date)<0);
- const shown=urgent.slice(0,3);
- box.innerHTML=`<div class="due-banner${hasLate?' late':''}" role="status">
-  <div class="due-head"><span>${hasLate?'🚨 تنبيه مواعيد متأخرة أو قريبة':'🔔 مواعيد مستحقة خلال 3 أيام'} (${urgent.length})</span></div>
-  <div class="due-list">${shown.map(x=>{
-   const d=daysTo(x.date);
-   const ymd=dateIso(x.date);
-   const desc=x.name+' — المبلغ: '+fmt(x.amount)+' (تذكير من تطبيق مِحساب)';
-   return `<div class="due-row">
-    <div class="due-row-main"><b>${x.icon} ${esc(x.name)}</b><span class="small">${fmt(x.amount)} • ${dateText(x.date)}</span></div>
-    <div class="due-row-side">
-     <span class="count${d<0?' late':''}">${countText(d)}</span>
-     <button type="button" class="due-ics-btn" data-ics-title="${esc(x.name)}" data-ics-date="${ymd}" data-ics-desc="${esc(desc)}" title="إضافة لتقويم الجوال">📅 تقويم</button>
-    </div>
-   </div>`;
-  }).join('')}</div>
- </div>`;
+ const limit=dueExpanded?urgent.length:2;
+ const shown=urgent.slice(0,limit);
+ const moreCnt=urgent.length-shown.length;
+ const headHtml=urgent.length>1
+  ?`<div class="due-head"><span>${hasLate?'🚨 مواعيد متأخرة وقريبة':'🔔 مواعيد قريبة'} (${urgent.length})</span>${urgent.length>2?`<button type="button" class="due-more-btn" onclick="toggleDueExpanded()">${dueExpanded?'إخفاء ▴':'عرض الكل (+'+moreCnt+') ▾'}</button>`:''}</div>`
+  :'';
+ box.innerHTML=`<div class="due-banner${hasLate?' late':''}" role="status">${headHtml}<div class="due-list">${shown.map(x=>{
+  const d=daysTo(x.date);
+  const ymd=dateIso(x.date);
+  return `<div class="due-row">
+   <div class="due-row-main">
+    <div class="due-row-title"><span>${urgent.length===1?(d<0?'🚨':'🔔'):x.icon}</span><b>${esc(x.name)}</b></div>
+    <div class="due-row-meta"><span>${fmt(x.amount)}</span><span>•</span><span>${dateText(x.date)}</span></div>
+   </div>
+   <div class="due-row-side">
+    <span class="count${d<0?' late':''}">${countText(d)}</span>
+    <button type="button" class="due-ics-btn" data-ics-title="${esc(x.name)}" data-ics-date="${ymd}" data-ics-amt="${+x.amount||0}" data-ics-desc="${esc(x.note||'')}" title="إضافة مباشرة للتقويم">📅 تقويم</button>
+   </div>
+  </div>`;
+ }).join('')}</div></div>`;
 }
 const PRIVACY_KEY='mihsab-hide-nums';
 const EYE_ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -1703,7 +1749,7 @@ function renderHome(){
  mini(document.getElementById('myMini'),preview,'لا مواعيد بعد. أضف التزامًا أو دينًا وسيظهر هنا.');
  document.getElementById('lateBadge').innerHTML=mine.overdue.length?`<span class="late-badge">${mine.overdue.length} متأخر</span>`:'';
  document.getElementById('saudiPanel').innerHTML='<div class="sq-head" style="margin-bottom:6px"><b>🇸🇦 مواعيد السعودية</b><button type="button" class="sq-pin-btn'+(pinTotal?' has':'')+'" onclick="openSaudiPinModal()">📌 تخصيص مصادر دخلي</button></div>'+SAUDI.map(x=>{const ymd=dateIso(x.date);return `<div class="row"><span class="row-main">${x.pinned?'📌 ':''}${x.icon} ${esc(x.name)} ${x.shifted?`<span class="badge">${x.shifted}</span>`:''}<br><span class="small">${x.rule} • ${dateText(x.date)}</span></span><span class="row-side"><span class="count">${countText(daysTo(x.date))}</span><div class="row-btns"><button type="button" class="ics-mini-btn" data-ics-title="${esc(x.name)}" data-ics-date="${ymd}" data-ics-desc="${esc(x.rule)}" title="إضافة للتقويم" aria-label="إضافة ${esc(x.name)} للتقويم">📅</button><button type="button" class="pin-row-btn${x.pinned?' on':''}" onclick="toggleSaudiPin('${x.id}')">${x.isCustom?'✕ إزالة':(x.pinned?'📌 مُثبّت':'تثبيت')}</button></div></span></div>`}).join('')+'<div class="warn-box" style="margin-bottom:6px">📌 <b>قاعدة التعديل التلقائي:</b> إذا وافق أي موعد صرف يوم إجازة الجمعة يتقدّم يومًا تلقائيًا ليصبح <b>الخميس</b> (وإذا وافق السبت يُقدَّم للخميس للتقاعد والتأمينات وساند، أو يُؤجَّل للأحد لبقية الجهات).</div><p class="small">⚠️ الموعد المتوقع قد يتغير مع العطل والإجازات، وإعلان الجهة الرسمي هو المرجع.</p>';
- document.getElementById('myPanel').innerHTML='<b>📅 مواعيدي</b>'+(mine.all.length?mine.all.map(x=>{const ymd=dateIso(x.date);const desc=x.name+' — المبلغ: '+fmt(x.amount);return `<div class="row"><span class="row-main">${x.icon} ${esc(x.name)} ${daysTo(x.date)<0?'<span class="late-badge">متأخر</span>':''}<br><span class="small">${dateText(x.date)}</span></span><span class="row-side"><span class="amount">${fmt(x.amount)}</span><div class="row-btns"><button type="button" class="ics-mini-btn" data-ics-title="${esc(x.name)}" data-ics-date="${ymd}" data-ics-desc="${esc(desc)}" title="إضافة للتقويم" aria-label="إضافة ${esc(x.name)} للتقويم">📅</button><span class="count${daysTo(x.date)<0?' late':''}">${countText(daysTo(x.date))}</span></div></span></div>`}).join(''):'<div class="empty">لا مواعيد مسجلة بعد</div>');
+ document.getElementById('myPanel').innerHTML='<b>📅 مواعيدي</b>'+(mine.all.length?mine.all.map(x=>{const ymd=dateIso(x.date);return `<div class="row"><span class="row-main">${x.icon} ${esc(x.name)} ${daysTo(x.date)<0?'<span class="late-badge">متأخر</span>':''}<br><span class="small">${dateText(x.date)}</span></span><span class="row-side"><span class="amount">${fmt(x.amount)}</span><div class="row-btns"><button type="button" class="ics-mini-btn" data-ics-title="${esc(x.name)}" data-ics-date="${ymd}" data-ics-amt="${+x.amount||0}" data-ics-desc="${esc(x.note||'')}" title="إضافة مباشرة للتقويم" aria-label="إضافة ${esc(x.name)} للتقويم">📅</button><span class="count${daysTo(x.date)<0?' late':''}">${countText(daysTo(x.date))}</span></div></span></div>`}).join(''):'<div class="empty">لا مواعيد مسجلة بعد</div>');
  const inc=sum(db.transactions.filter(x=>x.type==='income'));
  const exp=sum(db.transactions.filter(x=>x.type==='expense'));
  const unpaidCommitEss=sum(db.commitments.filter(x=>!x.paid))+sum(db.essentials.filter(x=>!x.paid));
@@ -1732,7 +1778,7 @@ function renderHome(){
   const da=calcDailyAllowance(afterCommit,SAUDI);
   if(da){
    if(da.today){
-    dailyHtml=`<div class="wallet-daily"><span>🎉 اليوم موعد نزول ${esc(da.label)}</span><b>${fmt(Math.max(0,afterCommit))}</b></div>`;
+    dailyHtml=`<div class="wallet-daily"><span>🎉 اليوم موعد نزول ${esc(da.label)}</span><button type="button" class="wallet-inc-btn" style="min-height:26px;padding:2px 9px;font-size:.7rem" onclick="openForm('transactions',null,'income')">+ سجّل نزوله</button></div>`;
    }else{
     const dTxt=da.days===1?'يوم واحد':(da.days===2?'يومين':(da.days<=10?da.days+' أيام':da.days+' يومًا'));
     dailyHtml=afterCommit>0
@@ -3312,10 +3358,10 @@ document.getElementById('saudiPinSave').onclick=()=>{
  const cnt=ids.length+(customDay?1:0);
  toast(cnt?'تم تثبيت '+cnt+' في أول مواعيد السعودية 📌':'تم إلغاء كل التثبيتات');
 };
-/* 📅 أزرار إضافة المواعيد لتقويم الجوال (.ics) */
+/* 📅 أزرار إضافة المواعيد مباشرة لتقويم الجوال */
 document.addEventListener('click',e=>{
  const btn=e.target.closest('[data-ics-date]');if(!btn)return;
- downloadIcs(btn.dataset.icsTitle||'موعد مِحساب',btn.dataset.icsDate,btn.dataset.icsDesc||'');
+ openDirectCalendar(btn.dataset.icsTitle||'موعد مِحساب',btn.dataset.icsDate,btn.dataset.icsDesc||'',+(btn.dataset.icsAmt||0));
 });
 /* ⚡ نافذة تخصيص أزرار الصرف السريع */
 const quickDlg=document.getElementById('quickDlg');
