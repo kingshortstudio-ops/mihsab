@@ -492,10 +492,8 @@ html[data-theme="dark"] .share-app-btn{background:#123c30;border-color:#34d399;c
 .qatta-prev{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:.84rem;line-height:1.6}
 .qatta-prev b{color:var(--brand)}
 /* v3.1: Daily Allowance, Privacy Mask, IBAN & WhatsApp Qatta Reminder */
-.wallet-main-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 2px}
-.wallet-main-row .wallet-main{margin:0}
-.hide-nums-btn{min-height:32px;padding:4px 10px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-size:.73rem;font-weight:800;white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:4px}
-.hide-nums-btn:hover{background:rgba(255,255,255,.24)}
+.icon-btn.active{background:#065f46;border-color:#065f46;color:#fff}
+html[data-theme="dark"] .icon-btn.active{background:#10b981;border-color:#10b981;color:#04241a}
 .wallet-daily{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:6px 10px;margin:0 0 8px;font-size:.74rem;font-weight:700;color:#ecfdf5}
 .wallet-daily b{font-size:.84rem;font-weight:900;color:#fef08a;white-space:nowrap}
 .wallet-daily.warn{background:rgba(251,191,36,.22);border-color:rgba(251,191,36,.4)}
@@ -550,9 +548,7 @@ html.privacy-mask .tx-search-meta span:last-child{filter:blur(7px);user-select:n
    <button id="smsOpen" class="icon-btn" type="button" aria-label="قارئ رسائل البنك والتسجيل التلقائي" title="رسائل البنك والتسجيل التلقائي">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
    </button>
-   <button id="notesOpen" class="icon-btn" type="button" aria-label="ملاحظاتي" title="ملاحظاتي">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-   </button>
+   <button id="hideNumsBtn" class="icon-btn" type="button" aria-label="إخفاء الأرقام للخصوصية" aria-pressed="false" title="إخفاء أو إظهار الأرقام"></button>
    <button id="themeBtn" class="icon-btn" type="button" aria-label="تبديل الوضع الداكن والفاتح" title="تبديل المظهر"></button>
   </div>
  </div>
@@ -1619,14 +1615,28 @@ function renderDueBanner(mine){
  </div>`;
 }
 const PRIVACY_KEY='mihsab-hide-nums';
+const EYE_ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF_ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 4.2A10.9 10.9 0 0 1 12 4c6.4 0 10 8 10 8a18.5 18.5 0 0 1-2.2 3.2"/><path d="M6.6 6.6A18.5 18.5 0 0 0 2 12s3.6 8 10 8a10.7 10.7 0 0 0 5.4-1.4"/><path d="M14.1 14.1a3 3 0 0 1-4.2-4.2"/><path d="M2 2l20 20"/></svg>';
+function paintPrivacyBtn(){
+ const hidden=document.documentElement.classList.contains('privacy-mask');
+ const btn=document.getElementById('hideNumsBtn');
+ if(!btn)return;
+ btn.innerHTML=hidden?EYE_OFF_ICO:EYE_ICO;
+ btn.classList.toggle('active',hidden);
+ btn.setAttribute('aria-pressed',hidden?'true':'false');
+ btn.setAttribute('aria-label',hidden?'إظهار الأرقام':'إخفاء الأرقام للخصوصية');
+ btn.title=hidden?'إظهار الأرقام':'إخفاء الأرقام للخصوصية';
+}
 try{if(localStorage.getItem(PRIVACY_KEY)==='1')document.documentElement.classList.add('privacy-mask')}catch(e){}
 window.togglePrivacyMask=()=>{
  const hidden=document.documentElement.classList.toggle('privacy-mask');
  try{hidden?localStorage.setItem(PRIVACY_KEY,'1'):localStorage.removeItem(PRIVACY_KEY)}catch(e){}
- const btn=document.getElementById('hideNumsBtn');
- if(btn){btn.textContent=hidden?'🙈 إظهار':'👁️ إخفاء';btn.setAttribute('aria-pressed',hidden?'true':'false')}
+ paintPrivacyBtn();
  toast(hidden?'🙈 تم إخفاء الأرقام للخصوصية':'👁️ تم إظهار الأرقام');
 };
+const hideNumsBtnEl=document.getElementById('hideNumsBtn');
+if(hideNumsBtnEl)hideNumsBtnEl.onclick=togglePrivacyMask;
+paintPrivacyBtn();
 function calcDailyAllowance(afterCommit,saudiList){
  if(!Array.isArray(saudiList)||!saudiList.length)return null;
  const pinned=saudiList.filter(x=>x.pinned);
@@ -1731,7 +1741,6 @@ function renderHome(){
    }
   }
  }
- const isHidden=document.documentElement.classList.contains('privacy-mask');
  const wc=document.getElementById('walletCard');
  if(wc){
   wc.classList.toggle('deficit',cashLeft<0);
@@ -1743,10 +1752,7 @@ function renderHome(){
      <button type="button" class="wallet-inc-btn" id="monthOpenBtn" onclick="openMonthModal('close')">🔄 شهر جديد${historyList.length?' ('+historyList.length+')':''}</button>
     </div>
    </div>
-   <div class="wallet-main-row">
-    <div class="wallet-main">${fmt(cashLeft)}</div>
-    <button type="button" class="hide-nums-btn" id="hideNumsBtn" onclick="togglePrivacyMask()" aria-pressed="${isHidden?'true':'false'}" title="إخفاء أو إظهار المبالغ">${isHidden?'🙈 إظهار':'👁️ إخفاء'}</button>
-   </div>
+   <div class="wallet-main">${fmt(cashLeft)}</div>
    <div class="wallet-sub">${inc>0?`صُرف وسُدِّد ${fmt(spentTotal)} (${spentPct}%) من أصل ${fmt(inc)}`:'سجّل دخلك أو راتبك لتظهر لك الحسبة تلقائيًا'}</div>
    ${dailyHtml}
    ${cmpHtml}
@@ -2470,7 +2476,8 @@ function renderNotes(){
    notes=notes.filter(x=>x.id!==b.dataset.noteDel);saveNotes();renderNotes();toast('تم حذف الملاحظة');
   }});
 }
-document.getElementById('notesOpen').onclick=()=>{renderNotes();document.getElementById('notesDlg').showModal();setTimeout(()=>document.getElementById('n-title').focus(),50)};
+const notesOpenBtn=document.getElementById('notesOpen');
+if(notesOpenBtn)notesOpenBtn.onclick=()=>{renderNotes();document.getElementById('notesDlg').showModal();setTimeout(()=>document.getElementById('n-title').focus(),50)};
 document.getElementById('notesClose').onclick=()=>document.getElementById('notesDlg').close();
 document.getElementById('notesDlg').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
 document.getElementById('noteForm').addEventListener('submit',e=>{
@@ -3470,7 +3477,7 @@ const APP_UPDATE={
  subtitle:'4 لمسات ذكية جديدة ليومك المالي وخصوصيتك:',
  items:[
   {icon:'📆',title:'كم يمديك تصرف يوميًا لحد الراتب؟',desc:'تظهر تلقائيًا داخل بطاقة الرصيد حسبة المبلغ المسموح صرفه يوميًا حتى موعد راتبك المثبّت.'},
-  {icon:'👁️',title:'زر إخفاء الأرقام السريع للخصوصية',desc:'اضغط «👁️ إخفاء» بجانب رصيدك لتغبيش كل المبالغ فورًا عندما يكون أحد بجانبك.'},
+  {icon:'👁️',title:'زر إخفاء الأرقام السريع للخصوصية',desc:'اضغط أيقونة العين في أعلى الصفحة لتغبيش كل المبالغ فورًا عندما يكون أحد بجانبك.'},
   {icon:'💬',title:'تذكير واتساب + الآيبان داخل «القطّة»',desc:'أرسل رسالة تذكير لطيفة بضغطة واحدة مع إمكانية حفظ الآيبان محليًا ليُضاف تلقائيًا.'},
   {icon:'📑',title:'تصدير حركاتك إلى إكسل (CSV عربي)',desc:'نزّل كل حركاتك والتزاماتك كملف إكسل مرتّب يدعم العربية مباشرة من بطاقة «🔒 خصوصيتك».'}
  ]
