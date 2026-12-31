@@ -4,7 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#065f46">
-<meta name="description" content="تطبيق عربي بسيط لتتبع المصاريف والأهداف والمدخرات، وبياناتك محفوظة في جهازك فقط.">
+<meta name="description" content="تطبيق عربي بسيط لتتبع المصاريف والأهداف والمدخرات ومواعيد السعودية، وبياناتك محفوظة في جهازك فقط.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:site_name" content="مِحساب">
+<meta property="og:title" content="مِحساب | نظّم راتبك ومصاريفك بخصوصية تامة">
+<meta property="og:description" content="تطبيق ويب عربي مجاني ومحلي 100%: تتبّع كم باقي معك الآن، قارئ رسائل البنوك، إحصائيات الفئات، ومواعيد الرواتب والدعم في السعودية.">
+<meta property="og:url" content="https://kingshortstudio-ops.github.io/mihsab/">
+<meta property="og:image" content="https://kingshortstudio-ops.github.io/mihsab/og-mihsab.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="تطبيق مِحساب لتنظيم المصاريف والراتب ومواعيد السعودية">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مِحساب | نظّم راتبك ومصاريفك بخصوصية تامة">
+<meta name="twitter:description" content="تطبيق ويب عربي مجاني ومحلي 100% لتنظيم مصاريفك والراتب ومواعيد السعودية.">
+<meta name="twitter:image" content="https://kingshortstudio-ops.github.io/mihsab/og-mihsab.png">
 <title>مِحساب | تتبع مصاريفك وأهدافك ومدخراتك</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg?v=5" type="image/svg+xml">
@@ -63,7 +77,7 @@ html[data-theme="dark"] .tabs button.active{background:#123c30;color:#6ee7b7}
 .more-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding:0 4px}
 .more-head h3{margin:0;font-size:.98rem;color:var(--text)}
 .more-close{min-width:44px;min-height:44px;border:0;border-radius:12px;background:var(--surface2);color:var(--text);font-size:1rem;font-weight:800}
-.more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.more-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .more-item{border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:16px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:84px;font-weight:800;font-size:.86rem;transition:border-color .15s,background .15s}
 .more-item svg{width:24px;height:24px;color:var(--brand)}
 .more-item.active{border-color:var(--brand);background:#e6f4f1;color:#065f46}
@@ -439,6 +453,44 @@ html[data-theme="dark"] .pin-row-btn.on{background:#123c30;border-color:#34d399;
  .sq-head h2{font-size:.84rem}
  .sq-pin-btn{font-size:.66rem;padding:2px 7px;min-height:26px}
 }
+/* v3.0: Quick Expense Strip, Due Banner, Calendar Export, Trend Chart, Share & Qatta */
+.quick-bar{display:flex;gap:7px;overflow-x:auto;padding:2px 0 6px;margin:0 auto 10px;max-width:640px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.quick-bar::-webkit-scrollbar{display:none}
+.quick-chip{flex:none;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:7px 12px;min-height:38px;font-size:.8rem;font-weight:800;white-space:nowrap;box-shadow:var(--shadow);transition:transform .1s,border-color .15s,background .15s}
+.quick-chip:active{transform:scale(.95)}
+.quick-chip:hover{border-color:var(--brand)}
+.quick-chip .q-amt{color:var(--brand);font-size:.76rem}
+.quick-chip.edit{border-style:dashed;background:var(--surface2);color:var(--muted)}
+.due-banner{max-width:640px;margin:0 auto 10px;background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:16px;padding:10px 12px;box-shadow:var(--shadow)}
+.due-banner.late{background:var(--danger-bg);border-color:#fca5a5}
+html[data-theme="dark"] .due-banner.late{border-color:#9f1239}
+.due-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:.86rem;font-weight:900}
+.due-list{display:flex;flex-direction:column;gap:6px}
+.due-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:7px 10px;font-size:.8rem}
+.due-row-main{min-width:0;overflow-wrap:anywhere}
+.due-row-main b{display:block;font-size:.83rem}
+.due-row-side{display:flex;align-items:center;gap:6px;flex:none}
+.due-ics-btn,.ics-mini-btn{border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:999px;padding:3px 9px;min-height:30px;font-size:.72rem;font-weight:800;white-space:nowrap}
+.due-ics-btn:hover,.ics-mini-btn:hover{border-color:var(--brand);color:var(--brand)}
+.row-btns{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.share-app-btn{width:100%;margin-top:8px;min-height:46px;border:1px solid #065f46;border-radius:12px;background:#e6f4f1;color:#065f46;font-weight:800;font-size:.9rem;padding:10px 12px;cursor:pointer}
+html[data-theme="dark"] .share-app-btn{background:#123c30;border-color:#34d399;color:#a7f3d0}
+.trend-box{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:11px 12px;margin-bottom:10px}
+.trend-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.trend-head b{font-size:.88rem}
+.trend-legend{display:flex;align-items:center;gap:10px;font-size:.74rem;font-weight:700;color:var(--muted)}
+.trend-dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-inline-end:4px;vertical-align:middle}
+.trend-svg{width:100%;height:auto;display:block;overflow:visible}
+#quickDlg,#qattaDlg{width:min(94vw,480px);max-height:88vh;border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.28);overflow:hidden}
+.q-list{display:flex;flex-direction:column;gap:6px;margin:10px 0;max-height:34vh;overflow-y:auto}
+.q-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);font-size:.84rem}
+.q-row-main{min-width:0;overflow-wrap:anywhere}
+.q-row-main small{display:block;color:var(--muted);font-size:.73rem}
+.q-del{border:1px solid var(--border);background:var(--surface);color:var(--danger);border-radius:9px;min-width:34px;min-height:34px;font-weight:900}
+.q-add-grid{display:grid;grid-template-columns:64px 1fr 94px;gap:6px;margin-top:6px}
+.q-add-grid input{min-height:42px;padding:8px;font-size:.86rem}
+.qatta-prev{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:.84rem;line-height:1.6}
+.qatta-prev b{color:var(--brand)}
 @media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -478,6 +530,8 @@ html[data-theme="dark"] .pin-row-btn.on{background:#123c30;border-color:#34d399;
 
 <section id="tab-home" class="section active" role="tabpanel" aria-labelledby="tabbtn-home">
  <article id="walletCard" class="wallet-card" aria-label="كم باقي معي فلوس"></article>
+ <div id="dueBanner"></div>
+ <div id="quickBar" class="quick-bar" aria-label="صرف سريع بضغطة واحدة"></div>
  <div class="grid2">
   <article class="square"><div class="sq-head"><h2>في السعودية 🇸🇦</h2><button type="button" class="sq-pin-btn" id="saudiPinBtn" onclick="openSaudiPinModal()">📌 دخلي</button></div><div id="saudiMini"></div><button class="expand" type="button" data-panel="saudiPanel" aria-expanded="false" aria-controls="saudiPanel">توسيع ▾</button></article>
   <article class="square"><h2>📅 مواعيدي <span id="lateBadge"></span></h2><div id="myMini"></div><button class="expand" type="button" data-panel="myPanel" aria-expanded="false" aria-controls="myPanel">توسيع ▾</button></article>
@@ -516,6 +570,7 @@ html[data-theme="dark"] .pin-row-btn.on{background:#123c30;border-color:#34d399;
    <button id="reportOpenBtn" type="button">📄 التقرير الشهري / PDF</button>
    <button id="pinSettingsBtn" type="button">🔐 قفل برمز سري</button>
   </div>
+  <button id="shareAppBtn" class="share-app-btn" type="button">📤 مشاركة تطبيق مِحساب مع أصدقائك</button>
   <input id="importFile" type="file" accept="application/json,.json" hidden aria-label="اختيار ملف النسخة الاحتياطية">
  </div>
  <button class="danger" id="resetBtn" type="button">🗑️ تصفير كل البيانات</button>
@@ -527,6 +582,7 @@ html[data-theme="dark"] .pin-row-btn.on{background:#123c30;border-color:#34d399;
 <section id="tab-essentials" class="section" role="tabpanel" aria-labelledby="tabbtn-essentials"></section>
 <section id="tab-goals" class="section" role="tabpanel" aria-labelledby="tabbtn-goals"></section>
 <section id="tab-violations" class="section" role="tabpanel" aria-labelledby="tabbtn-violations"></section>
+<section id="tab-receivables" class="section" role="tabpanel" aria-labelledby="tabbtn-receivables"></section>
 
 <footer class="footer" aria-label="روابط معلومات مِحساب">
  <div class="footer-inner">
@@ -571,6 +627,11 @@ html[data-theme="dark"] .pin-row-btn.on{background:#123c30;border-color:#34d399;
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.2-6.2A2 2 0 0 1 9.1 9h5.8a2 2 0 0 1 1.9 1.8L18 17"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M12 3v3"/></svg>
     <span>المخالفات</span>
     <span class="more-count" id="moreCount-violations"></span>
+   </button>
+   <button type="button" class="more-item" id="tabbtn-receivables" data-more-tab="receivables">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    <span>القطّة / لي عند الناس</span>
+    <span class="more-count" id="moreCount-receivables"></span>
    </button>
   </div>
  </div>
@@ -861,6 +922,71 @@ html[data-theme="dark"] .pin-row-btn.on{background:#123c30;border-color:#34d399;
  </div>
 </dialog>
 
+<dialog id="quickDlg" aria-labelledby="quickDlgTitle">
+ <div class="dialog-box">
+  <h2 id="quickDlgTitle">⚡ تخصيص أزرار الصرف السريع</h2>
+  <p class="small">أضف مصاريفك اليومية المتكررة لتسجيلها بضغطة واحدة مباشرة من الشاشة الرئيسية.</p>
+  <div id="quickDlgList" class="q-list"></div>
+  <form id="quickAddForm" novalidate style="padding:0">
+   <label style="margin-top:4px">إضافة زر سريع جديد</label>
+   <div class="q-add-grid">
+    <input id="q-icon" maxlength="4" value="☕" placeholder="أيقونة" aria-label="أيقونة">
+    <input id="q-title" maxlength="40" required placeholder="مثال: قهوة، مغسلة" aria-label="اسم المصروف">
+    <input id="q-amount" type="number" min="0.01" max="10000000" step="0.01" inputmode="decimal" required placeholder="المبلغ" aria-label="المبلغ">
+   </div>
+   <label for="q-cat" style="margin-top:8px">الفئة</label>
+   <select id="q-cat">
+    <option value="food">🍔 مطاعم ومقاهي</option>
+    <option value="grocery">🛒 بقالة ومقاضي</option>
+    <option value="fuel">⛽ بنزين ومواصلات</option>
+    <option value="bills">💡 فواتير ومرافق</option>
+    <option value="shopping">🛍️ تسوق وملابس</option>
+    <option value="health">💊 صحة وصيدلية</option>
+    <option value="fun">🎮 ترفيه وسفر</option>
+    <option value="family">🏠 عائلة وهدايا</option>
+    <option value="charity">🤲 صدقة وتبرعات</option>
+    <option value="other">📦 أخرى</option>
+   </select>
+   <div class="form-actions">
+    <button type="button" class="cancel" id="quickDlgClose">إغلاق</button>
+    <button type="submit" class="save">+ إضافة زر</button>
+   </div>
+  </form>
+ </div>
+</dialog>
+
+<dialog id="qattaDlg" aria-labelledby="qattaDlgTitle">
+ <div class="dialog-box">
+  <h2 id="qattaDlgTitle">🧮 تقسيم قطّة / فاتورة</h2>
+  <p class="small">قسّم فاتورة مطعم أو طلعة بين أصدقائك وأضف نصيب كل شخص تلقائيًا في قائمة «لي عند الناس» لتتابع من حوّل لك.</p>
+  <form id="qattaForm" novalidate style="padding:0">
+   <label for="qt-title">اسم الطلعة أو الفاتورة</label>
+   <input id="qt-title" required maxlength="80" placeholder="مثال: عشاء المطعم، قطّة استراحة">
+   <div class="q-add-grid" style="grid-template-columns:1fr 110px">
+    <div>
+     <label for="qt-total" style="margin-top:8px">إجمالي الفاتورة (ريال)</label>
+     <input id="qt-total" type="number" min="0.01" max="10000000" step="0.01" inputmode="decimal" required placeholder="300">
+    </div>
+    <div>
+     <label for="qt-count" style="margin-top:8px">عدد الأشخاص</label>
+     <input id="qt-count" type="number" min="2" max="50" step="1" inputmode="numeric" value="3" required>
+    </div>
+   </div>
+   <label class="m-check" style="margin-top:10px">
+    <input type="checkbox" id="qt-self" checked>
+    <span>أحسب نفسي ضمن القسمة<small>يُخصم نصيبك ويُضاف فقط نصيب بقية الأشخاص في «لي عند الناس».</small></span>
+   </label>
+   <label for="qt-names">أسماء الأشخاص (اختياري — افصلهم بفاصلة أو سطر جديد)</label>
+   <textarea id="qt-names" rows="2" maxlength="400" placeholder="مثال: أحمد، خالد"></textarea>
+   <div id="qattaPrev" class="qatta-prev"></div>
+   <div class="form-actions">
+    <button type="button" class="cancel" id="qattaClose">إغلاق</button>
+    <button type="submit" class="save">إضافة القطّة 🤝</button>
+   </div>
+  </form>
+ </div>
+</dialog>
+
 <div id="pinOverlay" class="pin-overlay" role="dialog" aria-modal="true" aria-labelledby="pinLockTitle" aria-hidden="true">
  <div class="pin-box">
   <img src="icon.svg?v=5" alt="شعار مِحساب" width="46" height="46">
@@ -1028,7 +1154,7 @@ html[data-theme="dark"] .pin-row-btn.on{background:#123c30;border-color:#34d399;
 <script>
 const KEY='mihsab-v1';
 const MAX_AMOUNT=10000000;
-const empty=()=>({transactions:[],commitments:[],debts:[],essentials:[],goals:[],violations:[]});
+const empty=()=>({transactions:[],commitments:[],debts:[],essentials:[],goals:[],violations:[],receivables:[]});
 let db; try{db=JSON.parse(localStorage.getItem(KEY))||empty()}catch(e){db=empty()}
 for(const k in empty()) if(!Array.isArray(db[k])) db[k]=[];
 const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
@@ -1117,14 +1243,55 @@ document.getElementById('confirmYes').onclick=()=>closeConfirm(true);
 document.getElementById('confirmNo').onclick=()=>closeConfirm(false);
 document.getElementById('confirmDlg').addEventListener('cancel',()=>closeConfirm(false));
 
+function dateIso(d){
+ const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');
+ return `${y}-${m}-${day}`;
+}
+function icsEsc(s){return String(s??'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
+function downloadIcs(title,ymd,desc=''){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(ymd||'')){toast('تاريخ غير صالح للتقويم');return}
+ const dt=ymd.replace(/-/g,'');
+ const dObj=new Date(ymd+'T00:00:00');
+ dObj.setDate(dObj.getDate()+1);
+ const dtEnd=dateIso(dObj).replace(/-/g,'');
+ const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');
+ const uid='mihsab-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)+'@mihsab.local';
+ const ics=[
+  'BEGIN:VCALENDAR',
+  'VERSION:2.0',
+  'PRODID:-//Mihsab//Saudi Finance App//AR',
+  'CALSCALE:GREGORIAN',
+  'BEGIN:VEVENT',
+  'UID:'+uid,
+  'DTSTAMP:'+stamp,
+  'DTSTART;VALUE=DATE:'+dt,
+  'DTEND;VALUE=DATE:'+dtEnd,
+  'SUMMARY:'+icsEsc('مِحساب: '+title),
+  'DESCRIPTION:'+icsEsc(desc||'تذكير موعد من تطبيق مِحساب'),
+  'BEGIN:VALARM',
+  'TRIGGER:-P1D',
+  'ACTION:DISPLAY',
+  'DESCRIPTION:'+icsEsc('تذكير غدًا: '+title),
+  'END:VALARM',
+  'END:VEVENT',
+  'END:VCALENDAR'
+ ].join('\r\n');
+ const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'});
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='mihsab-'+ymd+'.ics';
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+ toast('تم تنزيل ملف التقويم (.ics) 📅');
+}
 function myDates(){
  const out=[];
- const add=(icon,name,date,amount)=>{if(date&&!isNaN(date))out.push({icon,name,date,amount})};
- db.commitments.forEach(x=>{if(!x.paid&&x.day)add('📌',x.title,nextMonthly(+x.day),x.amount)});
- db.debts.forEach(x=>{if(!x.paid&&x.day)add('💳',x.title,nextMonthly(+x.day),x.amount)});
- db.essentials.forEach(x=>{if(!x.paid&&x.day)add('🛒',x.title,nextMonthly(+x.day),x.amount)});
- db.violations.forEach(x=>{if(!x.paid&&x.date)add('🚗',x.title,new Date(x.date+'T00:00:00'),x.amount)});
- db.goals.forEach(x=>x.date&&add('🎯',x.title,new Date(x.date+'T00:00:00'),x.amount));
+ const add=(icon,name,date,amount,isBill=true)=>{if(date&&!isNaN(date))out.push({icon,name,date,amount,isBill})};
+ db.commitments.forEach(x=>{if(!x.paid&&x.day)add('📌',x.title,nextMonthly(+x.day),x.amount,true)});
+ db.debts.forEach(x=>{if(!x.paid&&x.day)add('💳',x.title,nextMonthly(+x.day),x.amount,true)});
+ db.essentials.forEach(x=>{if(!x.paid&&x.day)add('🛒',x.title,nextMonthly(+x.day),x.amount,true)});
+ db.violations.forEach(x=>{if(!x.paid&&x.date)add('🚗',x.title,new Date(x.date+'T00:00:00'),x.amount,true)});
+ db.goals.forEach(x=>x.date&&add('🎯',x.title,new Date(x.date+'T00:00:00'),x.amount,false));
  const upcoming=out.filter(x=>daysTo(x.date)>=0).sort((a,b)=>a.date-b.date);
  const overdue=out.filter(x=>daysTo(x.date)<0).sort((a,b)=>b.date-a.date);
  return {all:[...upcoming,...overdue],upcoming,overdue};
@@ -1335,6 +1502,65 @@ const CAT_LIMITS_KEY='mihsab-cat-limits-v1';
 let catLimits={};
 try{const cl=JSON.parse(localStorage.getItem(CAT_LIMITS_KEY));if(cl&&typeof cl==='object'&&!Array.isArray(cl))catLimits=cl}catch(e){}
 const saveCatLimits=()=>{try{localStorage.setItem(CAT_LIMITS_KEY,JSON.stringify(catLimits))}catch(e){}};
+const QUICK_KEY='mihsab-quick-v1';
+const DEFAULT_QUICK=[
+ {id:'q1',icon:'☕',title:'قهوة',amount:18,cat:'food'},
+ {id:'q2',icon:'⛽',title:'بنزين',amount:100,cat:'fuel'},
+ {id:'q3',icon:'🛒',title:'بقالة',amount:50,cat:'grocery'},
+ {id:'q4',icon:'🍔',title:'وجبة',amount:35,cat:'food'}
+];
+let quickPresets=DEFAULT_QUICK.map(x=>({...x}));
+try{
+ const qp=JSON.parse(localStorage.getItem(QUICK_KEY));
+ if(Array.isArray(qp)){
+  quickPresets=qp.filter(x=>x&&typeof x==='object'&&String(x.title||'').trim()&&+x.amount>0).slice(0,20).map(x=>({
+   id:String(x.id||Date.now().toString(36)+Math.random().toString(36).slice(2,5)),
+   icon:String(x.icon||'⚡').trim().slice(0,4)||'⚡',
+   title:String(x.title).trim().slice(0,40),
+   amount:Math.round((+x.amount)*100)/100,
+   cat:String(x.cat||'other')
+  }));
+ }
+}catch(e){}
+const saveQuickPresets=()=>{try{localStorage.setItem(QUICK_KEY,JSON.stringify(quickPresets))}catch(e){}};
+function renderQuickBar(){
+ const bar=document.getElementById('quickBar');if(!bar)return;
+ bar.innerHTML=quickPresets.map(q=>`<button type="button" class="quick-chip" onclick="runQuickPreset('${esc(q.id)}')"><span>${esc(q.icon)} ${esc(q.title)}</span><span class="q-amt">${fmt(q.amount)}</span></button>`).join('')+`<button type="button" class="quick-chip edit" id="quickEditBtn" onclick="openQuickModal()">+ تخصيص</button>`;
+}
+window.runQuickPreset=id=>{
+ const q=quickPresets.find(x=>x.id===id);if(!q)return;
+ const cat=CAT_MAP[q.cat]?q.cat:guessCategory(q.title);
+ db.transactions.push({
+  id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+  type:'expense',title:q.title,amount:q.amount,cat,
+  date:dateIso(new Date()),note:'صرف سريع ⚡'
+ });
+ save();renderAll();
+ if(checkCatLimitToast(cat))return;
+ toast('⚡ تم تسجيل '+q.icon+' '+q.title+' ('+fmt(q.amount)+')');
+};
+function renderDueBanner(mine){
+ const box=document.getElementById('dueBanner');if(!box)return;
+ const urgent=mine.all.filter(x=>x.isBill&&daysTo(x.date)<=3);
+ if(!urgent.length){box.innerHTML='';return}
+ const hasLate=urgent.some(x=>daysTo(x.date)<0);
+ const shown=urgent.slice(0,3);
+ box.innerHTML=`<div class="due-banner${hasLate?' late':''}" role="status">
+  <div class="due-head"><span>${hasLate?'🚨 تنبيه مواعيد متأخرة أو قريبة':'🔔 مواعيد مستحقة خلال 3 أيام'} (${urgent.length})</span></div>
+  <div class="due-list">${shown.map(x=>{
+   const d=daysTo(x.date);
+   const ymd=dateIso(x.date);
+   const desc=x.name+' — المبلغ: '+fmt(x.amount)+' (تذكير من تطبيق مِحساب)';
+   return `<div class="due-row">
+    <div class="due-row-main"><b>${x.icon} ${esc(x.name)}</b><span class="small">${fmt(x.amount)} • ${dateText(x.date)}</span></div>
+    <div class="due-row-side">
+     <span class="count${d<0?' late':''}">${countText(d)}</span>
+     <button type="button" class="due-ics-btn" data-ics-title="${esc(x.name)}" data-ics-date="${ymd}" data-ics-desc="${esc(desc)}" title="إضافة لتقويم الجوال">📅 تقويم</button>
+    </div>
+   </div>`;
+  }).join('')}</div>
+ </div>`;
+}
 function renderHome(){
  const SAUDI=getSaudiDates();
  const pinTotal=saudiPins.ids.length+(saudiPins.customDay?1:0);
@@ -1345,11 +1571,13 @@ function renderHome(){
  }
  mini(document.getElementById('saudiMini'),SAUDI,'');
  const mine=myDates();
+ renderDueBanner(mine);
+ renderQuickBar();
  const preview=mine.upcoming.length?mine.upcoming:mine.overdue;
  mini(document.getElementById('myMini'),preview,'لا مواعيد بعد. أضف التزامًا أو دينًا وسيظهر هنا.');
  document.getElementById('lateBadge').innerHTML=mine.overdue.length?`<span class="late-badge">${mine.overdue.length} متأخر</span>`:'';
- document.getElementById('saudiPanel').innerHTML='<div class="sq-head" style="margin-bottom:6px"><b>🇸🇦 مواعيد السعودية</b><button type="button" class="sq-pin-btn'+(pinTotal?' has':'')+'" onclick="openSaudiPinModal()">📌 تخصيص مصادر دخلي</button></div>'+SAUDI.map(x=>`<div class="row"><span class="row-main">${x.pinned?'📌 ':''}${x.icon} ${esc(x.name)} ${x.shifted?`<span class="badge">${x.shifted}</span>`:''}<br><span class="small">${x.rule} • ${dateText(x.date)}</span></span><span class="row-side"><span class="count">${countText(daysTo(x.date))}</span><button type="button" class="pin-row-btn${x.pinned?' on':''}" onclick="toggleSaudiPin('${x.id}')">${x.isCustom?'✕ إزالة':(x.pinned?'📌 مُثبّت':'تثبيت')}</button></span></div>`).join('')+'<div class="warn-box" style="margin-bottom:6px">📌 <b>قاعدة التعديل التلقائي:</b> إذا وافق أي موعد صرف يوم إجازة الجمعة يتقدّم يومًا تلقائيًا ليصبح <b>الخميس</b> (وإذا وافق السبت يُقدَّم للخميس للتقاعد والتأمينات وساند، أو يُؤجَّل للأحد لبقية الجهات).</div><p class="small">⚠️ الموعد المتوقع قد يتغير مع العطل والإجازات، وإعلان الجهة الرسمي هو المرجع.</p>';
- document.getElementById('myPanel').innerHTML='<b>📅 مواعيدي</b>'+(mine.all.length?mine.all.map(x=>`<div class="row"><span class="row-main">${x.icon} ${esc(x.name)} ${daysTo(x.date)<0?'<span class="late-badge">متأخر</span>':''}<br><span class="small">${dateText(x.date)}</span></span><span class="row-side"><span class="amount">${fmt(x.amount)}</span><span class="count${daysTo(x.date)<0?' late':''}">${countText(daysTo(x.date))}</span></span></div>`).join(''):'<div class="empty">لا مواعيد مسجلة بعد</div>');
+ document.getElementById('saudiPanel').innerHTML='<div class="sq-head" style="margin-bottom:6px"><b>🇸🇦 مواعيد السعودية</b><button type="button" class="sq-pin-btn'+(pinTotal?' has':'')+'" onclick="openSaudiPinModal()">📌 تخصيص مصادر دخلي</button></div>'+SAUDI.map(x=>{const ymd=dateIso(x.date);return `<div class="row"><span class="row-main">${x.pinned?'📌 ':''}${x.icon} ${esc(x.name)} ${x.shifted?`<span class="badge">${x.shifted}</span>`:''}<br><span class="small">${x.rule} • ${dateText(x.date)}</span></span><span class="row-side"><span class="count">${countText(daysTo(x.date))}</span><div class="row-btns"><button type="button" class="ics-mini-btn" data-ics-title="${esc(x.name)}" data-ics-date="${ymd}" data-ics-desc="${esc(x.rule)}" title="إضافة للتقويم" aria-label="إضافة ${esc(x.name)} للتقويم">📅</button><button type="button" class="pin-row-btn${x.pinned?' on':''}" onclick="toggleSaudiPin('${x.id}')">${x.isCustom?'✕ إزالة':(x.pinned?'📌 مُثبّت':'تثبيت')}</button></div></span></div>`}).join('')+'<div class="warn-box" style="margin-bottom:6px">📌 <b>قاعدة التعديل التلقائي:</b> إذا وافق أي موعد صرف يوم إجازة الجمعة يتقدّم يومًا تلقائيًا ليصبح <b>الخميس</b> (وإذا وافق السبت يُقدَّم للخميس للتقاعد والتأمينات وساند، أو يُؤجَّل للأحد لبقية الجهات).</div><p class="small">⚠️ الموعد المتوقع قد يتغير مع العطل والإجازات، وإعلان الجهة الرسمي هو المرجع.</p>';
+ document.getElementById('myPanel').innerHTML='<b>📅 مواعيدي</b>'+(mine.all.length?mine.all.map(x=>{const ymd=dateIso(x.date);const desc=x.name+' — المبلغ: '+fmt(x.amount);return `<div class="row"><span class="row-main">${x.icon} ${esc(x.name)} ${daysTo(x.date)<0?'<span class="late-badge">متأخر</span>':''}<br><span class="small">${dateText(x.date)}</span></span><span class="row-side"><span class="amount">${fmt(x.amount)}</span><div class="row-btns"><button type="button" class="ics-mini-btn" data-ics-title="${esc(x.name)}" data-ics-date="${ymd}" data-ics-desc="${esc(desc)}" title="إضافة للتقويم" aria-label="إضافة ${esc(x.name)} للتقويم">📅</button><span class="count${daysTo(x.date)<0?' late':''}">${countText(daysTo(x.date))}</span></div></span></div>`}).join(''):'<div class="empty">لا مواعيد مسجلة بعد</div>');
  const inc=sum(db.transactions.filter(x=>x.type==='income'));
  const exp=sum(db.transactions.filter(x=>x.type==='expense'));
  const unpaidCommitEss=sum(db.commitments.filter(x=>!x.paid))+sum(db.essentials.filter(x=>!x.paid));
@@ -1578,7 +1806,8 @@ const SECTIONS={
  debts:{title:'💳 الديون',add:'+ إضافة دين',cat:true,day:true,priority:true,paid:true},
  essentials:{title:'🛒 المستلزمات الشهرية',add:'+ إضافة مستلزم',cat:true,day:true,paid:true},
  goals:{title:'🎯 أهداف الادخار',add:'+ إضافة هدف',date:true,priority:true,saved:true,amountLabel:'مبلغ الهدف (ريال)'},
- violations:{title:'🚗 المخالفات',add:'+ إضافة مخالفة',cat:true,date:true,priority:true,paid:true}
+ violations:{title:'🚗 المخالفات',add:'+ إضافة مخالفة',cat:true,date:true,priority:true,paid:true},
+ receivables:{title:'🤝 القطّة / لي عند الناس',add:'+ إضافة مستحق',date:true,paid:true}
 };
 const sorted=list=>[...list].sort((a,b)=>(a.paid?1:0)-(b.paid?1:0)||(a.priority||999)-(b.priority||999));
 let txSearchQuery='';
@@ -1661,18 +1890,20 @@ function renderSection(key){
    <button type="button" class="${activeCat==='all'?'active':''}" onclick="setSecCatFilter('${key}','all')">كل الفئات</button>
    ${usedIds.map(id=>CAT_MAP[id]).filter(Boolean).map(c=>`<button type="button" class="${activeCat===c.id?'active':''}" onclick="setSecCatFilter('${key}','${c.id}')">${c.icon} ${c.name}</button>`).join('')}
   </div>`:'';
-  const unpaidLbl=key==='essentials'?'المتبقي لم يُؤخذ':'المتبقي غير المسدد';
-  const paidLbl=key==='essentials'?'تم أخذه':'المسدد';
+  const unpaidLbl=key==='essentials'?'المتبقي لم يُؤخذ':(key==='receivables'?'باقي لك عند الناس':'المتبقي غير المسدد');
+  const paidLbl=key==='essentials'?'تم أخذه':(key==='receivables'?'تم استلامه':'المسدد');
   header=`<p class="small">${unpaidLbl}: <b>${fmt(unpaid)}</b>${paid?' • '+paidLbl+': <b>'+fmt(paid)+'</b>':''}</p>${secChips}`;
   if(cfg.cat&&activeCat!=='all')list=list.filter(x=>getTxCat(x,key).id===activeCat);
  }else if(key==='goals'){
   header=`<p class="small">إجمالي الأهداف: <b>${fmt(sum(db.goals))}</b> • المدخر: <b>${fmt(sum(db.goals,x=>+x.saved||0))}</b></p>`;
  }
- const addBar=['essentials','commitments','debts'].includes(key)
-  ?`<div class="tx-add-row"><button class="add" type="button" onclick="openForm('${key}')">${cfg.add}</button><button class="sms-quick-btn" type="button" onclick="openBulkModal('${key}')">📋 لصق قائمة</button></div>`
-  :`<button class="add" type="button" onclick="openForm('${key}')">${cfg.add}</button>`;
- const doneBadge=key==='essentials'?'تم الأخذ ✓':'تم السداد ✓';
- const doneBtn=key==='essentials'?'✓ تم الأخذ':'✓ تم السداد';
+ const addBar=key==='receivables'
+  ?`<div class="tx-add-row"><button class="add" type="button" onclick="openForm('receivables')">${cfg.add}</button><button class="sms-quick-btn" type="button" onclick="openQattaModal()">🧮 تقسيم قطّة</button></div>`
+  :(['essentials','commitments','debts'].includes(key)
+   ?`<div class="tx-add-row"><button class="add" type="button" onclick="openForm('${key}')">${cfg.add}</button><button class="sms-quick-btn" type="button" onclick="openBulkModal('${key}')">📋 لصق قائمة</button></div>`
+   :`<button class="add" type="button" onclick="openForm('${key}')">${cfg.add}</button>`);
+ const doneBadge=key==='essentials'?'تم الأخذ ✓':(key==='receivables'?'تم الاستلام ✓':'تم السداد ✓');
+ const doneBtn=key==='essentials'?'✓ تم الأخذ':(key==='receivables'?'✓ تم الاستلام':'✓ تم السداد');
  el.innerHTML=`<h2>${cfg.title}</h2>${header}${addBar}`+
  (list.length?list.map(x=>{
   const catObj=cfg.cat?getTxCat(x,key):null;
@@ -1749,12 +1980,12 @@ window.togglePaid=(key,id)=>{
  const x=db[key].find(i=>i.id===id);if(!x)return;
  x.paid=!x.paid;
  delete x.archived;
- if(x.paid)x.paidDate=new Date().toISOString().slice(0,10);
+ if(x.paid)x.paidDate=dateIso(new Date());
  else delete x.paidDate;
  save();renderAll();
- if(x.paid&&checkCatLimitToast(getTxCat(x,key).id))return;
- const okMsg=key==='essentials'?'تم التأكيد: تم الأخذ ✓':'تم تعليمه كمسدد ✓';
- const undoMsg=key==='essentials'?'تم التراجع':'تم التراجع عن السداد';
+ if(x.paid&&SPEND_SECS.includes(key)&&checkCatLimitToast(getTxCat(x,key).id))return;
+ const okMsg=key==='essentials'?'تم التأكيد: تم الأخذ ✓':(key==='receivables'?'تم التأكيد: تم الاستلام ✓':'تم تعليمه كمسدد ✓');
+ const undoMsg=key==='essentials'?'تم التراجع':(key==='receivables'?'تم التراجع عن الاستلام':'تم التراجع عن السداد');
  toast(x.paid?okMsg:undoMsg);
 };
 window.openDeposit=id=>{
@@ -1821,15 +2052,15 @@ document.getElementById('form').addEventListener('submit',e=>{
  if(key==='transactions'&&item.type==='expense'&&checkCatLimitToast(item.cat))return;
  toast('تم الحفظ ✅');
 });
-const MORE_TABS={debts:'الديون',essentials:'المستلزمات',violations:'المخالفات'};
+const MORE_TABS={debts:'الديون',essentials:'المستلزمات',violations:'المخالفات',receivables:'القطّة'};
 const moreBackdrop=document.getElementById('moreBackdrop');
 const moreBtn=document.getElementById('tabbtn-more');
 const moreLabel=document.getElementById('moreBtnLabel');
 function updateMoreCounts(){
- ['debts','essentials','violations'].forEach(k=>{
+ ['debts','essentials','violations','receivables'].forEach(k=>{
   const el=document.getElementById('moreCount-'+k);if(!el)return;
   const openCount=(db[k]||[]).filter(x=>!x.paid).length;
-  el.textContent=openCount?(openCount+' غير مسدد'):'فارغ';
+  el.textContent=openCount?(openCount+(k==='receivables'?' مستحق':' غير مسدد')):'فارغ';
  });
 }
 function closeMore(){
@@ -1876,13 +2107,13 @@ document.querySelectorAll('.expand').forEach(b=>b.onclick=()=>{
 });
 document.getElementById('resetBtn').onclick=async()=>{
  if(await askConfirm('تصفير كل البيانات؟ سيُحذف كل ما سجلته في هذا الجهاز ولا يمكن التراجع.','تصفير البيانات')){
-  db=empty();save();notes=[];saveNotes();historyList=[];saveHistory();catLimits={};saveCatLimits();saudiPins={ids:[],customDay:null};saveSaudiPins();
+  db=empty();save();notes=[];saveNotes();historyList=[];saveHistory();catLimits={};saveCatLimits();saudiPins={ids:[],customDay:null};saveSaudiPins();quickPresets=DEFAULT_QUICK.map(x=>({...x}));saveQuickPresets();
   try{localStorage.removeItem(BUDGET_KEY)}catch(e){}
   const bs=document.getElementById('budgetSalary');if(bs)bs.value='';
   renderNotes();renderAll();toast('تم تصفير كل البيانات ✅');
  }};
 document.getElementById('exportBtn').onclick=()=>{
- const payload={app:'mihsab',version:3,exportedAt:new Date().toISOString(),data:db,notes:notes,history:historyList,catLimits:catLimits,saudiPins:saudiPins};
+ const payload={app:'mihsab',version:4,exportedAt:new Date().toISOString(),data:db,notes:notes,history:historyList,catLimits:catLimits,saudiPins:saudiPins,quickPresets:quickPresets};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
  a.download='mihsab-backup-'+new Date().toISOString().slice(0,10)+'.json';
@@ -1894,6 +2125,7 @@ function sanitizeImported(raw){
  if(!src||typeof src!=='object')throw new Error('bad');
  const out=empty();
  for(const k of Object.keys(out)){
+  if(k==='receivables'&&!Array.isArray(src[k])){out[k]=[];continue}
   if(!Array.isArray(src[k]))throw new Error('bad');
   out[k]=src[k].map(x=>{
    if(!x||typeof x!=='object')throw new Error('bad');
@@ -1964,10 +2196,21 @@ function sanitizeSaudiPins(raw){
  const cd=+sp.customDay;
  return {ids,customDay:Number.isInteger(cd)&&cd>=1&&cd<=31?cd:null};
 }
+function sanitizeQuickPresets(raw){
+ if(!raw||typeof raw!=='object'||!('quickPresets' in raw))return null;
+ if(!Array.isArray(raw.quickPresets))return null;
+ return raw.quickPresets.filter(x=>x&&typeof x==='object'&&String(x.title||'').trim()&&+x.amount>0&&+x.amount<=MAX_AMOUNT).slice(0,20).map(x=>({
+  id:String(x.id||Date.now().toString(36)+Math.random().toString(36).slice(2,5)),
+  icon:String(x.icon||'⚡').trim().slice(0,4)||'⚡',
+  title:String(x.title).trim().slice(0,40),
+  amount:Math.round((+x.amount)*100)/100,
+  cat:CAT_MAP[x.cat]?x.cat:'other'
+ }));
+}
 document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
 document.getElementById('importFile').addEventListener('change',async e=>{
  const file=e.target.files[0];e.target.value='';if(!file)return;
- let imported,importedNotes,importedHistory,importedLimits,importedPins;
+ let imported,importedNotes,importedHistory,importedLimits,importedPins,importedQuick;
  try{
   const parsed=JSON.parse(await file.text());
   imported=sanitizeImported(parsed);
@@ -1975,6 +2218,7 @@ document.getElementById('importFile').addEventListener('change',async e=>{
   importedHistory=sanitizeHistory(parsed);
   importedLimits=sanitizeCatLimits(parsed);
   importedPins=sanitizeSaudiPins(parsed);
+  importedQuick=sanitizeQuickPresets(parsed);
  }catch(err){toast('الملف غير صالح، لم تُستبدل بياناتك');return}
  const count=Object.values(imported).reduce((s,a)=>s+a.length,0);
  const notesText=importedNotes===null?'الملف قديم ولا يحتوي ملاحظات، فستبقى ملاحظاتك الحالية كما هي.':'وسيتم استبدال ملاحظاتك بملاحظات الملف ('+importedNotes.length+' ملاحظة).';
@@ -1984,6 +2228,7 @@ document.getElementById('importFile').addEventListener('change',async e=>{
   if(importedHistory!==null){historyList=importedHistory;saveHistory()}
   if(importedLimits!==null){catLimits=importedLimits;saveCatLimits()}
   if(importedPins!==null){saudiPins=importedPins;saveSaudiPins()}
+  if(importedQuick!==null){quickPresets=importedQuick;saveQuickPresets()}
   renderAll();toast('تم استيراد النسخة الاحتياطية ✅');
  }
 });
@@ -2483,13 +2728,62 @@ function syncRolloverVisibility(){
   mRolloverLbl.innerHTML='ترحيل المتبقي ('+fmt(snap.left)+') كرصيد افتتاحي<small>يضيف الصافي المتبقي كدخل افتتاحي في الشهر الجديد.</small>';
  }
 }
+function shortNum(n){
+ const v=Math.abs(+n||0);
+ if(v>=1000000)return (v/1000000).toFixed(1).replace(/\.0$/,'')+'M';
+ if(v>=1000)return (v/1000).toFixed(1).replace(/\.0$/,'')+'k';
+ return String(Math.round(v));
+}
+function renderMonthTrendSvg(){
+ const cur=getCurrentMonthSnap();
+ const histSlice=historyList.slice(0,5).reverse().map(h=>({
+  lbl:String(h.label||'').split(/\s+/)[0].slice(0,8)||'شهر',
+  inc:+h.inc||0,spent:+h.spent||0,cur:false
+ }));
+ const series=[...histSlice];
+ if(cur.inc>0||cur.spent>0){
+  series.push({lbl:'الحالي',inc:cur.inc,spent:cur.spent,cur:true});
+ }
+ if(!series.length)return '';
+ const maxV=Math.max(100,...series.flatMap(s=>[s.inc,s.spent]));
+ const W=360,H=132,padT=20,padB=26,chartH=H-padT-padB;
+ const step=W/series.length;
+ const barW=Math.min(18,Math.max(9,Math.floor(step*0.26)));
+ const gap=4;
+ const bars=series.map((s,i)=>{
+  const cx=step*i+step/2;
+  const hInc=Math.max(s.inc>0?3:0,(s.inc/maxV)*chartH);
+  const hSp=Math.max(s.spent>0?3:0,(s.spent/maxV)*chartH);
+  const yInc=padT+chartH-hInc;
+  const ySp=padT+chartH-hSp;
+  const xInc=cx-barW-gap/2;
+  const xSp=cx+gap/2;
+  return `<g>
+   <rect x="${xInc.toFixed(1)}" y="${yInc.toFixed(1)}" width="${barW}" height="${hInc.toFixed(1)}" rx="3" fill="#059669"/>
+   <rect x="${xSp.toFixed(1)}" y="${ySp.toFixed(1)}" width="${barW}" height="${hSp.toFixed(1)}" rx="3" fill="#e11d48"/>
+   ${s.inc>0?`<text x="${(xInc+barW/2).toFixed(1)}" y="${(yInc-4).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="currentColor" opacity=".82">${shortNum(s.inc)}</text>`:''}
+   ${s.spent>0?`<text x="${(xSp+barW/2).toFixed(1)}" y="${(ySp-4).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="currentColor" opacity=".82">${shortNum(s.spent)}</text>`:''}
+   <text x="${cx.toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="10" font-weight="${s.cur?'900':'700'}" fill="currentColor" opacity="${s.cur?'1':'.78'}">${esc(s.lbl)}</text>
+  </g>`;
+ }).join('');
+ return `<div class="trend-box">
+  <div class="trend-head">
+   <b>📈 تطور الدخل والصرف (آخر ${series.length} ${series.length===1?'شهر':(series.length===2?'شهرين':'أشهر')})</b>
+   <span class="trend-legend"><span><i class="trend-dot" style="background:#059669"></i>الدخل</span><span><i class="trend-dot" style="background:#e11d48"></i>الصرف</span></span>
+  </div>
+  <svg class="trend-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="رسم بياني لتطور الدخل والصرف">
+   <line x1="6" y1="${padT+chartH}" x2="${W-6}" y2="${padT+chartH}" stroke="currentColor" opacity=".18" stroke-width="1"/>
+   ${bars}
+  </svg>
+ </div>`;
+}
 function renderMonthArchive(){
  monthArchiveTab.textContent='🗓️ الأرشيف'+(historyList.length?' ('+historyList.length+')':'');
  if(!historyList.length){
   monthArchiveList.innerHTML='<div class="empty">لا توجد شهور مؤرشفة بعد. عند بدء شهر جديد سيُحفظ ملخص الشهر المنتهي هنا للمقارنة.</div>';
   return;
  }
- monthArchiveList.innerHTML=historyList.map(h=>`
+ monthArchiveList.innerHTML=renderMonthTrendSvg()+historyList.map(h=>`
   <div class="hist-card">
    <div class="hist-top">
     <b>🗓️ ${esc(h.label)}</b>
@@ -2745,7 +3039,7 @@ document.addEventListener('keydown',e=>{
 lockNowBtn.onclick=()=>{try{sessionStorage.removeItem(PIN_SS)}catch(e){}showPinLock()};
 document.getElementById('pinForgotBtn').onclick=async()=>{
  if(await askConfirm('لأن مِحساب محلي 100% بدون خادم، لا يمكن استعادة الرمز السري عند نسيانه إلا بإزالة القفل وتصفير البيانات المحفوظة على هذا الجهاز. هل تريد المتابعة؟','نسيت الرمز السري؟')){
-  db=empty();save();notes=[];saveNotes();historyList=[];saveHistory();catLimits={};saveCatLimits();
+  db=empty();save();notes=[];saveNotes();historyList=[];saveHistory();catLimits={};saveCatLimits();saudiPins={ids:[],customDay:null};saveSaudiPins();quickPresets=DEFAULT_QUICK.map(x=>({...x}));saveQuickPresets();
   setSavedPinHash('');hidePinLock();syncPinUi();renderNotes();renderAll();
   toast('تمت إزالة القفل وتصفير البيانات');
  }
@@ -2829,15 +3123,145 @@ document.getElementById('saudiPinSave').onclick=()=>{
  const cnt=ids.length+(customDay?1:0);
  toast(cnt?'تم تثبيت '+cnt+' في أول مواعيد السعودية 📌':'تم إلغاء كل التثبيتات');
 };
+/* 📅 أزرار إضافة المواعيد لتقويم الجوال (.ics) */
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-ics-date]');if(!btn)return;
+ downloadIcs(btn.dataset.icsTitle||'موعد مِحساب',btn.dataset.icsDate,btn.dataset.icsDesc||'');
+});
+/* ⚡ نافذة تخصيص أزرار الصرف السريع */
+const quickDlg=document.getElementById('quickDlg');
+const quickDlgList=document.getElementById('quickDlgList');
+const qTitleEl=document.getElementById('q-title');
+const qCatEl=document.getElementById('q-cat');
+function renderQuickDlgList(){
+ quickDlgList.innerHTML=quickPresets.length
+  ?quickPresets.map(q=>{
+    const c=CAT_MAP[q.cat]||CAT_MAP.other;
+    return `<div class="q-row"><div class="q-row-main"><b>${esc(q.icon)} ${esc(q.title)} — ${fmt(q.amount)}</b><small>${c.icon} ${c.name}</small></div><button type="button" class="q-del" data-q-del="${esc(q.id)}" aria-label="حذف">✕</button></div>`;
+   }).join('')
+  :'<div class="empty" style="padding:12px">لا توجد أزرار صرف سريع بعد. أضف أول زر من الأسفل.</div>';
+}
+window.openQuickModal=()=>{
+ renderQuickDlgList();
+ if(!quickDlg.open)quickDlg.showModal();
+ setTimeout(()=>qTitleEl.focus(),50);
+};
+document.getElementById('quickDlgClose').onclick=()=>quickDlg.close();
+quickDlg.addEventListener('click',e=>{if(e.target===quickDlg)quickDlg.close()});
+quickDlgList.addEventListener('click',e=>{
+ const rm=e.target.closest('[data-q-del]');if(!rm)return;
+ quickPresets=quickPresets.filter(x=>x.id!==rm.dataset.qDel);
+ saveQuickPresets();renderQuickDlgList();renderQuickBar();
+ toast('تم حذف الزر السريع');
+});
+qTitleEl.addEventListener('input',()=>{
+ const g=guessCategory(qTitleEl.value);
+ if(g&&qCatEl.querySelector(`option[value="${g}"]`))qCatEl.value=g;
+});
+document.getElementById('quickAddForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const icon=(document.getElementById('q-icon').value.trim()||'⚡').slice(0,4);
+ const title=qTitleEl.value.trim().slice(0,40);
+ const amount=+document.getElementById('q-amount').value;
+ const cat=CAT_MAP[qCatEl.value]?qCatEl.value:'other';
+ if(!title){toast('اكتب اسم المصروف');qTitleEl.focus();return}
+ if(!isFinite(amount)||amount<=0||amount>MAX_AMOUNT){toast('أدخل مبلغًا صحيحًا أكبر من صفر');document.getElementById('q-amount').focus();return}
+ if(quickPresets.length>=20){toast('الحد الأقصى 20 زرًا سريعًا');return}
+ quickPresets.push({id:'q'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),icon,title,amount:Math.round(amount*100)/100,cat});
+ saveQuickPresets();renderQuickDlgList();renderQuickBar();
+ qTitleEl.value='';document.getElementById('q-amount').value='';
+ toast('تمت إضافة الزر السريع ⚡');
+});
+/* 🤝 حاسبة تقسيم القطّة وإضافتها إلى «لي عند الناس» */
+const qattaDlg=document.getElementById('qattaDlg');
+const qtTitleEl=document.getElementById('qt-title');
+const qtTotalEl=document.getElementById('qt-total');
+const qtCountEl=document.getElementById('qt-count');
+const qtSelfEl=document.getElementById('qt-self');
+const qtNamesEl=document.getElementById('qt-names');
+const qattaPrevEl=document.getElementById('qattaPrev');
+function calcQattaShares(total,count,includeSelf,namesRaw){
+ const t=+total,c=Math.floor(+count);
+ if(!isFinite(t)||t<=0||t>MAX_AMOUNT||!Number.isInteger(c)||c<2||c>50)return null;
+ const share=Math.round((t/c)*100)/100;
+ const othersCount=includeSelf?Math.max(1,c-1):c;
+ const parsedNames=String(namesRaw||'').split(/[\n,،]+/).map(s=>s.trim()).filter(Boolean);
+ const shares=[];
+ for(let i=0;i<othersCount;i++){
+  shares.push({person:parsedNames[i]||('شخص '+(i+1)),amount:share});
+ }
+ return {share,othersCount,owedTotal:Math.round(share*othersCount*100)/100,shares};
+}
+function renderQattaPreview(){
+ const res=calcQattaShares(qtTotalEl.value,qtCountEl.value,qtSelfEl.checked,qtNamesEl.value);
+ if(!res){
+  qattaPrevEl.innerHTML='أدخل إجمالي الفاتورة وعدد الأشخاص (2 فأكثر) لعرض نصيب كل شخص فورًا.';
+  return;
+ }
+ qattaPrevEl.innerHTML=`نصيب الشخص الواحد: <b>${fmt(res.share)}</b><br>سيُضاف <b>${res.othersCount}</b> ${res.othersCount===1?'مستحق':'مستحقات'} بإجمالي <b>${fmt(res.owedTotal)}</b> لك عند الناس: ${res.shares.map(s=>esc(s.person)).join('، ')}`;
+}
+window.openQattaModal=()=>{
+ qtTitleEl.value='';qtTotalEl.value='';qtCountEl.value='3';qtSelfEl.checked=true;qtNamesEl.value='';
+ renderQattaPreview();
+ if(!qattaDlg.open)qattaDlg.showModal();
+ setTimeout(()=>qtTitleEl.focus(),50);
+};
+document.getElementById('qattaClose').onclick=()=>qattaDlg.close();
+qattaDlg.addEventListener('click',e=>{if(e.target===qattaDlg)qattaDlg.close()});
+[qtTotalEl,qtCountEl,qtSelfEl,qtNamesEl].forEach(el=>el.addEventListener('input',renderQattaPreview));
+qtSelfEl.addEventListener('change',renderQattaPreview);
+document.getElementById('qattaForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const title=qtTitleEl.value.trim();
+ if(!title){toast('اكتب اسم الطلعة أو الفاتورة');qtTitleEl.focus();return}
+ const res=calcQattaShares(qtTotalEl.value,qtCountEl.value,qtSelfEl.checked,qtNamesEl.value);
+ if(!res){toast('تأكد من إدخال مبلغ صحيح وعدد أشخاص بين 2 و50');return}
+ const todayStr=dateIso(new Date());
+ const now=Date.now();
+ res.shares.forEach((s,i)=>{
+  db.receivables.push({
+   id:'rc'+now.toString(36)+i.toString(36)+Math.random().toString(36).slice(2,5),
+   title:(s.person+' — '+title).slice(0,120),
+   amount:s.amount,
+   date:todayStr,
+   note:'قطّة (إجمالي الفاتورة '+fmt(+qtTotalEl.value)+')'
+  });
+ });
+ save();renderAll();qattaDlg.close();
+ toast('تمت إضافة '+res.othersCount+' مستحقات في القطّة 🤝');
+});
+/* 📤 مشاركة التطبيق */
+const shareAppBtn=document.getElementById('shareAppBtn');
+if(shareAppBtn){
+ shareAppBtn.onclick=async()=>{
+  const shareUrl='https://kingshortstudio-ops.github.io/mihsab/';
+  const shareData={
+   title:'مِحساب | نظّم راتبك ومصاريفك بخصوصية تامة',
+   text:'جرّب تطبيق مِحساب المجاني لتنظيم الراتب والمصاريف ومواعيد السعودية — محلي 100% على جهازك بدون حساب:',
+   url:shareUrl
+  };
+  if(navigator.share){
+   try{await navigator.share(shareData);return}catch(e){if(e&&e.name==='AbortError')return}
+  }
+  try{
+   await navigator.clipboard.writeText(shareData.text+' '+shareUrl);
+   toast('تم نسخ رابط تطبيق مِحساب للمشاركة 📤');
+  }catch(e){
+   window.open('https://wa.me/?text='+encodeURIComponent(shareData.text+' '+shareUrl),'_blank','noopener');
+  }
+ };
+}
 /* التحديثات المهمة: غيّر رقم version فقط عند كل تحديث مهم لتظهر النافذة مرة واحدة للمستخدم */
 const APP_UPDATE={
- version:'2.9',
- title:'✨ جديد مِحساب',
- subtitle:'البحث الفوري في الحركات + التقرير الشهري PDF/واتساب + قفل الرمز السري!',
+ version:'3.0',
+ title:'🚀 مِحساب 3.0 وصل!',
+ subtitle:'5 ترقيات ذكية تجعل إدارة فلوسك أسرع وأوضح من أي وقت:',
  items:[
-  {icon:'🔍',title:'بحث فوري + مجموع نتائج البحث',desc:'في تبويب «الحركات» ابحث باسم أي متجر أو فئة (مثل: بنده، ستاربكس) ليظهر لك عدد الحركات وإجمالي ما صرفته عليها فورًا.'},
-  {icon:'📄',title:'تقرير شهري جاهز (PDF أو واتساب)',desc:'من بطاقة «وين تروح فلوسك؟» أو بطاقة الخصوصية اعرض ملخص شهرك الكامل وانسخه أو شاركه عبر واتساب أو احفظه كملف PDF.'},
-  {icon:'🔐',title:'قفل التطبيق برمز سري (PIN)',desc:'احمِ خصوصية أرقامك برمز سري من 4 أرقام يُحفظ مشفّرًا على جهازك فقط من بطاقة «🔒 خصوصيتك».'}
+  {icon:'⚡',title:'أزرار الصرف السريع بضغطة واحدة',desc:'سجّل قهوتك أو بنزينك أو بقالتك بلمسة واحدة من الشاشة الرئيسية مع إمكانية تخصيص أزرارك الخاصة.'},
+  {icon:'🤝',title:'قسم «القطّة / لي عند الناس» وحاسبة التقسيم',desc:'قسّم فاتورة المطعم أو الاستراحة في ثوانٍ وتابع من حوّل لك من قائمة «المزيد».'},
+  {icon:'🔔',title:'تنبيه المواعيد القريبة + إضافة لتقويم الجوال',desc:'تنبيه تلقائي قبل الاستحقاق بـ 3 أيام مع زر 📅 لحفظ أي موعد أو راتب في تقويم الآيفون والأندرويد.'},
+  {icon:'📈',title:'رسم بياني لتطور آخر 6 أشهر',desc:'في «🔄 شهر جديد ← الأرشيف» شاهد مقارنة مرئية بين دخلك وصرفك عبر الشهور.'},
+  {icon:'📌',title:'تثبيت مصادر دخلك ومشاركة التطبيق',desc:'ثبّت راتبك أو ساند أو الضمان في أول بطاقة المواعيد، وشارك التطبيق ببطاقة معاينة احترافية.'}
  ]
 };
 const SEEN_UPDATE_KEY='mihsab-seen-update';
