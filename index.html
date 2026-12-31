@@ -539,6 +539,10 @@ html[data-theme="dark"] .wel-hero h2{color:var(--text)}
 .wel-hero p{margin:2px 0 0;font-size:.78rem;color:var(--muted)}
 .wel-actions{display:flex;flex-direction:column;gap:7px;margin-top:12px}
 .wel-sec-btn{width:100%;min-height:42px;border:1px solid var(--brand);border-radius:12px;background:var(--surface2);color:var(--brand);font-weight:800;font-size:.86rem;cursor:pointer}
+.debt-quick-row{display:flex;gap:6px;margin:8px 0 4px}
+.debt-quick-row button{flex:1;min-height:36px;border:1px solid var(--border);border-radius:9px;background:var(--surface2);color:var(--brand);font-size:.76rem;font-weight:800;padding:4px 6px}
+.debt-quick-row button:hover{border-color:var(--brand)}
+.hijri-sm{color:var(--muted);font-size:.75rem;font-weight:600}
 @media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -552,7 +556,7 @@ html[data-theme="dark"] .wel-hero h2{color:var(--text)}
      <h1>مِحساب</h1>
      <span class="local-pill">محلي 🔒</span>
     </div>
-    <p>إدارة مصاريفك وأهدافك بخصوصية</p>
+    <p id="headerSub">إدارة مصاريفك وأهدافك بخصوصية</p>
    </div>
   </div>
   <div class="header-actions">
@@ -572,7 +576,7 @@ html[data-theme="dark"] .wel-hero h2{color:var(--text)}
  <button id="installBtn" class="install" type="button">📲 ثبّت التطبيق على جهازك</button>
  <button id="installClose" class="install-close" type="button" aria-label="إغلاق شريط التثبيت">✕</button>
 </div>
-<div id="installHelp" class="install-help"><span>للتثبيت من المتصفح: افتح قائمة ⋮ ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</span><button id="installHelpClose" type="button" aria-label="إغلاق تنبيه التثبيت">✕</button></div>
+<div id="installHelp" class="install-help"><span id="installHelpTxt">للتثبيت من المتصفح: افتح قائمة ⋮ ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</span><button id="installHelpClose" type="button" aria-label="إغلاق تنبيه التثبيت">✕</button></div>
 
 <section id="tab-home" class="section active" role="tabpanel" aria-labelledby="tabbtn-home">
  <article id="walletCard" class="wallet-card" aria-label="كم باقي معي فلوس"></article>
@@ -746,6 +750,20 @@ html[data-theme="dark"] .wel-hero h2{color:var(--text)}
 <p class="small" id="depositInfo"></p>
 <label for="d-amount">مبلغ الإيداع (ريال)</label><input id="d-amount" type="number" min="0.01" max="10000000" step="0.01" required>
 <div class="form-actions"><button type="button" class="cancel" id="depositCancel">إلغاء</button><button class="save" type="submit">إيداع</button></div>
+</form></dialog>
+
+<dialog id="debtPayDlg" aria-labelledby="debtPayTitle"><form id="debtPayForm" method="dialog" novalidate>
+<h3 id="debtPayTitle">💳 تسجيل دفعة من الدين</h3>
+<input type="hidden" id="dp-id">
+<p class="small" id="debtPayInfo"></p>
+<div class="debt-quick-row">
+ <button type="button" data-dp-pct="0.25">ربع (25%)</button>
+ <button type="button" data-dp-pct="0.5">نصف (50%)</button>
+ <button type="button" data-dp-pct="1">كامل المتبقي</button>
+</div>
+<label for="dp-amount">مبلغ الدفعة (ريال)</label><input id="dp-amount" type="number" min="0.01" max="10000000" step="0.01" inputmode="decimal" required>
+<p class="small" style="margin:6px 0 0">تُخصم الدفعة من رصيدك تلقائيًا ويتحدّث المتبقي من الدين فورًا.</p>
+<div class="form-actions"><button type="button" class="cancel" id="debtPayCancel">إلغاء</button><button class="save" type="submit">تسجيل الدفعة ✅</button></div>
 </form></dialog>
 
 <dialog id="confirmDlg" aria-labelledby="confirmTitle">
@@ -1264,6 +1282,14 @@ function dayWord(n){
 }
 const countText=dayWord;
 const dateText=d=>d.toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'long',year:'numeric'});
+function hijriText(d){
+ try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(d)}
+ catch(e){return ''}
+}
+function hijriShort(d){
+ try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long'}).format(d)}
+ catch(e){return ''}
+}
 function nextMonthly(day){const t=today();const dim=(y,m)=>new Date(y,m+1,0).getDate();let d=new Date(t.getFullYear(),t.getMonth(),Math.min(day,dim(t.getFullYear(),t.getMonth())));if(d<t){const m=t.getMonth()+1;d=new Date(t.getFullYear(),m,Math.min(day,dim(t.getFullYear(),m)))}return d}
 function nextSaudiPayout(day,satShift='sun',fromDate=null){
  const t=fromDate?new Date(fromDate.getFullYear(),fromDate.getMonth(),fromDate.getDate()):today();
@@ -1419,7 +1445,7 @@ function myDates(){
  return {all:[...upcoming,...overdue],upcoming,overdue};
 }
 function mini(el,list,emptyText){
- el.innerHTML=list.length?list.slice(0,2).map(x=>`<div class="mini${x.pinned?' pinned':''}"><b>${x.pinned?'📌 ':''}${x.icon} ${esc(x.name)}</b>${dateText(x.date)} <span class="count${daysTo(x.date)<0?' late':''}">${countText(daysTo(x.date))}</span></div>`).join(''):`<div class="mini">${emptyText}</div>`;
+ el.innerHTML=list.length?list.slice(0,2).map(x=>{const hs=hijriShort(x.date);return `<div class="mini${x.pinned?' pinned':''}"><b>${x.pinned?'📌 ':''}${x.icon} ${esc(x.name)}</b>${dateText(x.date)}${hs?` <span class="hijri-sm">• ${hs}</span>`:''} <span class="count${daysTo(x.date)<0?' late':''}">${countText(daysTo(x.date))}</span></div>`}).join(''):`<div class="mini">${emptyText}</div>`;
 }
 const sum=(list,fn=x=>+x.amount||0)=>list.reduce((s,x)=>s+fn(x),0);
 const BUDGET_KEY='mihsab-budget-salary';
@@ -1781,6 +1807,8 @@ window.sendQattaReminder=id=>{
  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');
 };
 function renderHome(){
+ const hSub=document.getElementById('headerSub');
+ if(hSub){const ht=hijriText(new Date());hSub.textContent=ht?(ht+' • مصاريفك بخصوصية'):'إدارة مصاريفك وأهدافك بخصوصية'}
  const SAUDI=getSaudiDates();
  const pinTotal=saudiPins.ids.length+(saudiPins.customDay?1:0);
  const spBtn=document.getElementById('saudiPinBtn');
@@ -1795,8 +1823,8 @@ function renderHome(){
  const preview=mine.upcoming.length?mine.upcoming:mine.overdue;
  mini(document.getElementById('myMini'),preview,'لا مواعيد بعد. أضف التزامًا أو دينًا وسيظهر هنا.');
  document.getElementById('lateBadge').innerHTML=mine.overdue.length?`<span class="late-badge">${mine.overdue.length} متأخر</span>`:'';
- document.getElementById('saudiPanel').innerHTML='<div class="sq-head" style="margin-bottom:6px"><b>🇸🇦 مواعيد السعودية</b><button type="button" class="sq-pin-btn'+(pinTotal?' has':'')+'" onclick="openSaudiPinModal()">📌 تخصيص مصادر دخلي</button></div>'+SAUDI.map(x=>{const ymd=dateIso(x.date);return `<div class="row"><span class="row-main">${x.pinned?'📌 ':''}${x.icon} ${esc(x.name)} ${x.shifted?`<span class="badge">${x.shifted}</span>`:''}<br><span class="small">${x.rule} • ${dateText(x.date)}</span></span><span class="row-side"><span class="count">${countText(daysTo(x.date))}</span><div class="row-btns"><button type="button" class="ics-mini-btn" data-ics-title="${esc(x.name)}" data-ics-date="${ymd}" data-ics-desc="${esc(x.rule)}" title="إضافة للتقويم" aria-label="إضافة ${esc(x.name)} للتقويم">📅</button><button type="button" class="pin-row-btn${x.pinned?' on':''}" onclick="toggleSaudiPin('${x.id}')">${x.isCustom?'✕ إزالة':(x.pinned?'📌 مُثبّت':'تثبيت')}</button></div></span></div>`}).join('')+'<div class="warn-box" style="margin-bottom:6px">📌 <b>قاعدة التعديل التلقائي:</b> إذا وافق أي موعد صرف يوم إجازة الجمعة يتقدّم يومًا تلقائيًا ليصبح <b>الخميس</b> (وإذا وافق السبت يُقدَّم للخميس للتقاعد والتأمينات وساند، أو يُؤجَّل للأحد لبقية الجهات).</div><p class="small">⚠️ الموعد المتوقع قد يتغير مع العطل والإجازات، وإعلان الجهة الرسمي هو المرجع.</p>';
- document.getElementById('myPanel').innerHTML='<b>📅 مواعيدي</b>'+(mine.all.length?mine.all.map(x=>{const ymd=dateIso(x.date);return `<div class="row"><span class="row-main">${x.icon} ${esc(x.name)} ${daysTo(x.date)<0?'<span class="late-badge">متأخر</span>':''}<br><span class="small">${dateText(x.date)}</span></span><span class="row-side"><span class="amount">${fmt(x.amount)}</span><div class="row-btns"><button type="button" class="ics-mini-btn" data-ics-title="${esc(x.name)}" data-ics-date="${ymd}" data-ics-amt="${+x.amount||0}" data-ics-desc="${esc(x.note||'')}" title="إضافة مباشرة للتقويم" aria-label="إضافة ${esc(x.name)} للتقويم">📅</button><span class="count${daysTo(x.date)<0?' late':''}">${countText(daysTo(x.date))}</span></div></span></div>`}).join(''):'<div class="empty">لا مواعيد مسجلة بعد</div>');
+ document.getElementById('saudiPanel').innerHTML='<div class="sq-head" style="margin-bottom:6px"><b>🇸🇦 مواعيد السعودية</b><button type="button" class="sq-pin-btn'+(pinTotal?' has':'')+'" onclick="openSaudiPinModal()">📌 تخصيص مصادر دخلي</button></div>'+SAUDI.map(x=>{const ymd=dateIso(x.date),hs=hijriShort(x.date);return `<div class="row"><span class="row-main">${x.pinned?'📌 ':''}${x.icon} ${esc(x.name)} ${x.shifted?`<span class="badge">${x.shifted}</span>`:''}<br><span class="small">${x.rule} • ${dateText(x.date)}${hs?' ('+hs+')':''}</span></span><span class="row-side"><span class="count">${countText(daysTo(x.date))}</span><div class="row-btns"><button type="button" class="ics-mini-btn" data-ics-title="${esc(x.name)}" data-ics-date="${ymd}" data-ics-desc="${esc(x.rule)}" title="إضافة للتقويم" aria-label="إضافة ${esc(x.name)} للتقويم">📅</button><button type="button" class="pin-row-btn${x.pinned?' on':''}" onclick="toggleSaudiPin('${x.id}')">${x.isCustom?'✕ إزالة':(x.pinned?'📌 مُثبّت':'تثبيت')}</button></div></span></div>`}).join('')+'<div class="warn-box" style="margin-bottom:6px">📌 <b>قاعدة التعديل التلقائي:</b> إذا وافق أي موعد صرف يوم إجازة الجمعة يتقدّم يومًا تلقائيًا ليصبح <b>الخميس</b> (وإذا وافق السبت يُقدَّم للخميس للتقاعد والتأمينات وساند، أو يُؤجَّل للأحد لبقية الجهات).</div><p class="small">⚠️ الموعد المتوقع قد يتغير مع العطل والإجازات، وإعلان الجهة الرسمي هو المرجع.</p>';
+ document.getElementById('myPanel').innerHTML='<b>📅 مواعيدي</b>'+(mine.all.length?mine.all.map(x=>{const ymd=dateIso(x.date),hs=hijriShort(x.date);return `<div class="row"><span class="row-main">${x.icon} ${esc(x.name)} ${daysTo(x.date)<0?'<span class="late-badge">متأخر</span>':''}<br><span class="small">${dateText(x.date)}${hs?' • '+hs:''}</span></span><span class="row-side"><span class="amount">${fmt(x.amount)}</span><div class="row-btns"><button type="button" class="ics-mini-btn" data-ics-title="${esc(x.name)}" data-ics-date="${ymd}" data-ics-amt="${+x.amount||0}" data-ics-desc="${esc(x.note||'')}" title="إضافة مباشرة للتقويم" aria-label="إضافة ${esc(x.name)} للتقويم">📅</button><span class="count${daysTo(x.date)<0?' late':''}">${countText(daysTo(x.date))}</span></div></span></div>`}).join(''):'<div class="empty">لا مواعيد مسجلة بعد</div>');
  const inc=sum(db.transactions.filter(x=>x.type==='income'));
  const exp=sum(db.transactions.filter(x=>x.type==='expense'));
  const unpaidCommitEss=sum(db.commitments.filter(x=>!x.paid))+sum(db.essentials.filter(x=>!x.paid));
@@ -2143,7 +2171,12 @@ function renderSection(key){
   const catBadge=catObj?` <span class="cat-pill" style="border-color:${catObj.color}44">${catObj.icon} ${catObj.name}</span>`:'';
   const paidTag=x.paid?`<span class="badge paid-badge">${x.archived?'مسدّد (شهر سابق) ✓':doneBadge}</span>`:'';
   const waRem=key==='receivables'&&!x.paid?`<button type="button" class="wa-rem-btn" onclick="sendQattaReminder('${x.id}')">💬 تذكير</button>`:'';
-  return `<div class="item${x.paid?' paid':''}"><div class="item-main"><b>${esc(x.title)}</b>${catBadge} ${x.priority?`<span class="badge">الأولوية ${x.priority}</span>`:''} ${paidTag}<br><span class="small">${x.date?dateText(new Date(x.date+'T00:00:00')):''}${x.day?'يوم '+x.day+' من كل شهر':''}${x.note?' • '+esc(x.note):''}</span>${key==='goals'?`<br><span class="small">ادخرت ${fmt(x.saved||0)} من ${fmt(x.amount)}</span><progress max="${x.amount||1}" value="${Math.min(x.saved||0,x.amount||0)}"></progress>`:''}</div><div class="item-side"><div class="actions">${waRem}${cfg.paid?`<button type="button" onclick="togglePaid('${key}','${x.id}')">${x.paid?'↩ تراجع':doneBtn}</button>`:''}${key==='goals'?`<button type="button" onclick="openDeposit('${x.id}')">+ إيداع</button>`:''}<button type="button" onclick="openForm('${key}','${x.id}')">تعديل</button><button type="button" onclick="delItem('${key}','${x.id}')">حذف</button></div><div class="amount">${fmt(x.amount)}</div></div></div>`;
+  const debtPayBtn=key==='debts'&&!x.paid?`<button type="button" onclick="openDebtPay('${x.id}')">💳 دفعة</button>`:'';
+  const debtProg=key==='debts'&&x.origAmount&&x.paidTotal>0
+   ?(x.paid?`<br><span class="small">سُدِّد بالكامل من أصل ${fmt(x.origAmount)} ✓</span>`
+    :`<br><span class="small">سُدِّد ${fmt(x.paidTotal)} من ${fmt(x.origAmount)} (${Math.min(99,Math.round((x.paidTotal/x.origAmount)*100))}%)</span><progress max="${x.origAmount}" value="${Math.min(x.paidTotal,x.origAmount)}"></progress>`)
+   :'';
+  return `<div class="item${x.paid?' paid':''}"><div class="item-main"><b>${esc(x.title)}</b>${catBadge} ${x.priority?`<span class="badge">الأولوية ${x.priority}</span>`:''} ${paidTag}<br><span class="small">${x.date?dateText(new Date(x.date+'T00:00:00')):''}${x.day?'يوم '+x.day+' من كل شهر':''}${x.note?' • '+esc(x.note):''}</span>${key==='goals'?`<br><span class="small">ادخرت ${fmt(x.saved||0)} من ${fmt(x.amount)}</span><progress max="${x.amount||1}" value="${Math.min(x.saved||0,x.amount||0)}"></progress>`:''}${debtProg}</div><div class="item-side"><div class="actions">${waRem}${debtPayBtn}${cfg.paid?`<button type="button" onclick="togglePaid('${key}','${x.id}')">${x.paid?'↩ تراجع':doneBtn}</button>`:''}${key==='goals'?`<button type="button" onclick="openDeposit('${x.id}')">+ إيداع</button>`:''}<button type="button" onclick="openForm('${key}','${x.id}')">تعديل</button><button type="button" onclick="delItem('${key}','${x.id}')">حذف</button></div><div class="amount">${fmt(x.amount)}</div></div></div>`;
  }).join(''):'<div class="empty">لا شيء هنا بعد. اضغط زر الإضافة للبدء.</div>');
 }
 function renderAll(){renderHome();Object.keys(SECTIONS).forEach(renderSection)}
@@ -2245,6 +2278,64 @@ document.getElementById('depositForm').addEventListener('submit',async e=>{
  }
  x.saved=Math.round(next*100)/100;save();renderAll();
  document.getElementById('depositDlg').close();toast('تم الإيداع في الهدف 🎯');
+});
+function applyDebtPayment(debt,payAmount){
+ const cur=+debt.amount||0;
+ const pay=Math.round((+payAmount)*100)/100;
+ if(!isFinite(pay)||pay<=0||pay>cur+0.001)return null;
+ const orig=Math.max(cur,+debt.origAmount||cur);
+ const prevPaid=+debt.paidTotal||0;
+ if(pay>=cur-0.005){
+  debt.origAmount=orig;
+  debt.paidTotal=orig;
+  debt.paid=true;
+  delete debt.archived;
+  debt.paidDate=dateIso(new Date());
+  return {completed:true,paid:cur,remaining:0};
+ }
+ const rem=Math.round((cur-pay)*100)/100;
+ debt.origAmount=orig;
+ debt.paidTotal=Math.round((prevPaid+pay)*100)/100;
+ debt.amount=rem;
+ return {completed:false,paid:pay,remaining:rem};
+}
+const debtPayDlg=document.getElementById('debtPayDlg');
+window.openDebtPay=id=>{
+ const x=db.debts.find(i=>i.id===id);if(!x||x.paid)return;
+ document.getElementById('dp-id').value=id;
+ document.getElementById('debtPayTitle').textContent='💳 دفعة من: '+x.title;
+ document.getElementById('debtPayInfo').textContent='المتبقي حاليًا: '+fmt(x.amount)+(x.origAmount?' (من أصل '+fmt(x.origAmount)+')':'');
+ document.getElementById('dp-amount').value='';
+ debtPayDlg.showModal();
+ setTimeout(()=>document.getElementById('dp-amount').focus(),50);
+};
+document.getElementById('debtPayCancel').onclick=()=>debtPayDlg.close();
+debtPayDlg.addEventListener('click',e=>{if(e.target===debtPayDlg)debtPayDlg.close()});
+debtPayDlg.querySelectorAll('[data-dp-pct]').forEach(b=>b.onclick=()=>{
+ const id=document.getElementById('dp-id').value,x=db.debts.find(i=>i.id===id);
+ if(!x)return;
+ const pct=+b.dataset.dpPct;
+ document.getElementById('dp-amount').value=Math.max(0.01,Math.round((+x.amount*pct)*100)/100);
+});
+document.getElementById('debtPayForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const id=document.getElementById('dp-id').value,x=db.debts.find(i=>i.id===id);
+ const amt=+document.getElementById('dp-amount').value;
+ if(!x||x.paid)return;
+ if(!isFinite(amt)||amt<=0||amt>x.amount+0.001){toast('أدخل مبلغ دفعة بين 0.01 و '+fmt(x.amount));return}
+ const res=applyDebtPayment(x,amt);
+ if(!res)return;
+ const cat=getTxCat(x,'debts').id;
+ if(!res.completed){
+  db.transactions.push({
+   id:'dp'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),
+   type:'expense',title:('دفعة دين: '+x.title).slice(0,120),amount:res.paid,cat,
+   date:dateIso(new Date()),note:'سداد جزئي — المتبقي '+fmt(res.remaining)
+  });
+ }
+ save();renderAll();debtPayDlg.close();
+ if(checkCatLimitToast(cat))return;
+ toast(res.completed?'تم سداد الدين بالكامل 🎉':'تم تسجيل دفعة '+fmt(res.paid)+' — المتبقي '+fmt(res.remaining)+' 💳');
 });
 document.getElementById('cancelBtn').onclick=()=>document.getElementById('dlg').close();
 document.getElementById('form').addEventListener('submit',e=>{
@@ -2424,6 +2515,11 @@ function sanitizeImported(raw){
    if(x.day&&Number.isInteger(+x.day)&&+x.day>=1&&+x.day<=31)item.day=+x.day;
    if(x.priority&&Number.isInteger(+x.priority)&&+x.priority>0)item.priority=+x.priority;
    if(k==='goals'){const s=+x.saved||0;if(!isFinite(s)||s<0||s>MAX_AMOUNT)throw new Error('bad');item.saved=Math.round(s*100)/100}
+   if(k==='debts'){
+    const oa=+x.origAmount,pt=+x.paidTotal;
+    if(isFinite(oa)&&oa>0&&oa<=MAX_AMOUNT)item.origAmount=Math.round(oa*100)/100;
+    if(isFinite(pt)&&pt>=0&&pt<=MAX_AMOUNT)item.paidTotal=Math.round(pt*100)/100;
+   }
    if(x.paid===true){
     item.paid=true;
     if(x.archived===true)item.archived=true;
@@ -2531,10 +2627,23 @@ themeBtn.onclick=()=>{
 paintTheme();
 let deferred=null;
 const installDismissed=()=>{try{return localStorage.getItem('mihsab-install-dismissed')==='1'}catch(e){return false}};
-if(installDismissed())document.getElementById('installHelp').style.display='none';
+function getSmartInstallMessage(ua=''){
+ if(/WhatsApp|Snapchat|Instagram|FBAN|FBAV|Twitter|Line|TikTok|Telegram/i.test(ua)){
+  return '📲 لتثبيت مِحساب كتطبيق: افتح الرابط في المتصفح (سفاري أو Chrome) من قائمة ⋮ أو 🧭 بالأعلى، ثم اختر «إضافة إلى الشاشة الرئيسية».';
+ }
+ if(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&typeof navigator!=='undefined'&&navigator.maxTouchPoints>1)){
+  return '📲 لتثبيت مِحساب على الآيفون: اضغط زر المشاركة ⬆️ أسفل الشاشة ثم اختر «إضافة إلى الشاشة الرئيسية».';
+ }
+ return '📲 لتثبيت مِحساب كتطبيق: افتح قائمة المتصفح ⋮ ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
+}
+const isStandalonePwa=(typeof matchMedia==='function'&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+const installHelpEl=document.getElementById('installHelp');
+const installHelpTxtEl=document.getElementById('installHelpTxt');
+if(installHelpTxtEl)installHelpTxtEl.textContent=getSmartInstallMessage(navigator.userAgent||'');
+if(installDismissed()||isStandalonePwa)installHelpEl.style.display='none';
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;
- if(!installDismissed())document.getElementById('installWrap').classList.add('show');
- document.getElementById('installHelp').style.display='none';});
+ if(!installDismissed()&&!isStandalonePwa)document.getElementById('installWrap').classList.add('show');
+ installHelpEl.style.display='none';});
 document.getElementById('installBtn').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;document.getElementById('installWrap').classList.remove('show')};
 const dismissInstall=()=>{try{localStorage.setItem('mihsab-install-dismissed','1')}catch(e){}
  document.getElementById('installWrap').classList.remove('show');
@@ -3564,14 +3673,13 @@ if(shareAppBtn){
 }
 /* التحديثات المهمة: غيّر رقم version فقط عند كل تحديث مهم لتظهر النافذة مرة واحدة للمستخدم */
 const APP_UPDATE={
- version:'3.1',
- title:'✨ مِحساب 3.1 وصل!',
- subtitle:'4 لمسات ذكية جديدة ليومك المالي وخصوصيتك:',
+ version:'3.2',
+ title:'✨ مِحساب 3.2 وصل!',
+ subtitle:'3 لمسات احترافية جديدة لإدارة ديونك ومواعيدك:',
  items:[
-  {icon:'📆',title:'كم يمديك تصرف يوميًا لحد الراتب؟',desc:'تظهر تلقائيًا داخل بطاقة الرصيد حسبة المبلغ المسموح صرفه يوميًا حتى موعد راتبك المثبّت.'},
-  {icon:'👁️',title:'زر إخفاء الأرقام السريع للخصوصية',desc:'اضغط أيقونة العين في أعلى الصفحة لتغبيش كل المبالغ فورًا عندما يكون أحد بجانبك.'},
-  {icon:'💬',title:'تذكير واتساب + الآيبان داخل «القطّة»',desc:'أرسل رسالة تذكير لطيفة بضغطة واحدة مع إمكانية حفظ الآيبان محليًا ليُضاف تلقائيًا.'},
-  {icon:'📑',title:'تصدير حركاتك إلى إكسل (CSV عربي)',desc:'نزّل كل حركاتك والتزاماتك كملف إكسل مرتّب يدعم العربية مباشرة من بطاقة «🔒 خصوصيتك».'}
+  {icon:'💳',title:'سداد جزئي للديون (دفعة على الحساب)',desc:'من قسم «الديون» اضغط «💳 دفعة» لسداد جزء من الدين مع تحديث المتبقي وشريط التقدم تلقائيًا.'},
+  {icon:'🌙',title:'التاريخ الهجري (أم القرى) بجانب الميلادي',desc:'يظهر التاريخ الهجري الصحيح تلقائيًا في أعلى الصفحة وبجانب كل موعد في «مواعيد السعودية» و«مواعيدي».'},
+  {icon:'📲',title:'دليل تثبيت ذكي للآيفون وروابط واتساب',desc:'توجيه تلقائي لطريقة تثبيت مِحساب كتطبيق كامل على جهازك حسب نوع جوالك والمتصفح.'}
  ]
 };
 const SEEN_UPDATE_KEY='mihsab-seen-update';
