@@ -23,6 +23,19 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg?v=5" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-m-192.png?v=5">
+<!-- Google Analytics 4: anonymous visitor counts only; query params stripped & ad signals disabled -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEYQGK2880"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-NEYQGK2880',{
+ page_location:location.origin+location.pathname,
+ anonymize_ip:true,
+ allow_google_signals:false,
+ allow_ad_personalization_signals:false
+});
+</script>
 <script>
 (function(){try{var t=localStorage.getItem('mihsab-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}})();
 </script>
@@ -1265,17 +1278,19 @@ html[data-theme="dark"] .more-sheet{box-shadow:0 18px 46px rgba(0,0,0,.62)}
 </template>
 <template id="info-privacy">
  <h2>الخصوصية وحماية البيانات</h2>
- <p class="info-updated">آخر تحديث: 26 ديسمبر 2026</p>
+ <p class="info-updated">آخر تحديث: 1 يناير 2027</p>
  <p>صيغت هذه السياسة بلغة مبسطة وبما يتوافق مع مبادئ نظام حماية البيانات الشخصية السعودي (PDPL)، مثل تقليل جمع البيانات والشفافية وحقوق صاحب البيانات.</p>
  <h3>ما الذي لا نجمعه؟</h3>
  <ul>
   <li>لا توجد حسابات ولا تسجيل دخول ولا كلمات مرور.</li>
-  <li>لا يجمع التطبيق بياناتك الشخصية أو المالية على خادم تابع للمطور.</li>
-  <li>لا توجد إعلانات ولا أدوات تتبع أو تحليلات داخل التطبيق.</li>
-  <li>لا نبيع بياناتك ولا نشاركها، لأنها أصلًا لا تصل إلينا.</li>
+  <li>لا يجمع التطبيق أي بيانات مالية أو شخصية على خادم تابع للمطور (المبالغ، المصاريف، الالتزامات، الملاحظات، الآيبان، ورسائل البنك تبقى محلية في جهازك فقط).</li>
+  <li>لا توجد إعلانات ولا تخصيص إعلاني داخل التطبيق.</li>
+  <li>لا نبيع بياناتك ولا نشاركها.</li>
  </ul>
  <h3>أين تُحفظ بياناتك؟</h3>
  <p>البيانات التي تدخلها بنفسك — مثل المصاريف والدخل والديون والالتزامات والأهداف والمخالفات والمواعيد — وملاحظاتك في خانة «ملاحظاتي» تُحفظ محليًا في متصفح جهازك فقط عبر تقنية <b>localStorage</b>. لا تُرسل إلى المطور ولا يستطيع الاطلاع عليها أو استرجاعها.</p>
+ <h3>إحصاء الزوار العام (Google Analytics)</h3>
+ <p>يستخدم الموقع أداة <b>Google Analytics 4</b> بوضع يحترم الخصوصية لمعرفة عدد الزوار العام ونوع الأجهزة فقط بغرض تحسين التطبيق. تم تعطيل إشارات التخصيص الإعلاني وحجب معاملات الرابط، ولا تُرسل الأداة مطلقًا أي أرقام أو مصاريف أو ملاحظات أو رسائل بنكية من بياناتك المحلية. يمكنك دائمًا تعطيل التحليلات من إعدادات متصفحك أو عبر مانع التتبع دون أن يتأثر عمل التطبيق.</p>
  <h3>الاستضافة والبيانات التقنية</h3>
  <p>يستضيف GitHub Pages ملفات التطبيق الثابتة فقط (الصفحة والشعار وملفات التشغيل). وكأي مزود استضافة، قد يعالج GitHub بيانات تقنية لازمة لعرض الموقع وحمايته، مثل عنوان IP وسجلات الوصول ونوع المتصفح، وفق سياسة الخصوصية الخاصة به. هذه البيانات التقنية لا تتضمن بياناتك المالية التي تدخلها داخل التطبيق، لأنها تبقى في جهازك ولا تُرسل مع طلبات الصفحة.</p>
  <h3>حقوقك العملية</h3>
