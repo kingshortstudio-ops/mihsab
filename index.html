@@ -85,6 +85,12 @@ dialog{border:0;border-radius:18px;padding:0;width:min(92vw,430px);background:va
 form{padding:18px}label{display:block;margin:11px 0 4px;font-weight:700;font-size:.92rem}
 input,select,textarea{width:100%;padding:11px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);min-height:46px}
 .form-actions{display:flex;gap:8px;margin-top:16px}.form-actions button{flex:1;padding:12px;border-radius:10px;border:0;font-weight:800;cursor:pointer;min-height:48px}
+.type-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.type-seg button{min-height:46px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface2);color:var(--muted);font-weight:800;font-size:.94rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .15s}
+.type-seg button[data-txtype="expense"].active{background:#fef2f2;color:#b91c1c;border-color:#dc2626;box-shadow:0 2px 8px rgba(220,38,38,.14)}
+.type-seg button[data-txtype="income"].active{background:#ecfdf5;color:#065f46;border-color:#059669;box-shadow:0 2px 8px rgba(5,150,105,.16)}
+html[data-theme="dark"] .type-seg button[data-txtype="expense"].active{background:#451219;color:#fca5a5;border-color:#f87171}
+html[data-theme="dark"] .type-seg button[data-txtype="income"].active{background:#0f3a2e;color:#6ee7b7;border-color:#34d399}
 .save{background:#065f46;color:#fff}.cancel{background:var(--surface2);color:var(--text)}
 .danger{width:100%;border:1px solid #fecaca;background:var(--danger-bg);color:var(--danger);border-radius:12px;padding:12px;font-weight:800;cursor:pointer;margin-top:12px;min-height:48px}
 .backup{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.backup button{min-height:48px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font-weight:800;padding:10px}
@@ -480,7 +486,7 @@ html[data-theme="dark"] .cat-chips button.active{background:#10b981;color:#04241
 <dialog id="dlg" aria-labelledby="formTitle"><form id="form" method="dialog" novalidate>
 <h3 id="formTitle"></h3>
 <input type="hidden" id="f-id">
-<div id="f-type-wrap"><label for="f-type">النوع</label><select id="f-type"><option value="expense">مصروف</option><option value="income">دخل</option></select></div>
+<div id="f-type-wrap"><label>النوع</label><input type="hidden" id="f-type" value="expense"><div class="type-seg" id="f-type-seg" role="group" aria-label="نوع الحركة"><button type="button" data-txtype="expense" class="active" aria-pressed="true">🧾 مصروف</button><button type="button" data-txtype="income" aria-pressed="false">💵 دخل</button></div></div>
 <div id="f-cat-wrap"><label for="f-cat">الفئة</label><select id="f-cat">
  <option value="food">🍔 مطاعم ومقاهي</option>
  <option value="grocery">🛒 بقالة ومقاضي</option>
@@ -1312,7 +1318,24 @@ function isCatVisible(){
 function syncCatVisibility(){
  document.getElementById('f-cat-wrap').style.display=isCatVisible()?'':'none';
 }
-document.getElementById('f-type').addEventListener('change',syncCatVisibility);
+function setFormType(val){
+ const t=val==='income'?'income':'expense';
+ document.getElementById('f-type').value=t;
+ document.querySelectorAll('#f-type-seg button').forEach(b=>{
+  const on=b.dataset.txtype===t;
+  b.classList.toggle('active',on);
+  b.setAttribute('aria-pressed',on?'true':'false');
+ });
+ syncCatVisibility();
+ if(!catTouched&&isCatVisible()){
+  const titleVal=document.getElementById('f-title').value;
+  if(titleVal)document.getElementById('f-cat').value=guessCategory(titleVal,'',currentKey);
+ }
+}
+document.getElementById('f-type-seg').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-txtype]');
+ if(b)setFormType(b.dataset.txtype);
+});
 document.getElementById('f-cat').addEventListener('change',()=>{catTouched=true});
 document.getElementById('f-title').addEventListener('input',()=>{
  if(catTouched||!isCatVisible())return;
@@ -1327,14 +1350,13 @@ window.openForm=(key,id,defaultType)=>{
  document.getElementById('f-title').value=x.title||'';
  document.getElementById('f-amount').value=x.amount??'';
  document.getElementById('amountLabel').textContent=cfg.amountLabel||'المبلغ (ريال)';
- document.getElementById('f-type').value=x.type||defaultType||'expense';
  document.getElementById('f-cat').value=x.cat||(x.title?guessCategory(x.title,x.note,key):(key==='transactions'?'food':(SEC_DEFAULT_CAT[key]||'other')));
  document.getElementById('f-date').value=x.date||new Date().toISOString().slice(0,10);
  document.getElementById('f-day').value=x.day||'';
  document.getElementById('f-saved').value=x.saved||0;
  document.getElementById('f-note').value=x.note||'';
  document.getElementById('f-type-wrap').style.display=cfg.type?'':'none';
- syncCatVisibility();
+ setFormType(x.type||defaultType||'expense');
  document.getElementById('date-wrap').style.display=cfg.date?'':'none';
  document.getElementById('day-wrap').style.display=cfg.day?'':'none';
  document.getElementById('saved-wrap').style.display=cfg.saved?'':'none';
