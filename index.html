@@ -73,10 +73,10 @@ html[data-theme="dark"] .more-item.active{background:#123c30;color:#6ee7b7}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;margin:12px 0}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.stat{background:var(--surface);border-radius:16px;padding:13px;border:1px solid var(--border);min-width:0}.stat b{font-size:1.13rem;display:block;overflow-wrap:anywhere}
 .add{width:100%;border:0;border-radius:12px;background:#065f46;color:#fff;padding:12px;font-weight:800;cursor:pointer;min-height:48px}
-.item{display:flex;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px;margin:9px 0}.item.paid{opacity:.62}.item-main{min-width:0;overflow-wrap:anywhere}.item-side{text-align:left;flex:none}
+.item{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px;margin:9px 0}.item.paid{opacity:.62}.item-main{min-width:0;overflow-wrap:anywhere}.item-side{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding-top:7px;border-top:1px dashed var(--border);text-align:left}
 .badge{background:#fef3c7;color:#92400e;border-radius:999px;padding:2px 8px;font-size:.74rem;font-weight:800;white-space:nowrap}.paid-badge{background:#dcfce7;color:#166534}
 html[data-theme="dark"] .badge{background:#4a3510;color:#fde68a}html[data-theme="dark"] .paid-badge{background:#14532d;color:#bbf7d0}
-.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-top:8px}.actions button{border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:10px;padding:8px 10px;cursor:pointer;min-height:44px;font-weight:700}
+.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-start;margin-top:0}.actions button{border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:10px;padding:7px 10px;cursor:pointer;min-height:40px;font-weight:700}
 .empty{text-align:center;color:var(--muted);padding:24px 10px}
 .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.summary .stat{padding:11px}.summary b{font-size:1rem}
 .filters{display:flex;gap:8px;margin:10px 0}.filters button{flex:1;min-height:44px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font-weight:800}.filters button.active{background:#065f46;color:#fff;border-color:#065f46}
@@ -233,9 +233,7 @@ html[data-theme="dark"] .b-wants{--b-accent:#f59e0b;--b-pill-bg:#4a3510;--b-pill
  .budget-box .b-title{font-size:.76rem;margin-bottom:2px}
  .budget-box .b-val{font-size:.88rem}
  .budget-box .b-actual{font-size:.68rem;margin-top:3px}
- .item{flex-direction:column;gap:8px;padding:11px}
- .item-side{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding-top:7px;border-top:1px dashed var(--border)}
- .actions{margin-top:0}
+ .item{padding:11px}
  .actions button{min-height:36px;padding:5px 9px;font-size:.78rem}
  .budget-toggle{min-height:38px;font-size:.78rem;padding:6px 10px;margin-top:8px}
  .card{padding:11px 12px;border-radius:14px;margin:9px 0}
@@ -1127,7 +1125,7 @@ const EXPENSE_CATS=[
  {id:'food',icon:'🍔',name:'مطاعم ومقاهي',color:'#ea580c',rx:/ستاربكس|starbucks|دانكن|dunkin|بارنز|barns|كوفي|coffee|قهوة|البيك|albaik|ماك|mcdonald|كودو|kudu|شاورما|هرفي|herfy|مطعم|مقهى|كافيه|هنقر|hunger|جاهز|jahez|كيتا|keeta|تويو|toyou|مرسول|mrsool|فطور|غداء|عشاء|أكل|اكل|بيتزا|برجر|شاي|عصير|حلى|مخبز|دونات/i},
  {id:'grocery',icon:'🛒',name:'بقالة ومقاضي',color:'#16a34a',rx:/بنده|بندة|panda|العثيم|othaim|الدانوب|danube|التميمي|tamimi|لولو|lulu|كارفور|carrefour|بقالة|بقاله|تموينات|مقاضي|سوبرماركت|نينجا|ninja|نانا|nana|خضار|فواكه|خبز|حليب|رز|دجاج|لحم|ماء|مياه\s*شرب|سوق\s*خضار|مناديل|صابون|شامبو|زيت(?!\s*سيارة)/i},
  {id:'fuel',icon:'⛽',name:'بنزين ومواصلات',color:'#2563eb',rx:/بنزين|وقود|محطة|ساسكو|sasco|الدريس|aldrees|بترومين|petromin|أرامكو|aramco|أوبر|اوبر|uber|كريم|careem|بولت|bolt|سيارة|صيانة|غسيل|مواقف|مترو|قطار|حافلة|نقل|تاكسي|ليموزين|زيت\s*سيارة/i},
- {id:'bills',icon:'💡',name:'فواتير ومرافق',color:'#7c3aed',rx:/كهرباء|فاتورة\s*مياه|سداد|فاتورة|stc|موبايلي|mobily|زين|zain|إنترنت|انترنت|الياف|ألياف|إيجار|ايجار|شقة|غاز|اتصالات|جوال|باقة/i},
+ {id:'bills',icon:'💡',name:'فواتير ومرافق',color:'#7c3aed',rx:/كهرباء|فاتورة\s*مياه|سداد|فاتورة|stc|موبايلي|mobily|زين|zain|إنترنت|انترنت|(?:^|\s)نت(?:\s|$)|الياف|ألياف|إيجار|ايجار|شقة|غاز|اتصالات|جوال|باقة/i},
  {id:'debts',icon:'💳',name:'ديون وأقساط',color:'#4f46e5',rx:/دين|قرض|تمويل|قسط|أقساط|اقساط|تابي|tabby|تمارا|tamara|فيزا|بطاقة\s*ائتمان|سلفة|مديونية/i},
  {id:'fines',icon:'🚗',name:'مخالفات ورسوم',color:'#be123c',rx:/مخالفة|مخالفات|ساهر|مرور|غرامة|تأمين\s*سيارة|فحص\s*دوري|استمارة|تجديد\s*رخصة|إقامة|اقامة|جوازات|أبشر|ابشر/i},
  {id:'shopping',icon:'🛍️',name:'تسوق وملابس',color:'#db2777',rx:/أمازون|امازون|amazon|نون|noon|شي\s*ان|shein|جرير|jarir|إكسترا|اكسترا|extra|ملابس|عطر|عطور|حذاء|تسوق|مول|آيكيا|ايكيا|ikea|ترينديول|trendyol|زارا|zara|نايك|nike|إلكترونيات|جهاز|شاحن/i},
@@ -1305,7 +1303,7 @@ function renderSection(key){
   const showCat=cfg.cat&&(!isTx||x.type==='expense');
   const catObj=showCat?getTxCat(x,key):null;
   const catBadge=catObj?` <span class="cat-pill" style="border-color:${catObj.color}44">${catObj.icon} ${catObj.name}</span>`:'';
-  return `<div class="item${x.paid?' paid':''}"><div class="item-main"><b>${isTx?(x.type==='income'?'💵 ':'🧾 '):''}${esc(x.title)}</b>${catBadge} ${x.priority?`<span class="badge">الأولوية ${x.priority}</span>`:''} ${x.paid?`<span class="badge paid-badge">${doneBadge}</span>`:''}<br><span class="small">${x.date?dateText(new Date(x.date+'T00:00:00')):''}${x.day?'يوم '+x.day+' من كل شهر':''}${x.note?' • '+esc(x.note):''}</span>${key==='goals'?`<br><span class="small">ادخرت ${fmt(x.saved||0)} من ${fmt(x.amount)}</span><progress max="${x.amount||1}" value="${Math.min(x.saved||0,x.amount||0)}"></progress>`:''}</div><div class="item-side"><div class="amount ${cls}">${sign}${fmt(x.amount)}</div><div class="actions">${cfg.paid?`<button type="button" onclick="togglePaid('${key}','${x.id}')">${x.paid?'↩ تراجع':doneBtn}</button>`:''}${key==='goals'?`<button type="button" onclick="openDeposit('${x.id}')">+ إيداع</button>`:''}<button type="button" onclick="openForm('${key}','${x.id}')">تعديل</button><button type="button" onclick="delItem('${key}','${x.id}')">حذف</button></div></div></div>`;
+  return `<div class="item${x.paid?' paid':''}"><div class="item-main"><b>${isTx?(x.type==='income'?'💵 ':'🧾 '):''}${esc(x.title)}</b>${catBadge} ${x.priority?`<span class="badge">الأولوية ${x.priority}</span>`:''} ${x.paid?`<span class="badge paid-badge">${doneBadge}</span>`:''}<br><span class="small">${x.date?dateText(new Date(x.date+'T00:00:00')):''}${x.day?'يوم '+x.day+' من كل شهر':''}${x.note?' • '+esc(x.note):''}</span>${key==='goals'?`<br><span class="small">ادخرت ${fmt(x.saved||0)} من ${fmt(x.amount)}</span><progress max="${x.amount||1}" value="${Math.min(x.saved||0,x.amount||0)}"></progress>`:''}</div><div class="item-side"><div class="actions">${cfg.paid?`<button type="button" onclick="togglePaid('${key}','${x.id}')">${x.paid?'↩ تراجع':doneBtn}</button>`:''}${key==='goals'?`<button type="button" onclick="openDeposit('${x.id}')">+ إيداع</button>`:''}<button type="button" onclick="openForm('${key}','${x.id}')">تعديل</button><button type="button" onclick="delItem('${key}','${x.id}')">حذف</button></div><div class="amount ${cls}">${sign}${fmt(x.amount)}</div></div></div>`;
  }).join(''):'<div class="empty">لا شيء هنا بعد. اضغط زر الإضافة للبدء.</div>');
 }
 function renderAll(){renderHome();Object.keys(SECTIONS).forEach(renderSection)}
