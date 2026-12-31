@@ -1958,7 +1958,9 @@ window.jumpToCat=catId=>{
  const order=['transactions','commitments','essentials','debts','violations'];
  let target='transactions';
  for(const k of order){
-  const list=k==='transactions'?db.transactions.filter(x=>x.type==='expense'):(db[k]||[]).filter(x=>x.paid);
+  const list=k==='transactions'
+   ?db.transactions.filter(x=>x.type==='expense')
+   :(db[k]||[]).filter(x=>x.paid&&(spendPeriod==='all'||!x.archived));
   if(list.some(x=>getTxCat(x,k).id===catId)){target=k;break}
  }
  if(target==='transactions')txFilter='expense';
@@ -1976,18 +1978,16 @@ function makeSpendDonut(rows){
  return `<svg class="spend-donut" viewBox="0 0 72 72" aria-hidden="true"><g transform="rotate(-90 36 36)">${arcs}</g><text x="36" y="40" text-anchor="middle" font-size="14">${rows[0]?rows[0].cat.icon:'📊'}</text></svg>`;
 }
 function collectSpendEntries(period){
- const curYM=new Date().toISOString().slice(0,7);
  const entries=[];
  db.transactions.forEach(x=>{
   if(x.type!=='expense')return;
-  if(period==='month'&&!(x.date||'').startsWith(curYM))return;
   const amt=+x.amount||0;if(amt<=0)return;
   entries.push({amt,catId:getTxCat(x,'transactions').id});
  });
  SPEND_SECS.forEach(sec=>{
   (db[sec]||[]).forEach(x=>{
    if(!x.paid)return;
-   if(period==='month'&&(x.archived||(x.paidDate&&!x.paidDate.startsWith(curYM))))return;
+   if(period==='month'&&x.archived)return;
    const amt=+x.amount||0;if(amt<=0)return;
    entries.push({amt,catId:getTxCat(x,sec).id});
   });
@@ -2020,13 +2020,13 @@ function renderSpendStats(){
    <div class="spend-controls">
     <button type="button" class="spend-limit-btn" id="limitsOpenBtn" onclick="openLimitsModal()">🎯 حدود الفئات${limCount?' ('+limCount+')':''}</button>
     <div class="spend-period" role="group" aria-label="فترة الإحصائيات">
-     <button type="button" class="${spendPeriod==='month'?'active':''}" onclick="setSpendPeriod('month')">هذا الشهر</button>
+     <button type="button" class="${spendPeriod==='month'?'active':''}" onclick="setSpendPeriod('month')">الشهر الحالي</button>
      <button type="button" class="${spendPeriod==='all'?'active':''}" onclick="setSpendPeriod('all')">كل الوقت</button>
     </div>
    </div>
   </div>`;
  if(!entries.length||total<=0){
-  el.innerHTML=header+`<div class="small" style="text-align:center;padding:12px 6px">لا توجد مصاريف أو بنود مسدّدة ${spendPeriod==='month'?'هذا الشهر':'بعد'}. لا يُحسب أي التزام أو مستلزم هنا إلا بعد الضغط على «✓ تم السداد / تم الأخذ».</div>`;
+  el.innerHTML=header+`<div class="small" style="text-align:center;padding:12px 6px">لا توجد مصاريف أو بنود مسدّدة ${spendPeriod==='month'?'في الشهر الحالي':'بعد'}. لا يُحسب أي التزام أو مستلزم هنا إلا بعد الضغط على «✓ تم السداد / تم الأخذ» ووجود سعر له.</div>`;
   return;
  }
  const totals={};
@@ -2270,8 +2270,10 @@ window.togglePaid=(key,id)=>{
  if(x.paid)x.paidDate=dateIso(new Date());
  else delete x.paidDate;
  save();renderAll();
- if(x.paid&&SPEND_SECS.includes(key)&&checkCatLimitToast(getTxCat(x,key).id))return;
- const okMsg=key==='essentials'?'تم التأكيد: تم الأخذ ✓':(key==='receivables'?'تم التأكيد: تم الاستلام ✓':'تم تعليمه كمسدد ✓');
+ if(x.paid&&SPEND_SECS.includes(key)&&(+x.amount||0)>0&&checkCatLimitToast(getTxCat(x,key).id))return;
+ const okMsg=key==='essentials'
+  ?((+x.amount||0)>0?'تم التأكيد: تم الأخذ ✓':'تم التأكيد: تم الأخذ ✓ (أضف السعر عبر «تعديل» ليُحسب في الإحصائيات)')
+  :(key==='receivables'?'تم التأكيد: تم الاستلام ✓':'تم تعليمه كمسدد ✓');
  const undoMsg=key==='essentials'?'تم التراجع':(key==='receivables'?'تم التراجع عن الاستلام':'تم التراجع عن السداد');
  toast(x.paid?okMsg:undoMsg);
 };
@@ -2466,7 +2468,7 @@ document.getElementById('exportBtn').onclick=()=>{
  const payload={app:'mihsab',version:4,exportedAt:new Date().toISOString(),data:db,notes:notes,history:historyList,catLimits:catLimits,saudiPins:saudiPins,quickPresets:quickPresets};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
- a.download='mihsab-backup-'+new Date().toISOString().slice(0,10)+'.json';
+ a.download='mihsab-backup-'+dateIso(new Date())+'.json';
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
  toast('تم تصدير النسخة الاحتياطية ⬇️');
 };
@@ -2893,7 +2895,7 @@ function extractSmsDate(txt){
  if(m){const d=`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;if(!isNaN(new Date(d+'T00:00:00')))return d}
  m=t.match(/\b(\d{1,2})[-\/](\d{1,2})[-\/](20\d{2})\b/);
  if(m){const d=`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;if(!isNaN(new Date(d+'T00:00:00')))return d}
- return new Date().toISOString().slice(0,10);
+ return dateIso(new Date());
 }
 function parseBankSms(raw){
  const full=normalizeDigits(raw).trim();
@@ -3236,7 +3238,7 @@ function getCurrentMonthSnap(){
 }
 function defaultMonthLabel(){
  try{return new Intl.DateTimeFormat('ar-SA-u-ca-gregory',{month:'long',year:'numeric'}).format(new Date())}
- catch(e){return new Date().toISOString().slice(0,7)}
+ catch(e){return dateIso(new Date()).slice(0,7)}
 }
 function syncRolloverVisibility(){
  const snap=getCurrentMonthSnap();
@@ -3361,7 +3363,7 @@ document.getElementById('monthStartBtn').onclick=async()=>{
   SPEND_SECS.forEach(k=>(db[k]||[]).forEach(x=>{if(x.paid)x.archived=true}));
   db.transactions=[];
   if(doRollover&&snap.left>0){
-   db.transactions.push({id:Date.now().toString(36)+'ro',title:'رصيد مرحّل من '+label,amount:snap.left,type:'income',date:new Date().toISOString().slice(0,10),note:'ترحيل تلقائي عند بدء شهر جديد'});
+   db.transactions.push({id:Date.now().toString(36)+'ro',title:'رصيد مرحّل من '+label,amount:snap.left,type:'income',date:dateIso(new Date()),note:'ترحيل تلقائي عند بدء شهر جديد'});
   }
  }
  save();renderAll();monthDlg.close();
