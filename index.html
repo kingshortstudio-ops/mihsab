@@ -291,6 +291,8 @@ html[data-theme="dark"] .url-copy button{background:#10b981;color:#04241a}
 .wallet-pill.neg b{color:#fecdd3}
 @media(max-width:520px){
  .wallet-card{padding:11px 12px;border-radius:15px;margin-bottom:8px}
+ .wallet-lbl{font-size:.76rem;white-space:nowrap}
+ .wallet-inc-btn{min-height:30px;padding:3px 8px;font-size:.7rem}
  .wallet-main{font-size:1.42rem}
  .wallet-pill{padding:6px 8px}
  .wallet-pill b{font-size:.82rem}
@@ -1173,10 +1175,10 @@ function renderHome(){
  const exp=sum(db.transactions.filter(x=>x.type==='expense'));
  const unpaidCommitEss=sum(db.commitments.filter(x=>!x.paid))+sum(db.essentials.filter(x=>!x.paid));
  const allCommitEss=sum(db.commitments)+sum(db.essentials);
- const paidCommitEss=sum(db.commitments.filter(x=>x.paid))+sum(db.essentials.filter(x=>x.paid));
+ const paidCommitEss=sum(db.commitments.filter(x=>x.paid&&!x.archived))+sum(db.essentials.filter(x=>x.paid&&!x.archived));
  const debts=sum(db.debts.filter(x=>!x.paid))+sum(db.violations.filter(x=>!x.paid));
- const paidDebts=sum(db.debts.filter(x=>x.paid));
- const paidViol=sum(db.violations.filter(x=>x.paid));
+ const paidDebts=sum(db.debts.filter(x=>x.paid&&!x.archived));
+ const paidViol=sum(db.violations.filter(x=>x.paid&&!x.archived));
  const paidAll=paidCommitEss+paidDebts+paidViol;
  const goals=sum(db.goals,x=>+x.saved||0);
  const spentTotal=exp+paidAll;
@@ -1298,7 +1300,7 @@ function collectSpendEntries(period){
  SPEND_SECS.forEach(sec=>{
   (db[sec]||[]).forEach(x=>{
    if(!x.paid)return;
-   if(period==='month'&&x.paidDate&&!x.paidDate.startsWith(curYM))return;
+   if(period==='month'&&(x.archived||(x.paidDate&&!x.paidDate.startsWith(curYM))))return;
    const amt=+x.amount||0;if(amt<=0)return;
    entries.push({amt,catId:getTxCat(x,sec).id});
   });
@@ -1407,7 +1409,7 @@ function renderSection(key){
  if(key==='transactions'){
   const inc=sum(db.transactions.filter(x=>x.type==='income'));
   const exp=sum(db.transactions.filter(x=>x.type==='expense'));
-  const paidAll=SPEND_SECS.reduce((s,sec)=>s+sum((db[sec]||[]).filter(x=>x.paid)),0);
+  const paidAll=SPEND_SECS.reduce((s,sec)=>s+sum((db[sec]||[]).filter(x=>x.paid&&!x.archived)),0);
   const totalSpent=exp+paidAll;
   const catChips=txFilter!=='income'?`<div class="cat-chips" role="group" aria-label="تصفية حسب الفئة">
    <button type="button" class="${activeCat==='all'?'active':''}" onclick="setSecCatFilter('transactions','all')">كل الفئات</button>
@@ -1451,7 +1453,8 @@ function renderSection(key){
   const showCat=cfg.cat&&(!isTx||x.type==='expense');
   const catObj=showCat?getTxCat(x,key):null;
   const catBadge=catObj?` <span class="cat-pill" style="border-color:${catObj.color}44">${catObj.icon} ${catObj.name}</span>`:'';
-  return `<div class="item${x.paid?' paid':''}"><div class="item-main"><b>${isTx?(x.type==='income'?'💵 ':'🧾 '):''}${esc(x.title)}</b>${catBadge} ${x.priority?`<span class="badge">الأولوية ${x.priority}</span>`:''} ${x.paid?`<span class="badge paid-badge">${doneBadge}</span>`:''}<br><span class="small">${x.date?dateText(new Date(x.date+'T00:00:00')):''}${x.day?'يوم '+x.day+' من كل شهر':''}${x.note?' • '+esc(x.note):''}</span>${key==='goals'?`<br><span class="small">ادخرت ${fmt(x.saved||0)} من ${fmt(x.amount)}</span><progress max="${x.amount||1}" value="${Math.min(x.saved||0,x.amount||0)}"></progress>`:''}</div><div class="item-side"><div class="actions">${cfg.paid?`<button type="button" onclick="togglePaid('${key}','${x.id}')">${x.paid?'↩ تراجع':doneBtn}</button>`:''}${key==='goals'?`<button type="button" onclick="openDeposit('${x.id}')">+ إيداع</button>`:''}<button type="button" onclick="openForm('${key}','${x.id}')">تعديل</button><button type="button" onclick="delItem('${key}','${x.id}')">حذف</button></div><div class="amount ${cls}">${sign}${fmt(x.amount)}</div></div></div>`;
+  const paidTag=x.paid?`<span class="badge paid-badge">${x.archived?'مسدّد (شهر سابق) ✓':doneBadge}</span>`:'';
+  return `<div class="item${x.paid?' paid':''}"><div class="item-main"><b>${isTx?(x.type==='income'?'💵 ':'🧾 '):''}${esc(x.title)}</b>${catBadge} ${x.priority?`<span class="badge">الأولوية ${x.priority}</span>`:''} ${paidTag}<br><span class="small">${x.date?dateText(new Date(x.date+'T00:00:00')):''}${x.day?'يوم '+x.day+' من كل شهر':''}${x.note?' • '+esc(x.note):''}</span>${key==='goals'?`<br><span class="small">ادخرت ${fmt(x.saved||0)} من ${fmt(x.amount)}</span><progress max="${x.amount||1}" value="${Math.min(x.saved||0,x.amount||0)}"></progress>`:''}</div><div class="item-side"><div class="actions">${cfg.paid?`<button type="button" onclick="togglePaid('${key}','${x.id}')">${x.paid?'↩ تراجع':doneBtn}</button>`:''}${key==='goals'?`<button type="button" onclick="openDeposit('${x.id}')">+ إيداع</button>`:''}<button type="button" onclick="openForm('${key}','${x.id}')">تعديل</button><button type="button" onclick="delItem('${key}','${x.id}')">حذف</button></div><div class="amount ${cls}">${sign}${fmt(x.amount)}</div></div></div>`;
  }).join(''):'<div class="empty">لا شيء هنا بعد. اضغط زر الإضافة للبدء.</div>');
 }
 function renderAll(){renderHome();Object.keys(SECTIONS).forEach(renderSection)}
@@ -1521,6 +1524,7 @@ window.delItem=async(key,id)=>{
 window.togglePaid=(key,id)=>{
  const x=db[key].find(i=>i.id===id);if(!x)return;
  x.paid=!x.paid;
+ delete x.archived;
  if(x.paid)x.paidDate=new Date().toISOString().slice(0,10);
  else delete x.paidDate;
  save();renderAll();
@@ -1686,6 +1690,7 @@ function sanitizeImported(raw){
    if(k==='goals'){const s=+x.saved||0;if(!isFinite(s)||s<0||s>MAX_AMOUNT)throw new Error('bad');item.saved=Math.round(s*100)/100}
    if(x.paid===true){
     item.paid=true;
+    if(x.archived===true)item.archived=true;
     if(x.paidDate&&/^\d{4}-\d{2}-\d{2}$/.test(x.paidDate)&&!isNaN(new Date(x.paidDate+'T00:00:00')))item.paidDate=x.paidDate;
    }
    return item;
@@ -2222,11 +2227,12 @@ const monthArchiveTab=document.getElementById('monthArchiveTab');
 function getCurrentMonthSnap(){
  const inc=sum(db.transactions.filter(x=>x.type==='income'));
  const exp=sum(db.transactions.filter(x=>x.type==='expense'));
- const paidAll=SPEND_SECS.reduce((s,sec)=>s+sum((db[sec]||[]).filter(x=>x.paid)),0);
+ const paidAll=SPEND_SECS.reduce((s,sec)=>s+sum((db[sec]||[]).filter(x=>x.paid&&!x.archived)),0);
  const spent=Math.round((exp+paidAll)*100)/100;
  const left=Math.round((inc-spent)*100)/100;
  const totals={};
- collectSpendEntries('all').forEach(e=>{totals[e.catId]=(totals[e.catId]||0)+e.amt});
+ db.transactions.forEach(x=>{if(x.type==='expense'&&(+x.amount||0)>0){const id=getTxCat(x,'transactions').id;totals[id]=(totals[id]||0)+(+x.amount)}});
+ SPEND_SECS.forEach(sec=>{(db[sec]||[]).forEach(x=>{if(x.paid&&!x.archived&&(+x.amount||0)>0){const id=getTxCat(x,sec).id;totals[id]=(totals[id]||0)+(+x.amount)}})});
  const topPair=Object.entries(totals).sort((a,b)=>b[1]-a[1])[0];
  const topCat=topPair&&CAT_MAP[topPair[0]]?{id:topPair[0],icon:CAT_MAP[topPair[0]].icon,name:CAT_MAP[topPair[0]].name,amt:Math.round(topPair[1]*100)/100}:null;
  return {inc:Math.round(inc*100)/100,spent,left,topCat};
@@ -2303,9 +2309,10 @@ document.getElementById('monthStartBtn').onclick=async()=>{
   saveHistory();
  }
  if(doResetPaid){
-  ['commitments','essentials'].forEach(k=>db[k].forEach(x=>{delete x.paid;delete x.paidDate}));
+  ['commitments','essentials'].forEach(k=>db[k].forEach(x=>{delete x.paid;delete x.paidDate;delete x.archived}));
  }
  if(doClearTx){
+  SPEND_SECS.forEach(k=>(db[k]||[]).forEach(x=>{if(x.paid)x.archived=true}));
   db.transactions=[];
   if(doRollover&&snap.left>0){
    db.transactions.push({id:Date.now().toString(36)+'ro',title:'رصيد مرحّل من '+label,amount:snap.left,type:'income',date:new Date().toISOString().slice(0,10),note:'ترحيل تلقائي عند بدء شهر جديد'});
