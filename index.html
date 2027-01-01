@@ -55,7 +55,14 @@ header h1{margin:0;font-size:1.22rem;line-height:1.15;color:var(--brand2);font-w
 html[data-theme="dark"] header h1{color:var(--text)}
 .local-pill{display:inline-flex;align-items:center;gap:3px;font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:999px;background:#e6f4f1;color:#065f46;white-space:nowrap}
 html[data-theme="dark"] .local-pill{background:#123c30;color:#a7f3d0}
-header p{margin:2px 0 0;color:var(--muted);font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header p{margin:2px 0 0;color:var(--muted);font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:4px}
+.hdr-date-btn{border:0;background:transparent;color:var(--muted);padding:0;margin:0;font:inherit;font-weight:700;display:inline-flex;align-items:center;cursor:pointer;line-height:1.3;min-height:22px;max-width:100%}
+.hdr-date-btn:hover{color:var(--brand)}
+.hdr-date-txt{display:inline-block;transition:opacity .24s ease,transform .24s ease}
+.hdr-date-txt.swap{opacity:0;transform:translateY(-4px)}
+.hdr-sub-extra{color:var(--muted);font-weight:500}
+@media(max-width:520px){.hdr-sub-extra{display:none}}
+@media(prefers-reduced-motion:reduce){.hdr-date-txt{transition:none}}
 .header-actions{display:flex;align-items:center;gap:7px;flex:none}
 .icon-btn{min-width:44px;min-height:44px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);color:var(--brand);display:inline-flex;align-items:center;justify-content:center;padding:0;transition:background .15s,border-color .15s}
 .icon-btn:hover{border-color:var(--brand)}
@@ -1623,6 +1630,10 @@ function hijriText(d){
  try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(d)}
  catch(e){return ''}
 }
+function gregText(d){
+ try{return new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(d)+' م'}
+ catch(e){return dateText(d)+' م'}
+}
 function hijriShort(d){
  try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long'}).format(d)}
  catch(e){return ''}
@@ -2160,9 +2171,41 @@ window.sendQattaReminder=id=>{
  const txt=buildQattaReminderText(x,ibanInfo);
  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');
 };
-function renderHome(){
+let hdrCalMode='hijri',hdrDateTimer=null,hdrSwapTimeout=null;
+function paintHeaderDate(animate=false){
+ const txtEl=document.getElementById('hdrDateTxt');
+ const btnEl=document.getElementById('hdrDateBtn');
+ if(!txtEl)return;
+ const now=new Date(),ht=hijriText(now),gt=gregText(now);
+ const nextTxt=hdrCalMode==='hijri'?(ht||gt):gt;
+ if(btnEl)btnEl.setAttribute('aria-label',hdrCalMode==='hijri'?'التاريخ الهجري — اضغط للتحويل إلى الميلادي':'التاريخ الميلادي — اضغط للتحويل إلى الهجري');
+ if(!animate){txtEl.textContent=nextTxt;txtEl.classList.remove('swap');return}
+ clearTimeout(hdrSwapTimeout);
+ txtEl.classList.add('swap');
+ hdrSwapTimeout=setTimeout(()=>{txtEl.textContent=nextTxt;txtEl.classList.remove('swap')},210);
+}
+function stepHeaderDate(){
+ if(!hijriText(new Date()))return;
+ hdrCalMode=hdrCalMode==='hijri'?'greg':'hijri';
+ paintHeaderDate(true);
+}
+function startHeaderDateCycle(){
+ clearInterval(hdrDateTimer);
+ if(!hijriText(new Date()))return;
+ hdrDateTimer=setInterval(()=>{if(!document.hidden)stepHeaderDate()},4000);
+}
+function initHeaderDate(){
  const hSub=document.getElementById('headerSub');
- if(hSub){const ht=hijriText(new Date());hSub.textContent=ht?(ht+' • مصاريفك بخصوصية'):'إدارة مصاريفك وأهدافك بخصوصية'}
+ if(!hSub)return;
+ if(!document.getElementById('hdrDateBtn')){
+  hSub.innerHTML='<button type="button" id="hdrDateBtn" class="hdr-date-btn" title="اضغط للتبديل بين الهجري والميلادي"><span id="hdrDateTxt" class="hdr-date-txt"></span></button><span class="hdr-sub-extra">• مصاريفك بخصوصية</span>';
+  document.getElementById('hdrDateBtn').addEventListener('click',()=>{stepHeaderDate();startHeaderDateCycle()});
+  startHeaderDateCycle();
+ }
+ paintHeaderDate(false);
+}
+function renderHome(){
+ initHeaderDate();
  const SAUDI=getSaudiDates();
  const pinTotal=saudiPins.ids.length+(saudiPins.customDay?1:0);
  const spBtn=document.getElementById('saudiPinBtn');
