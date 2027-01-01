@@ -732,6 +732,34 @@ html[data-theme="dark"] .um-tag{background:#10b981;color:#04241a}
  .icon-btn{min-width:34px;min-height:34px;border-radius:9px}
  .icon-btn svg{width:17px;height:17px}
 }
+/* Advanced Search Filter Bar & Panel in Transactions */
+.tx-search-row{display:flex;align-items:center;gap:7px;margin:8px 0 6px}
+.tx-search-row .tx-search-wrap{flex:1;min-width:0;margin:0}
+.tx-adv-btn{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:42px;padding:0 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font-size:.82rem;font-weight:800;white-space:nowrap;transition:border-color .15s,background .15s}
+.tx-adv-btn svg{width:16px;height:16px;flex:none;color:var(--brand)}
+.tx-adv-btn.has,.tx-adv-btn.open{border-color:var(--brand);background:#e6f4f1;color:#065f46}
+html[data-theme="dark"] .tx-adv-btn.has,
+html[data-theme="dark"] .tx-adv-btn.open{background:#123c30;border-color:#34d399;color:#a7f3d0}
+.tx-adv-badge{background:#065f46;color:#fff;border-radius:999px;padding:1px 6px;font-size:.69rem;font-weight:900}
+html[data-theme="dark"] .tx-adv-badge{background:#10b981;color:#04241a}
+.tx-adv-panel{display:none;background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:12px;margin:0 0 9px;box-shadow:var(--shadow)}
+.tx-adv-panel.open{display:block}
+.tx-adv-lbl{display:block;font-size:.76rem;font-weight:800;color:var(--muted);margin:0 0 6px}
+.tx-adv-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tx-adv-pills button{min-height:34px;padding:4px 10px;border:1px solid var(--border);border-radius:999px;background:var(--surface2);color:var(--text);font-size:.75rem;font-weight:800}
+.tx-adv-pills button.active{background:#065f46;border-color:#065f46;color:#fff}
+html[data-theme="dark"] .tx-adv-pills button.active{background:#10b981;border-color:#10b981;color:#04241a}
+.tx-adv-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.tx-adv-grid2 label{margin:0 0 3px;font-size:.74rem;color:var(--muted)}
+.tx-adv-grid2 input,.tx-adv-panel select{min-height:40px;padding:7px 9px;font-size:.83rem}
+.tx-adv-chk{display:flex;align-items:center;gap:8px;margin:8px 0 10px;font-size:.8rem;font-weight:800;cursor:pointer}
+.tx-adv-chk input{width:18px;height:18px;min-height:18px;margin:0;accent-color:#065f46}
+html[data-theme="dark"] .tx-adv-chk input{accent-color:#34d399}
+.tx-adv-foot{display:flex;gap:7px;padding-top:8px;border-top:1px dashed var(--border)}
+.tx-adv-foot button{flex:1;min-height:38px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:.8rem;font-weight:800}
+.tx-adv-foot .tx-adv-done{background:#065f46;border-color:#065f46;color:#fff}
+html[data-theme="dark"] .tx-adv-foot .tx-adv-done{background:#10b981;border-color:#10b981;color:#04241a}
+.tx-meta-clr{border:1px solid var(--border);background:var(--surface);color:var(--danger);border-radius:999px;padding:2px 8px;min-height:26px;font-size:.71rem;font-weight:800}
 @media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -2432,19 +2460,76 @@ const SECTIONS={
 };
 const sorted=list=>[...list].sort((a,b)=>(a.paid?1:0)-(b.paid?1:0)||(a.priority||999)-(b.priority||999));
 let txSearchQuery='';
+const txAdv={open:false,datePreset:'all',dateFrom:'',dateTo:'',minAmt:'',maxAmt:'',sort:'newest',onlyRecurring:false};
 const newestTx=list=>[...list].reverse().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+function countTxAdvActive(){
+ let n=0;
+ if(txAdv.datePreset!=='all'||txAdv.dateFrom||txAdv.dateTo)n++;
+ if(txAdv.minAmt!==''||txAdv.maxAmt!=='')n++;
+ if(txAdv.sort!=='newest')n++;
+ if(txAdv.onlyRecurring)n++;
+ return n;
+}
+function getTxDateBounds(){
+ const now=new Date(),today=dateIso(now);
+ if(txAdv.datePreset==='today')return {from:today,to:today,lbl:'اليوم'};
+ if(txAdv.datePreset==='week'){
+  const w=dateIso(new Date(now.getFullYear(),now.getMonth(),now.getDate()-6));
+  return {from:w,to:today,lbl:'آخر 7 أيام'};
+ }
+ if(txAdv.datePreset==='month'){
+  const ym=today.slice(0,7);
+  return {from:ym+'-01',to:ym+'-31',lbl:'هذا الشهر'};
+ }
+ if(txAdv.dateFrom||txAdv.dateTo){
+  const lbl=(txAdv.dateFrom&&txAdv.dateTo)?(txAdv.dateFrom+' ← '+txAdv.dateTo):(txAdv.dateFrom?'من '+txAdv.dateFrom:'حتى '+txAdv.dateTo);
+  return {from:txAdv.dateFrom||'',to:txAdv.dateTo||'',lbl};
+ }
+ return {from:'',to:'',lbl:''};
+}
 function filterTxList(){
  const activeCat=secCatFilter.transactions||'all';
  const q=txSearchQuery.trim().toLowerCase();
- return newestTx(db.transactions).filter(x=>{
+ const bounds=getTxDateBounds();
+ const minA=txAdv.minAmt!==''?+txAdv.minAmt:null;
+ const maxA=txAdv.maxAmt!==''?+txAdv.maxAmt:null;
+ let list=newestTx(db.transactions).filter(x=>{
   if(txFilter!=='all'&&x.type!==txFilter)return false;
   if(activeCat!=='all'&&(x.type!=='expense'||getTxCat(x,'transactions').id!==activeCat))return false;
+  if(txAdv.onlyRecurring&&!x.recurring)return false;
+  const d=String(x.date||'');
+  if(bounds.from&&(!d||d<bounds.from))return false;
+  if(bounds.to&&(!d||d>bounds.to))return false;
+  const amt=+x.amount||0;
+  if(minA!==null&&isFinite(minA)&&amt<minA)return false;
+  if(maxA!==null&&isFinite(maxA)&&amt>maxA)return false;
   if(!q)return true;
   const catName=x.type==='expense'?getTxCat(x,'transactions').name:'دخل';
-  const hay=(String(x.title||'')+' '+String(x.note||'')+' '+String(x.date||'')+' '+catName).toLowerCase();
+  const hay=(String(x.title||'')+' '+String(x.note||'')+' '+d+' '+catName).toLowerCase();
   return hay.includes(q);
  });
+ if(txAdv.sort==='oldest')list=[...list].sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')));
+ else if(txAdv.sort==='high')list=[...list].sort((a,b)=>(+b.amount||0)-(+a.amount||0));
+ else if(txAdv.sort==='low')list=[...list].sort((a,b)=>(+a.amount||0)-(+b.amount||0));
+ return list;
 }
+window.setTxDatePreset=p=>{
+ txAdv.datePreset=p;
+ if(p!=='custom'){txAdv.dateFrom='';txAdv.dateTo=''}
+ renderSection('transactions');
+};
+window.clearTxAdv=()=>{
+ txAdv.datePreset='all';txAdv.dateFrom='';txAdv.dateTo='';txAdv.minAmt='';txAdv.maxAmt='';txAdv.sort='newest';txAdv.onlyRecurring=false;
+ txSearchQuery='';
+ renderSection('transactions');
+};
+window.toggleTxAdv=()=>{
+ txAdv.open=!txAdv.open;
+ const p=document.getElementById('txAdvPanel');
+ const b=document.getElementById('txAdvBtn');
+ if(p)p.classList.toggle('open',txAdv.open);
+ if(b){b.classList.toggle('open',txAdv.open);b.setAttribute('aria-expanded',txAdv.open?'true':'false')}
+};
 window.repeatTx=id=>{
  const src=db.transactions.find(i=>i.id===id);if(!src)return;
  const copy={
@@ -2465,27 +2550,38 @@ function renderTxCardHtml(x){
  const recBtn=x.recurring?`<button type="button" onclick="repeatTx('${x.id}')">🔁 تكرار</button>`:'';
  return `<div class="item"><div class="item-main"><b>${x.type==='income'?'💵 ':'🧾 '}${esc(x.title)}</b>${catBadge}${recBadge}<br><span class="small">${x.date?dateText(new Date(x.date+'T00:00:00')):''}${x.note?' • '+esc(x.note):''}</span></div><div class="item-side"><div class="actions">${recBtn}<button type="button" onclick="openForm('transactions','${x.id}')">تعديل</button><button type="button" onclick="delItem('transactions','${x.id}')">حذف</button></div><div class="amount ${cls}">${sign}${fmt(x.amount)}</div></div></div>`;
 }
+function syncTxAdvBtnBadge(){
+ const b=document.getElementById('txAdvBtn');if(!b)return;
+ const cnt=countTxAdvActive();
+ b.classList.toggle('has',cnt>0);
+ const bdg=document.getElementById('txAdvBadge');
+ if(bdg){bdg.textContent=cnt?String(cnt):'';bdg.style.display=cnt?'':'none'}
+}
 function updateTxSearchResults(){
  const wrap=document.getElementById('txListWrap');
  const meta=document.getElementById('txSearchMeta');
  const clr=document.getElementById('txSearchClear');
  if(!wrap||!meta)return;
  const q=txSearchQuery.trim();
+ const advCnt=countTxAdvActive();
  if(clr)clr.classList.toggle('show',Boolean(q));
+ syncTxAdvBtnBadge();
  const matched=filterTxList();
- if(q){
+ if(q||advCnt>0){
   const sExp=sum(matched.filter(x=>x.type==='expense'));
   const sInc=sum(matched.filter(x=>x.type==='income'));
   const parts=[];
   if(sExp>0)parts.push(`<span class="expense">الصرف: − ${fmt(sExp)}</span>`);
   if(sInc>0)parts.push(`<span class="income">الدخل: + ${fmt(sInc)}</span>`);
-  meta.innerHTML=`<div class="tx-search-meta"><span>🔍 نتائج «${esc(q)}»: ${matched.length}</span><span>${parts.join(' • ')||'0 ر.س'}</span></div>`;
+  const bounds=getTxDateBounds();
+  const titleTxt=q?`🔍 نتائج «${esc(q)}»`:(bounds.lbl?`📅 تصفية (${esc(bounds.lbl)})`:'🎛️ نتائج التصفية');
+  meta.innerHTML=`<div class="tx-search-meta"><span>${titleTxt}: ${matched.length}</span><span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">${parts.join(' • ')||'0 ر.س'} <button type="button" class="tx-meta-clr" onclick="clearTxAdv()">مسح ✕</button></span></div>`;
  }else{
   meta.innerHTML='';
  }
  wrap.innerHTML=matched.length
   ?matched.map(renderTxCardHtml).join('')
-  :(q?'<div class="empty">لا توجد حركات تطابق البحث «'+esc(q)+'».</div>':'<div class="empty">لا شيء هنا بعد. اضغط زر الإضافة للبدء.</div>');
+  :((q||advCnt>0)?'<div class="empty">لا توجد حركات تطابق البحث أو التصفية الحالية.</div>':'<div class="empty">لا شيء هنا بعد. اضغط زر الإضافة للبدء.</div>');
 }
 function calcRecentSpend(){
  const now=new Date();
@@ -2533,7 +2629,43 @@ function renderSection(key){
    <button type="button" class="${activeCat==='all'?'active':''}" onclick="setSecCatFilter('transactions','all')">كل الفئات</button>
    ${EXPENSE_CATS.map(c=>`<button type="button" class="${activeCat===c.id?'active':''}" onclick="setSecCatFilter('transactions','${c.id}')">${c.icon} ${c.name}</button>`).join('')}
   </div>`:'';
-  const searchBar=`<div class="tx-search-wrap"><span class="tx-search-ico" aria-hidden="true">🔍</span><input id="txSearchInput" class="tx-search-in" type="search" value="${esc(txSearchQuery)}" placeholder="ابحث في الحركات (مثال: بنده، ستاربكس، نت...)" aria-label="البحث في الحركات"><button type="button" id="txSearchClear" class="tx-search-clr${txSearchQuery?' show':''}" aria-label="مسح البحث">✕</button></div><div id="txSearchMeta"></div>`;
+  const advCnt=countTxAdvActive();
+  const showCustomDates=txAdv.datePreset==='custom'||txAdv.dateFrom||txAdv.dateTo;
+  const searchBar=`<div class="tx-search-row">
+   <div class="tx-search-wrap"><span class="tx-search-ico" aria-hidden="true">🔍</span><input id="txSearchInput" class="tx-search-in" type="search" value="${esc(txSearchQuery)}" placeholder="ابحث في الحركات..." aria-label="البحث في الحركات"><button type="button" id="txSearchClear" class="tx-search-clr${txSearchQuery?' show':''}" aria-label="مسح البحث">✕</button></div>
+   <button type="button" id="txAdvBtn" class="tx-adv-btn${advCnt?' has':''}${txAdv.open?' open':''}" onclick="toggleTxAdv()" aria-expanded="${txAdv.open?'true':'false'}" aria-controls="txAdvPanel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h10M10 18h4"/></svg>
+    <span>تصفية</span>
+    <span class="tx-adv-badge" id="txAdvBadge" style="${advCnt?'':'display:none'}">${advCnt||''}</span>
+   </button>
+  </div>
+  <div id="txAdvPanel" class="tx-adv-panel${txAdv.open?' open':''}" role="region" aria-label="خيارات التصفية المتقدمة">
+   <span class="tx-adv-lbl">📅 التاريخ / الفترة</span>
+   <div class="tx-adv-pills">
+    ${[['all','الكل'],['today','اليوم'],['week','آخر 7 أيام'],['month','هذا الشهر'],['custom','تاريخ محدد']].map(([v,t])=>`<button type="button" class="${txAdv.datePreset===v?'active':''}" onclick="setTxDatePreset('${v}')">${t}</button>`).join('')}
+   </div>
+   <div class="tx-adv-grid2" id="txCustomDateRow" style="${showCustomDates?'':'display:none'}">
+    <div><label for="txDateFrom">من تاريخ</label><input id="txDateFrom" type="date" value="${esc(txAdv.dateFrom)}"></div>
+    <div><label for="txDateTo">إلى تاريخ</label><input id="txDateTo" type="date" value="${esc(txAdv.dateTo)}"></div>
+   </div>
+   <div class="tx-adv-grid2">
+    <div><label for="txMinAmt">أقل مبلغ (ر.س)</label><input id="txMinAmt" type="number" min="0" step="1" inputmode="decimal" value="${esc(txAdv.minAmt)}" placeholder="مثال: 50"></div>
+    <div><label for="txMaxAmt">أعلى مبلغ (ر.س)</label><input id="txMaxAmt" type="number" min="0" step="1" inputmode="decimal" value="${esc(txAdv.maxAmt)}" placeholder="مثال: 500"></div>
+   </div>
+   <label for="txSortSel" class="tx-adv-lbl">↕️ ترتيب الحركات</label>
+   <select id="txSortSel">
+    <option value="newest"${txAdv.sort==='newest'?' selected':''}>الأحدث تاريخًا</option>
+    <option value="oldest"${txAdv.sort==='oldest'?' selected':''}>الأقدم تاريخًا</option>
+    <option value="high"${txAdv.sort==='high'?' selected':''}>الأعلى مبلغًا</option>
+    <option value="low"${txAdv.sort==='low'?' selected':''}>الأقل مبلغًا</option>
+   </select>
+   <label class="tx-adv-chk"><input type="checkbox" id="txOnlyRec"${txAdv.onlyRecurring?' checked':''}><span>🔁 الحركات الشهرية المتكررة فقط</span></label>
+   <div class="tx-adv-foot">
+    <button type="button" onclick="clearTxAdv()">مسح الكل</button>
+    <button type="button" class="tx-adv-done" onclick="toggleTxAdv()">تم ✓</button>
+   </div>
+  </div>
+  <div id="txSearchMeta"></div>`;
   header=`${paceBar}<div class="summary">
    <div class="stat"><span class="small">إجمالي الدخل</span><b class="income">+ ${fmt(inc)}</b></div>
    <div class="stat"><span class="small">إجمالي الصرف</span><b class="expense">− ${fmt(totalSpent)}</b></div>
@@ -2547,6 +2679,15 @@ function renderSection(key){
   const sClr=document.getElementById('txSearchClear');
   if(sInp)sInp.addEventListener('input',()=>{txSearchQuery=sInp.value;updateTxSearchResults()});
   if(sClr)sClr.onclick=()=>{txSearchQuery='';if(sInp){sInp.value='';sInp.focus()}updateTxSearchResults()};
+  const dFrom=document.getElementById('txDateFrom'),dTo=document.getElementById('txDateTo');
+  const mMin=document.getElementById('txMinAmt'),mMax=document.getElementById('txMaxAmt');
+  const sSort=document.getElementById('txSortSel'),cRec=document.getElementById('txOnlyRec');
+  if(dFrom)dFrom.addEventListener('change',()=>{txAdv.datePreset='custom';txAdv.dateFrom=dFrom.value;updateTxSearchResults()});
+  if(dTo)dTo.addEventListener('change',()=>{txAdv.datePreset='custom';txAdv.dateTo=dTo.value;updateTxSearchResults()});
+  if(mMin)mMin.addEventListener('input',()=>{txAdv.minAmt=mMin.value.trim();updateTxSearchResults()});
+  if(mMax)mMax.addEventListener('input',()=>{txAdv.maxAmt=mMax.value.trim();updateTxSearchResults()});
+  if(sSort)sSort.addEventListener('change',()=>{txAdv.sort=sSort.value;updateTxSearchResults()});
+  if(cRec)cRec.addEventListener('change',()=>{txAdv.onlyRecurring=cRec.checked;updateTxSearchResults()});
   updateTxSearchResults();
   return;
  }else if(cfg.paid){
