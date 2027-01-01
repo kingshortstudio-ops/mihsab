@@ -982,7 +982,7 @@ html[data-theme="dark"] .tx-adv-foot .tx-adv-done{background:#10b981;border-colo
 <label id="amountLabel" for="f-amount">المبلغ (ريال)</label><input id="f-amount" type="number" min="0.01" max="10000000" step="0.01" required>
 <div id="saved-wrap"><label for="f-saved">المبلغ المدخر حتى الآن (ريال)</label><input id="f-saved" type="number" min="0" max="10000000" step="0.01" value="0"></div>
 <div id="date-wrap"><label for="f-date">التاريخ</label><input id="f-date" type="date"></div>
-<div id="f-recurring-wrap"><label class="rec-check"><input type="checkbox" id="f-recurring"><span>🔁 تكرار شهريًا (تُعاد إضافتها تلقائيًا عند بدء شهر جديد)</span></label></div>
+<div id="f-recurring-wrap"><label class="rec-check"><input type="checkbox" id="f-recurring"><span>🔁 تكرار شهريًا (يُعاد فتحه تلقائيًا عند بدء شهر جديد)</span></label></div>
 <div id="day-wrap"><label for="f-day">يوم الاستحقاق كل شهر</label><input id="f-day" type="number" min="1" max="31" step="1" placeholder="مثال: 25"></div>
 <div id="priority-wrap"><label for="f-priority">الأولوية</label><select id="f-priority"><option value="">بدون أولوية</option></select></div>
 <label for="f-note">ملاحظة (اختياري)</label><textarea id="f-note" rows="2" maxlength="300"></textarea>
@@ -1149,10 +1149,9 @@ html[data-theme="dark"] .tx-adv-foot .tx-adv-done{background:#10b981;border-colo
    <div id="mSummary" class="m-summary"></div>
    <div class="m-checks">
     <label class="m-check"><input type="checkbox" id="m-archive" checked><span>أرشفة ملخص الشهر الحالي<small>يحفظ الدخل والصرف والصافي وأكثر فئة للمقارنة بالشهر القادم.</small></span></label>
-    <label class="m-check"><input type="checkbox" id="m-reset-paid" checked><span>إعادة فتح الالتزامات والمستلزمات الشهرية<small>تصفير علامة (✓) فقط بدون حذف أي بند لتستعد للشهر الجديد.</small></span></label>
+    <label class="m-check"><input type="checkbox" id="m-reset-paid" checked><span>إعادة فتح الالتزامات والمستلزمات المتكررة شهريًا<small>تصفير علامة (✓) للبنود المعلّمة بـ «تكرار شهري» فقط لتستعد للشهر الجديد.</small></span></label>
     <label class="m-check"><input type="checkbox" id="m-clear-tx" checked><span>بدء سجل حركات جديد لهذا الشهر<small>يمسح حركات الشهر الماضي بعد حفظ ملخصها في الأرشيف.</small></span></label>
     <label class="m-check" id="m-rollover-wrap"><input type="checkbox" id="m-rollover" checked><span id="m-rollover-lbl">ترحيل المتبقي كرصيد افتتاحي<small>يضيف الصافي المتبقي كدخل افتتاحي في الشهر الجديد.</small></span></label>
-    <label class="m-check" id="m-recur-wrap" style="display:none"><input type="checkbox" id="m-recur" checked><span id="m-recur-lbl">🔁 تكرار الحركات الشهرية الثابتة<small>يعيد إضافة الدخل والمصاريف المعلّمة بـ «تكرار شهري» بتاريخ اليوم.</small></span></label>
    </div>
    <div class="form-actions">
     <button type="button" class="cancel" id="monthCloseBtn">إغلاق</button>
@@ -2460,14 +2459,13 @@ const SECTIONS={
 };
 const sorted=list=>[...list].sort((a,b)=>(a.paid?1:0)-(b.paid?1:0)||(a.priority||999)-(b.priority||999));
 let txSearchQuery='';
-const txAdv={open:false,datePreset:'all',dateFrom:'',dateTo:'',minAmt:'',maxAmt:'',sort:'newest',onlyRecurring:false};
+const txAdv={open:false,datePreset:'all',dateFrom:'',dateTo:'',minAmt:'',maxAmt:'',sort:'newest'};
 const newestTx=list=>[...list].reverse().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
 function countTxAdvActive(){
  let n=0;
  if(txAdv.datePreset!=='all'||txAdv.dateFrom||txAdv.dateTo)n++;
  if(txAdv.minAmt!==''||txAdv.maxAmt!=='')n++;
  if(txAdv.sort!=='newest')n++;
- if(txAdv.onlyRecurring)n++;
  return n;
 }
 function getTxDateBounds(){
@@ -2496,7 +2494,6 @@ function filterTxList(){
  let list=newestTx(db.transactions).filter(x=>{
   if(txFilter!=='all'&&x.type!==txFilter)return false;
   if(activeCat!=='all'&&(x.type!=='expense'||getTxCat(x,'transactions').id!==activeCat))return false;
-  if(txAdv.onlyRecurring&&!x.recurring)return false;
   const d=String(x.date||'');
   if(bounds.from&&(!d||d<bounds.from))return false;
   if(bounds.to&&(!d||d>bounds.to))return false;
@@ -2510,7 +2507,7 @@ function filterTxList(){
  });
  if(txAdv.sort==='oldest')list=[...list].sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')));
  else if(txAdv.sort==='high')list=[...list].sort((a,b)=>(+b.amount||0)-(+a.amount||0));
- else if(txAdv.sort==='low')list=[...list].sort((a,b)=>(+a.amount||0)-(+b.amount||0));
+ else if(txAdv.sort==='low')list=[...list].sort((a,b)=>(+a.amount||0)-(+a.amount||0));
  return list;
 }
 window.setTxDatePreset=p=>{
@@ -2519,7 +2516,7 @@ window.setTxDatePreset=p=>{
  renderSection('transactions');
 };
 window.clearTxAdv=()=>{
- txAdv.datePreset='all';txAdv.dateFrom='';txAdv.dateTo='';txAdv.minAmt='';txAdv.maxAmt='';txAdv.sort='newest';txAdv.onlyRecurring=false;
+ txAdv.datePreset='all';txAdv.dateFrom='';txAdv.dateTo='';txAdv.minAmt='';txAdv.maxAmt='';txAdv.sort='newest';
  txSearchQuery='';
  renderSection('transactions');
 };
@@ -2530,25 +2527,11 @@ window.toggleTxAdv=()=>{
  if(p)p.classList.toggle('open',txAdv.open);
  if(b){b.classList.toggle('open',txAdv.open);b.setAttribute('aria-expanded',txAdv.open?'true':'false')}
 };
-window.repeatTx=id=>{
- const src=db.transactions.find(i=>i.id===id);if(!src)return;
- const copy={
-  id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),
-  type:src.type,title:src.title,amount:src.amount,
-  date:dateIso(new Date()),note:src.note||'',recurring:true
- };
- if(src.type==='expense'&&src.cat)copy.cat=src.cat;
- db.transactions.push(copy);save();renderAll();
- if(copy.type==='expense'&&copy.cat&&checkCatLimitToast(copy.cat))return;
- toast('🔁 تم تكرار «'+copy.title+'» بتاريخ اليوم ✅');
-};
 function renderTxCardHtml(x){
  const sign=x.type==='income'?'+ ':'− ',cls=x.type==='income'?'income':'expense';
  const catObj=x.type==='expense'?getTxCat(x,'transactions'):null;
  const catBadge=catObj?` <span class="cat-pill" style="border-color:${catObj.color}44">${catObj.icon} ${esc(catObj.name)}</span>`:'';
- const recBadge=x.recurring?` <span class="rec-badge">🔁 شهري</span>`:'';
- const recBtn=x.recurring?`<button type="button" onclick="repeatTx('${x.id}')">🔁 تكرار</button>`:'';
- return `<div class="item"><div class="item-main"><b>${x.type==='income'?'💵 ':'🧾 '}${esc(x.title)}</b>${catBadge}${recBadge}<br><span class="small">${x.date?dateText(new Date(x.date+'T00:00:00')):''}${x.note?' • '+esc(x.note):''}</span></div><div class="item-side"><div class="actions">${recBtn}<button type="button" onclick="openForm('transactions','${x.id}')">تعديل</button><button type="button" onclick="delItem('transactions','${x.id}')">حذف</button></div><div class="amount ${cls}">${sign}${fmt(x.amount)}</div></div></div>`;
+ return `<div class="item"><div class="item-main"><b>${x.type==='income'?'💵 ':'🧾 '}${esc(x.title)}</b>${catBadge}<br><span class="small">${x.date?dateText(new Date(x.date+'T00:00:00')):''}${x.note?' • '+esc(x.note):''}</span></div><div class="item-side"><div class="actions"><button type="button" onclick="openForm('transactions','${x.id}')">تعديل</button><button type="button" onclick="delItem('transactions','${x.id}')">حذف</button></div><div class="amount ${cls}">${sign}${fmt(x.amount)}</div></div></div>`;
 }
 function syncTxAdvBtnBadge(){
  const b=document.getElementById('txAdvBtn');if(!b)return;
@@ -2659,7 +2642,6 @@ function renderSection(key){
     <option value="high"${txAdv.sort==='high'?' selected':''}>الأعلى مبلغًا</option>
     <option value="low"${txAdv.sort==='low'?' selected':''}>الأقل مبلغًا</option>
    </select>
-   <label class="tx-adv-chk"><input type="checkbox" id="txOnlyRec"${txAdv.onlyRecurring?' checked':''}><span>🔁 الحركات الشهرية المتكررة فقط</span></label>
    <div class="tx-adv-foot">
     <button type="button" onclick="clearTxAdv()">مسح الكل</button>
     <button type="button" class="tx-adv-done" onclick="toggleTxAdv()">تم ✓</button>
@@ -2681,13 +2663,12 @@ function renderSection(key){
   if(sClr)sClr.onclick=()=>{txSearchQuery='';if(sInp){sInp.value='';sInp.focus()}updateTxSearchResults()};
   const dFrom=document.getElementById('txDateFrom'),dTo=document.getElementById('txDateTo');
   const mMin=document.getElementById('txMinAmt'),mMax=document.getElementById('txMaxAmt');
-  const sSort=document.getElementById('txSortSel'),cRec=document.getElementById('txOnlyRec');
+  const sSort=document.getElementById('txSortSel');
   if(dFrom)dFrom.addEventListener('change',()=>{txAdv.datePreset='custom';txAdv.dateFrom=dFrom.value;updateTxSearchResults()});
   if(dTo)dTo.addEventListener('change',()=>{txAdv.datePreset='custom';txAdv.dateTo=dTo.value;updateTxSearchResults()});
   if(mMin)mMin.addEventListener('input',()=>{txAdv.minAmt=mMin.value.trim();updateTxSearchResults()});
   if(mMax)mMax.addEventListener('input',()=>{txAdv.maxAmt=mMax.value.trim();updateTxSearchResults()});
   if(sSort)sSort.addEventListener('change',()=>{txAdv.sort=sSort.value;updateTxSearchResults()});
-  if(cRec)cRec.addEventListener('change',()=>{txAdv.onlyRecurring=cRec.checked;updateTxSearchResults()});
   updateTxSearchResults();
   return;
  }else if(cfg.paid){
@@ -2716,6 +2697,7 @@ function renderSection(key){
  (list.length?list.map(x=>{
   const catObj=cfg.cat?getTxCat(x,key):null;
   const catBadge=catObj?` <span class="cat-pill" style="border-color:${catObj.color}44">${catObj.icon} ${catObj.name}</span>`:'';
+  const recBadge=(key==='commitments'||key==='essentials')&&x.recurring===true?' <span class="rec-badge">🔁 شهري</span>':'';
   const paidTag=x.paid?`<span class="badge paid-badge">${x.archived?'مسدّد (شهر سابق) ✓':doneBadge}</span>`:'';
   const waRem=key==='receivables'&&!x.paid?`<button type="button" class="wa-rem-btn" onclick="sendQattaReminder('${x.id}')">💬 تذكير</button>`:'';
   const debtPayBtn=key==='debts'&&!x.paid?`<button type="button" onclick="openDebtPay('${x.id}')">💳 دفعة</button>`:'';
@@ -2723,7 +2705,7 @@ function renderSection(key){
    ?(x.paid?`<br><span class="small">سُدِّد بالكامل من أصل ${fmt(x.origAmount)} ✓</span>`
     :`<br><span class="small">سُدِّد ${fmt(x.paidTotal)} من ${fmt(x.origAmount)} (${Math.min(99,Math.round((x.paidTotal/x.origAmount)*100))}%)</span><progress max="${x.origAmount}" value="${Math.min(x.paidTotal,x.origAmount)}"></progress>`)
    :'';
-  return `<div class="item${x.paid?' paid':''}"><div class="item-main"><b>${esc(x.title)}</b>${catBadge} ${x.priority?`<span class="badge">الأولوية ${x.priority}</span>`:''} ${paidTag}<br><span class="small">${x.date?dateText(new Date(x.date+'T00:00:00')):''}${x.day?'يوم '+x.day+' من كل شهر':''}${x.note?' • '+esc(x.note):''}</span>${key==='goals'?`<br><span class="small">ادخرت ${fmt(x.saved||0)} من ${fmt(x.amount)}</span><progress max="${x.amount||1}" value="${Math.min(x.saved||0,x.amount||0)}"></progress>`:''}${debtProg}</div><div class="item-side"><div class="actions">${waRem}${debtPayBtn}${cfg.paid?`<button type="button" onclick="togglePaid('${key}','${x.id}')">${x.paid?'↩ تراجع':doneBtn}</button>`:''}${key==='goals'?`<button type="button" onclick="openDeposit('${x.id}')">+ إيداع</button>`:''}<button type="button" onclick="openForm('${key}','${x.id}')">تعديل</button><button type="button" onclick="delItem('${key}','${x.id}')">حذف</button></div><div class="amount">${fmt(x.amount)}</div></div></div>`;
+  return `<div class="item${x.paid?' paid':''}"><div class="item-main"><b>${esc(x.title)}</b>${catBadge}${recBadge} ${x.priority?`<span class="badge">الأولوية ${x.priority}</span>`:''} ${paidTag}<br><span class="small">${x.date?dateText(new Date(x.date+'T00:00:00')):''}${x.day?'يوم '+x.day+' من كل شهر':''}${x.note?' • '+esc(x.note):''}</span>${key==='goals'?`<br><span class="small">ادخرت ${fmt(x.saved||0)} من ${fmt(x.amount)}</span><progress max="${x.amount||1}" value="${Math.min(x.saved||0,x.amount||0)}"></progress>`:''}${debtProg}</div><div class="item-side"><div class="actions">${waRem}${debtPayBtn}${cfg.paid?`<button type="button" onclick="togglePaid('${key}','${x.id}')">${x.paid?'↩ تراجع':doneBtn}</button>`:''}${key==='goals'?`<button type="button" onclick="openDeposit('${x.id}')">+ إيداع</button>`:''}<button type="button" onclick="openForm('${key}','${x.id}')">تعديل</button><button type="button" onclick="delItem('${key}','${x.id}')">حذف</button></div><div class="amount">${fmt(x.amount)}</div></div></div>`;
  }).join(''):'<div class="empty">لا شيء هنا بعد. اضغط زر الإضافة للبدء.</div>');
 }
 function renderAll(){renderHome();Object.keys(SECTIONS).forEach(renderSection)}
@@ -2762,6 +2744,7 @@ document.getElementById('f-title').addEventListener('input',()=>{
 });
 window.openForm=(key,id,defaultType,defaultTitle='')=>{
  currentKey=key;const cfg=SECTIONS[key],x=db[key].find(i=>i.id===id)||{};
+ const isRecSec=key==='commitments'||key==='essentials';
  catTouched=Boolean(id&&x.cat);
  document.getElementById('formTitle').textContent=(id?'تعديل: ':'إضافة: ')+cfg.title;
  document.getElementById('f-id').value=id||'';
@@ -2770,14 +2753,14 @@ window.openForm=(key,id,defaultType,defaultTitle='')=>{
  document.getElementById('amountLabel').textContent=cfg.amountLabel||'المبلغ (ريال)';
  document.getElementById('f-cat').value=x.cat||(x.title?guessCategory(x.title,x.note,key):(key==='transactions'?'food':(SEC_DEFAULT_CAT[key]||'other')));
  document.getElementById('f-date').value=x.date||dateIso(new Date());
- document.getElementById('f-recurring').checked=Boolean(x.recurring);
+ document.getElementById('f-recurring').checked=isRecSec?(id?x.recurring!==false:true):false;
  document.getElementById('f-day').value=x.day||'';
  document.getElementById('f-saved').value=x.saved||0;
  document.getElementById('f-note').value=x.note||'';
  document.getElementById('f-type-wrap').style.display=cfg.type?'':'none';
  setFormType(x.type||defaultType||'expense');
  document.getElementById('date-wrap').style.display=cfg.date?'':'none';
- document.getElementById('f-recurring-wrap').style.display=key==='transactions'?'':'none';
+ document.getElementById('f-recurring-wrap').style.display=isRecSec?'':'none';
  document.getElementById('day-wrap').style.display=cfg.day?'':'none';
  document.getElementById('saved-wrap').style.display=cfg.saved?'':'none';
  document.getElementById('priority-wrap').style.display=cfg.priority?'':'none';
@@ -2914,10 +2897,10 @@ document.getElementById('form').addEventListener('submit',e=>{
   item.type=document.getElementById('f-type').value;
   if(item.type==='expense')item.cat=document.getElementById('f-cat').value||guessCategory(title,'',key);
   else delete item.cat;
-  if(document.getElementById('f-recurring').checked)item.recurring=true;
  }else if(cfg.cat){
   item.cat=document.getElementById('f-cat').value||guessCategory(title,'',key);
  }
+ if(key==='commitments'||key==='essentials')item.recurring=Boolean(document.getElementById('f-recurring').checked);
  if(cfg.date)item.date=date;
  if(cfg.day)item.day=day;
  if(cfg.saved)item.saved=Math.round(saved*100)/100;
@@ -2927,7 +2910,6 @@ document.getElementById('form').addEventListener('submit',e=>{
  if(id){
   const i=db[key].findIndex(x=>x.id===id);
   const merged={...db[key][i],...item};
-  if(key==='transactions'&&!item.recurring)delete merged.recurring;
   if(key==='transactions'&&item.type==='income')delete merged.cat;
   db[key][i]=merged;
  }else db[key].push(item);
@@ -3182,10 +3164,10 @@ function sanitizeImported(raw,validCats=CAT_MAP){
    if(k==='transactions'){
     item.type=x.type==='income'?'income':'expense';
     if(item.type==='expense'&&x.cat&&validCats[x.cat])item.cat=x.cat;
-    if(x.recurring===true)item.recurring=true;
    }else if(SPEND_SECS.includes(k)&&x.cat&&validCats[x.cat]){
     item.cat=x.cat;
    }
+   if((k==='commitments'||k==='essentials')&&typeof x.recurring==='boolean')item.recurring=x.recurring;
    if(x.date&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&!isNaN(new Date(x.date+'T00:00:00')))item.date=x.date;
    if(x.day&&Number.isInteger(+x.day)&&+x.day>=1&&+x.day<=31)item.day=+x.day;
    if(x.priority&&Number.isInteger(+x.priority)&&+x.priority>0)item.priority=+x.priority;
@@ -3776,21 +3758,8 @@ const mClearTxChk=document.getElementById('m-clear-tx');
 const mRolloverChk=document.getElementById('m-rollover');
 const mRolloverWrap=document.getElementById('m-rollover-wrap');
 const mRolloverLbl=document.getElementById('m-rollover-lbl');
-const mRecurChk=document.getElementById('m-recur');
-const mRecurWrap=document.getElementById('m-recur-wrap');
-const mRecurLbl=document.getElementById('m-recur-lbl');
 const monthArchiveList=document.getElementById('monthArchiveList');
 const monthArchiveTab=document.getElementById('monthArchiveTab');
-function getUniqueRecurringTx(){
- const seen=new Set(),out=[];
- db.transactions.forEach(x=>{
-  if(!x.recurring)return;
-  const sig=[x.type,String(x.title||'').trim(),+x.amount||0,x.cat||''].join('|');
-  if(seen.has(sig))return;
-  seen.add(sig);out.push(x);
- });
- return out;
-}
 function getCurrentMonthSnap(){
  const inc=sum(db.transactions.filter(x=>x.type==='income'));
  const exp=sum(db.transactions.filter(x=>x.type==='expense'));
@@ -3814,13 +3783,6 @@ function syncRolloverVisibility(){
  mRolloverWrap.style.display=show?'':'none';
  if(snap.left>0){
   mRolloverLbl.innerHTML='ترحيل المتبقي ('+fmt(snap.left)+') كرصيد افتتاحي<small>يضيف الصافي المتبقي كدخل افتتاحي في الشهر الجديد.</small>';
- }
- const recs=getUniqueRecurringTx();
- const showRec=mClearTxChk.checked&&recs.length>0;
- if(mRecurWrap)mRecurWrap.style.display=showRec?'':'none';
- if(recs.length&&mRecurLbl){
-  const cntTxt=recs.length===1?'حركة واحدة':(recs.length===2?'حركتان':recs.length+' حركات');
-  mRecurLbl.innerHTML='🔁 تكرار الحركات الشهرية الثابتة ('+cntTxt+')<small>يعيد إضافة الدخل والمصاريف المعلّمة بـ «تكرار شهري» بتاريخ اليوم.</small>';
  }
 }
 function shortNum(n){
@@ -3904,7 +3866,7 @@ window.openMonthModal=(tab='close')=>{
   <div><span>الدخل</span><b class="income">+ ${fmt(snap.inc)}</b></div>
   <div><span>إجمالي الصرف</span><b class="expense">− ${fmt(snap.spent)}</b></div>
   <div><span>المتبقي</span><b>${fmt(snap.left)}</b></div>`;
- mArchiveChk.checked=true;mResetPaidChk.checked=true;mClearTxChk.checked=true;mRolloverChk.checked=snap.left>0;if(mRecurChk)mRecurChk.checked=true;
+ mArchiveChk.checked=true;mResetPaidChk.checked=true;mClearTxChk.checked=true;mRolloverChk.checked=snap.left>0;
  syncRolloverVisibility();
  renderMonthArchive();
  if(!monthDlg.open)monthDlg.showModal();
@@ -3923,17 +3885,19 @@ monthArchiveList.addEventListener('click',async e=>{
 });
 document.getElementById('monthStartBtn').onclick=async()=>{
  const label=mLabelEl.value.trim()||defaultMonthLabel();
- const doArchive=mArchiveChk.checked,doResetPaid=mResetPaidChk.checked,doClearTx=mClearTxChk.checked,doRollover=mRolloverChk.checked,doRecur=Boolean(mRecurChk&&mRecurChk.checked);
+ const doArchive=mArchiveChk.checked,doResetPaid=mResetPaidChk.checked,doClearTx=mClearTxChk.checked,doRollover=mRolloverChk.checked;
  if(!doArchive&&!doResetPaid&&!doClearTx){toast('اختر خيارًا واحدًا على الأقل');return}
  const snap=getCurrentMonthSnap();
- const recurItems=doClearTx&&doRecur?getUniqueRecurringTx():[];
  if(doArchive&&(snap.inc>0||snap.spent>0)){
   historyList.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),label:label.slice(0,40),closedAt:new Date().toISOString(),inc:snap.inc,spent:snap.spent,left:snap.left,topCat:snap.topCat});
   historyList=historyList.slice(0,60);
   saveHistory();
  }
  if(doResetPaid){
-  ['commitments','essentials'].forEach(k=>db[k].forEach(x=>{delete x.paid;delete x.paidDate;delete x.archived}));
+  ['commitments','essentials'].forEach(k=>db[k].forEach(x=>{
+   if(x.recurring!==false){delete x.paid;delete x.paidDate;delete x.archived}
+   else if(x.paid){x.archived=true}
+  }));
  }
  if(doClearTx){
   const todayStr=dateIso(new Date());
@@ -3942,17 +3906,9 @@ document.getElementById('monthStartBtn').onclick=async()=>{
   if(doRollover&&snap.left>0){
    db.transactions.push({id:Date.now().toString(36)+'ro',title:'رصيد مرحّل من '+label,amount:snap.left,type:'income',date:todayStr,note:'ترحيل تلقائي عند بدء شهر جديد'});
   }
-  recurItems.forEach((src,idx)=>{
-   const item={
-    id:Date.now().toString(36)+'rc'+idx+Math.random().toString(36).slice(2,5),
-    type:src.type,title:src.title,amount:src.amount,date:todayStr,note:src.note||'',recurring:true
-   };
-   if(src.type==='expense'&&src.cat)item.cat=src.cat;
-   db.transactions.push(item);
-  });
  }
  save();renderAll();monthDlg.close();
- toast(recurItems.length?'🔄 تم بدء الشهر الجديد وتكرار '+recurItems.length+' حركات ثابتة ✅':'🔄 تم بدء الشهر الجديد بنجاح ✅');
+ toast('🔄 تم بدء الشهر الجديد بنجاح ✅');
 };
 /* 🎯 حدود الميزانية الشهرية للفئات */
 const limitsDlg=document.getElementById('limitsDlg');
@@ -4770,7 +4726,7 @@ const APP_UPDATE={
  subtitle:'الآن يمكنك اختيار شكل الواجهة التي تريحك:',
  items:[
   {icon:WN_ICONS.layout,title:'واجهة مختصرة بسيطة + واجهة كاملة',desc:'اضغط زر الواجهة في أعلى الشاشة بجانب الوضع الداكن للتبديل فورًا بين واجهة هادئة بأزرار كبيرة بدون زحمة، أو الواجهة الكاملة بكل التفاصيل.'},
-  {icon:WN_ICONS.tag,title:'فئاتك المخصصة وتكرار الحركات',desc:'أضف فئاتك الخاصة وعلّم دخلك أو مصاريفك الثابتة بـ «تكرار شهريًا» لتتجدد تلقائيًا كل شهر.'},
+  {icon:WN_ICONS.tag,title:'فئاتك المخصصة وتكرار الالتزامات',desc:'أضف فئاتك الخاصة، وحدّد التزاماتك ومستلزماتك المتكررة شهريًا لتُعاد تلقائيًا مع كل شهر جديد.'},
   {icon:WN_ICONS.shield,title:'تثبيت الخلفية وتذكير النسخ الاحتياطي',desc:'تجميد كامل للخلفية عند فتح أي نافذة، وتذكير لطيف كل 30 يومًا لحفظ نسخة احتياطية.'}
  ]
 };
