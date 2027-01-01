@@ -37,7 +37,7 @@ gtag('config','G-78KY72EQFQ',{
 });
 </script>
 <script>
-(function(){try{var t=localStorage.getItem('mihsab-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}})();
+(function(){try{var t=localStorage.getItem('mihsab-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';if(localStorage.getItem('mihsab-ui-mode')==='simple')document.documentElement.dataset.ui='simple';document.documentElement.dataset.activeTab='home';}catch(e){}})();
 </script>
 <style>
 :root{--bg:#f3f7f5;--surface:#fff;--surface2:#eef5f2;--text:#12312c;--muted:#47635c;--border:#dbe7e2;--brand:#065f46;--brand2:#064e3b;--gold:#d4af37;--danger:#be123c;--danger-bg:#fff1f2;--warn-bg:#fff7e6;--warn-border:#f3d38a;--income:#047857;--expense:#be123c;--shadow:0 2px 10px #0000000d;color-scheme:light}
@@ -86,7 +86,7 @@ html[data-theme="dark"] .tabs button.active{background:#123c30;color:#6ee7b7}
 /* More Sheet Backdrop & Menu */
 .more-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.38);z-index:16;display:none;align-items:flex-end;justify-content:center;padding:12px 12px calc(82px + env(safe-area-inset-bottom))}
 .more-backdrop.open{display:flex}
-.more-sheet{width:min(100%,480px);background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:14px;box-shadow:0 16px 40px rgba(0,0,0,.22)}
+.more-sheet{width:min(100%,480px);max-height:78dvh;overflow-y:auto;background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:14px;box-shadow:0 16px 40px rgba(0,0,0,.22)}
 .more-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding:0 4px}
 .more-head h3{margin:0;font-size:.98rem;color:var(--text)}
 .more-close{min-width:44px;min-height:44px;border:0;border-radius:12px;background:var(--surface2);color:var(--text);font-size:1rem;font-weight:800}
@@ -662,6 +662,76 @@ html[data-theme="dark"] .backup-banner-acts .bk-now{background:#10b981;border-co
 html[data-theme="dark"] .rec-check input{accent-color:#34d399}
 .rec-badge{display:inline-flex;align-items:center;gap:2px;background:#e0f2fe;color:#075985;border-radius:999px;padding:2px 7px;font-size:.7rem;font-weight:800;white-space:nowrap;vertical-align:middle}
 html[data-theme="dark"] .rec-badge{background:#0c354c;color:#bae6fd}
+/* v3.5: Simple (Minimalist / Senior-Friendly) UI Mode & Interface Switcher */
+.simple-home{display:none;max-width:580px;margin:0 auto}
+.simple-more-extra{display:none}
+html[data-ui="simple"] .simple-home{display:block}
+html[data-ui="simple"] .full-only{display:none!important}
+html[data-ui="simple"] #smsOpen{display:none!important}
+html[data-ui="simple"] #tabs{grid-template-columns:repeat(3,1fr)}
+html[data-ui="simple"] #tabbtn-commitments,
+html[data-ui="simple"] #tabbtn-essentials{display:none!important}
+html[data-ui="simple"] .simple-more-extra{display:flex}
+html[data-ui="simple"][data-active-tab="home"] #fabAddTx{display:none!important}
+html[data-ui="simple"] .tx-pace-bar,
+html[data-ui="simple"] .cat-chips,
+html[data-ui="simple"] .sms-quick-btn{display:none!important}
+html[data-ui="simple"] .tx-add-row{grid-template-columns:1fr}
+html[data-ui="simple"] .item-main b{font-size:1.02rem}
+html[data-ui="simple"] .amount{font-size:1.02rem}
+html[data-ui="simple"] .tabs button{font-size:.82rem;min-height:56px}
+.sh-hero{background:linear-gradient(135deg,#065f46,#064e3b);color:#fff;border-radius:22px;padding:20px 18px;text-align:center;box-shadow:0 8px 24px rgba(6,78,59,.2);margin-bottom:13px}
+.sh-hero.deficit{background:linear-gradient(135deg,#9f1239,#881337);box-shadow:0 8px 24px rgba(159,18,57,.22)}
+.sh-lbl{font-size:.94rem;font-weight:800;opacity:.92}
+.sh-bal{font-size:2.15rem;font-weight:900;margin:6px 0 12px;letter-spacing:-.01em;line-height:1.15}
+.sh-minis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sh-mini{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:9px 10px}
+.sh-mini span{display:block;font-size:.76rem;opacity:.88}
+.sh-mini b{display:block;font-size:1.02rem;font-weight:900;margin-top:2px;white-space:nowrap}
+.sh-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:13px}
+.sh-act-btn{min-height:60px;border-radius:17px;border:1.5px solid transparent;font-size:1.02rem;font-weight:900;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 10px;box-shadow:var(--shadow);transition:transform .1s}
+.sh-act-btn:active{transform:scale(.97)}
+.sh-act-exp{background:#fff1f2;color:#be123c;border-color:#fecdd3}
+.sh-act-inc{background:#065f46;color:#fff;border-color:#065f46}
+html[data-theme="dark"] .sh-act-exp{background:#3a1720;color:#fda4af;border-color:#881337}
+html[data-theme="dark"] .sh-act-inc{background:#10b981;color:#04241a;border-color:#10b981}
+.sh-next{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:12px 14px;margin-bottom:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:var(--shadow)}
+.sh-next-main{min-width:0}
+.sh-next-main span{display:block;font-size:.76rem;color:var(--muted);font-weight:700}
+.sh-next-main b{display:block;font-size:.96rem;color:var(--text);margin-top:2px}
+.sh-recent{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.sh-recent-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.sh-recent-head h3{margin:0;font-size:1rem;color:var(--text)}
+.sh-all-btn{border:0;background:transparent;color:var(--brand);font-size:.84rem;font-weight:800;padding:4px 6px}
+.sh-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--border)}
+.sh-row:last-child{border:0;padding-bottom:2px}
+.sh-row-main{min-width:0}
+.sh-row-main b{display:block;font-size:.96rem;color:var(--text);overflow-wrap:anywhere}
+.sh-row-main span{display:block;font-size:.78rem;color:var(--muted);margin-top:2px}
+.sh-row-amt{font-size:.98rem;font-weight:900;white-space:nowrap;flex:none}
+.sh-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
+.sh-tools button{min-height:46px;border:1px solid var(--border);border-radius:13px;background:var(--surface);color:var(--text);font-size:.84rem;font-weight:800;padding:8px 10px}
+html.privacy-mask .sh-bal,
+html.privacy-mask .sh-mini b,
+html.privacy-mask .sh-row-amt{filter:blur(7px);user-select:none;transition:filter .15s}
+#uiModeDlg{width:min(92vw,450px);max-height:88dvh;border:1px solid var(--border);border-radius:22px;box-shadow:0 22px 54px rgba(0,0,0,.28);overflow:hidden}
+.um-list{display:flex;flex-direction:column;gap:10px;margin:12px 0 14px}
+.um-card{width:100%;text-align:start;border:1.5px solid var(--border);background:var(--surface2);color:var(--text);border-radius:16px;padding:13px;display:flex;align-items:flex-start;gap:12px;transition:border-color .15s,background .15s}
+.um-card.on{border-color:var(--brand);background:#ecfdf5}
+html[data-theme="dark"] .um-card.on{background:#102d24;border-color:#34d399}
+.um-ico{width:42px;height:42px;border-radius:12px;background:var(--surface);border:1px solid var(--border);color:var(--brand);display:flex;align-items:center;justify-content:center;flex:none}
+.um-ico svg{width:22px;height:22px;display:block}
+.um-body{min-width:0;flex:1}
+.um-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}
+.um-top b{font-size:.94rem;font-weight:900;color:var(--text)}
+.um-tag{font-size:.7rem;font-weight:900;padding:2px 8px;border-radius:999px;background:#065f46;color:#fff;white-space:nowrap}
+html[data-theme="dark"] .um-tag{background:#10b981;color:#04241a}
+.um-body p{margin:0;font-size:.79rem;color:var(--muted);line-height:1.55}
+@media(max-width:400px){
+ .header-actions{gap:3px}
+ .icon-btn{min-width:34px;min-height:34px;border-radius:9px}
+ .icon-btn svg{width:17px;height:17px}
+}
 @media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -686,6 +756,9 @@ html[data-theme="dark"] .rec-badge{background:#0c354c;color:#bae6fd}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
    </button>
    <button id="hideNumsBtn" class="icon-btn" type="button" aria-label="إخفاء الأرقام للخصوصية" aria-pressed="false" title="إخفاء أو إظهار الأرقام"></button>
+   <button id="uiModeBtn" class="icon-btn" type="button" aria-label="اختيار شكل الواجهة (مختصرة أو كاملة)" title="تبديل الواجهة (مختصرة / كاملة)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="8" height="7" rx="2"/><rect x="13" y="14" width="8" height="7" rx="2"/></svg>
+   </button>
    <button id="themeBtn" class="icon-btn" type="button" aria-label="تبديل الوضع الداكن والفاتح" title="تبديل المظهر"></button>
   </div>
  </div>
@@ -698,53 +771,56 @@ html[data-theme="dark"] .rec-badge{background:#0c354c;color:#bae6fd}
 <div id="installHelp" class="install-help"><span id="installHelpTxt">للتثبيت من المتصفح: افتح قائمة ⋮ ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</span><button id="installHelpClose" type="button" aria-label="إغلاق تنبيه التثبيت">✕</button></div>
 
 <section id="tab-home" class="section active" role="tabpanel" aria-labelledby="tabbtn-home">
- <article id="walletCard" class="wallet-card" aria-label="كم باقي معي فلوس"></article>
- <div id="dueBanner"></div>
- <div id="backupBanner"></div>
- <div id="quickBar" class="quick-bar" aria-label="صرف سريع بضغطة واحدة"></div>
- <div class="grid2">
-  <article class="square"><div class="sq-head"><h2>في السعودية 🇸🇦</h2><button type="button" class="sq-pin-btn" id="saudiPinBtn" onclick="openSaudiPinModal()">📌 دخلي</button></div><div id="saudiMini"></div><button class="expand" type="button" data-panel="saudiPanel" aria-expanded="false" aria-controls="saudiPanel">توسيع ▾</button></article>
-  <article class="square"><h2>📅 مواعيدي <span id="lateBadge"></span></h2><div id="myMini"></div><button class="expand" type="button" data-panel="myPanel" aria-expanded="false" aria-controls="myPanel">توسيع ▾</button></article>
- </div>
- <div id="saudiPanel" class="panel"></div>
- <div id="myPanel" class="panel"></div>
- <div class="stats" id="stats"></div>
- <article class="spend-card" id="spendCard" aria-labelledby="spendHeading"></article>
- <article class="budget-card" id="budgetCard" aria-labelledby="budgetHeading">
-  <button type="button" class="budget-head-btn" id="budgetCardToggle" aria-expanded="false" aria-controls="budgetCardBody">
-   <span class="budget-head-main">
-    <span class="b-head-title" id="budgetHeading" role="heading" aria-level="3">📊 كيف تقسّم راتبك؟</span>
-    <span class="small" id="budgetSource"></span>
-   </span>
-   <span class="budget-chev" id="budgetChev">عرض ▾</span>
-  </button>
-  <div class="budget-body" id="budgetCardBody">
-   <div class="budget-modes" role="group" aria-label="طريقة تقسيم الراتب">
-    <button type="button" id="bModeSix" data-bmode="six" class="active" aria-pressed="true">التقسيم المفصّل (6 بنود)</button>
-    <button type="button" id="bModeThree" data-bmode="three" aria-pressed="false">قاعدة 50/30/20</button>
-   </div>
-   <div class="budget-input-row">
-    <label for="budgetSalary" class="budget-src">الراتب الشهري:</label>
-    <input id="budgetSalary" type="number" min="0" max="10000000" step="50" inputmode="decimal" placeholder="أدخل راتبك أو اتركه فارغًا لحساب الدخل المسجل">
-   </div>
-   <div class="budget-visual" id="budgetVisual"></div>
-   <div class="budget-grid" id="budgetGrid"></div>
-   <button type="button" class="budget-toggle" id="budgetGuideBtn" aria-expanded="false" aria-controls="budgetGuide">تفاصيل بنود تقسيم الراتب ▾</button>
-   <div class="budget-guide" id="budgetGuide"></div>
+ <div id="simpleHome" class="simple-home" aria-label="الواجهة المختصرة"></div>
+ <div class="full-only">
+  <article id="walletCard" class="wallet-card" aria-label="كم باقي معي فلوس"></article>
+  <div id="dueBanner"></div>
+  <div id="backupBanner"></div>
+  <div id="quickBar" class="quick-bar" aria-label="صرف سريع بضغطة واحدة"></div>
+  <div class="grid2">
+   <article class="square"><div class="sq-head"><h2>في السعودية 🇸🇦</h2><button type="button" class="sq-pin-btn" id="saudiPinBtn" onclick="openSaudiPinModal()">📌 دخلي</button></div><div id="saudiMini"></div><button class="expand" type="button" data-panel="saudiPanel" aria-expanded="false" aria-controls="saudiPanel">توسيع ▾</button></article>
+   <article class="square"><h2>📅 مواعيدي <span id="lateBadge"></span></h2><div id="myMini"></div><button class="expand" type="button" data-panel="myPanel" aria-expanded="false" aria-controls="myPanel">توسيع ▾</button></article>
   </div>
- </article>
- <div class="card"><b>🔒 خصوصيتك</b><p class="small">هذه نسخة عامة فارغة. ما تدخله يُحفظ في متصفح جهازك فقط ولا يُرسل لأي خادم.</p><p class="backup-age" id="backupAgeTxt"></p>
-  <div class="backup">
-   <button id="exportBtn" type="button">⬇️ تصدير نسخة JSON</button>
-   <button id="importBtn" type="button">⬆️ استيراد نسخة JSON</button>
-   <button id="exportCsvBtn" type="button">📊 تصدير إكسل (XLSX)</button>
-   <button id="reportOpenBtn" type="button">📄 التقرير الشهري / PDF</button>
-   <button id="pinSettingsBtn" type="button">🔐 قفل برمز سري</button>
-   <button id="shareAppBtn" class="share-app-btn" style="margin-top:0" type="button">📤 مشاركة التطبيق</button>
+  <div id="saudiPanel" class="panel"></div>
+  <div id="myPanel" class="panel"></div>
+  <div class="stats" id="stats"></div>
+  <article class="spend-card" id="spendCard" aria-labelledby="spendHeading"></article>
+  <article class="budget-card" id="budgetCard" aria-labelledby="budgetHeading">
+   <button type="button" class="budget-head-btn" id="budgetCardToggle" aria-expanded="false" aria-controls="budgetCardBody">
+    <span class="budget-head-main">
+     <span class="b-head-title" id="budgetHeading" role="heading" aria-level="3">📊 كيف تقسّم راتبك؟</span>
+     <span class="small" id="budgetSource"></span>
+    </span>
+    <span class="budget-chev" id="budgetChev">عرض ▾</span>
+   </button>
+   <div class="budget-body" id="budgetCardBody">
+    <div class="budget-modes" role="group" aria-label="طريقة تقسيم الراتب">
+     <button type="button" id="bModeSix" data-bmode="six" class="active" aria-pressed="true">التقسيم المفصّل (6 بنود)</button>
+     <button type="button" id="bModeThree" data-bmode="three" aria-pressed="false">قاعدة 50/30/20</button>
+    </div>
+    <div class="budget-input-row">
+     <label for="budgetSalary" class="budget-src">الراتب الشهري:</label>
+     <input id="budgetSalary" type="number" min="0" max="10000000" step="50" inputmode="decimal" placeholder="أدخل راتبك أو اتركه فارغًا لحساب الدخل المسجل">
+    </div>
+    <div class="budget-visual" id="budgetVisual"></div>
+    <div class="budget-grid" id="budgetGrid"></div>
+    <button type="button" class="budget-toggle" id="budgetGuideBtn" aria-expanded="false" aria-controls="budgetGuide">تفاصيل بنود تقسيم الراتب ▾</button>
+    <div class="budget-guide" id="budgetGuide"></div>
+   </div>
+  </article>
+  <div class="card"><b>🔒 خصوصيتك</b><p class="small">هذه نسخة عامة فارغة. ما تدخله يُحفظ في متصفح جهازك فقط ولا يُرسل لأي خادم.</p><p class="backup-age" id="backupAgeTxt"></p>
+   <div class="backup">
+    <button id="exportBtn" type="button">⬇️ تصدير نسخة JSON</button>
+    <button id="importBtn" type="button">⬆️ استيراد نسخة JSON</button>
+    <button id="exportCsvBtn" type="button">📊 تصدير إكسل (XLSX)</button>
+    <button id="reportOpenBtn" type="button">📄 التقرير الشهري / PDF</button>
+    <button id="pinSettingsBtn" type="button">🔐 قفل برمز سري</button>
+    <button id="shareAppBtn" class="share-app-btn" style="margin-top:0" type="button">📤 مشاركة التطبيق</button>
+   </div>
   </div>
-  <input id="importFile" type="file" accept="application/json,.json" hidden aria-label="اختيار ملف النسخة الاحتياطية">
+  <button class="danger" id="resetBtn" type="button">🗑️ تصفير كل البيانات</button>
  </div>
- <button class="danger" id="resetBtn" type="button">🗑️ تصفير كل البيانات</button>
+ <input id="importFile" type="file" accept="application/json,.json" hidden aria-label="اختيار ملف النسخة الاحتياطية">
 </section>
 
 <section id="tab-transactions" class="section" role="tabpanel" aria-labelledby="tabbtn-transactions"></section>
@@ -785,6 +861,16 @@ html[data-theme="dark"] .rec-badge{background:#0c354c;color:#bae6fd}
    <button type="button" class="more-close" id="moreClose" aria-label="إغلاق القائمة">✕</button>
   </div>
   <div class="more-grid">
+   <button type="button" class="more-item simple-more-extra" data-more-tab="commitments">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+    <span>الالتزامات</span>
+    <span class="more-count" id="moreCount-commitments"></span>
+   </button>
+   <button type="button" class="more-item simple-more-extra" data-more-tab="essentials">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21 8H7"/></svg>
+    <span>المستلزمات</span>
+    <span class="more-count" id="moreCount-essentials"></span>
+   </button>
    <button type="button" class="more-item" id="tabbtn-debts" data-more-tab="debts">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>
     <span>الديون</span>
@@ -1327,6 +1413,34 @@ html[data-theme="dark"] .rec-badge{background:#0c354c;color:#bae6fd}
   </form>
   <div id="customCatsList" class="q-list" style="margin-top:12px"></div>
   <button type="button" class="rep-close" id="customCatsClose">إغلاق</button>
+ </div>
+</dialog>
+<dialog id="uiModeDlg" aria-labelledby="uiModeTitle">
+ <div class="wn-box" tabindex="-1">
+  <div class="wn-head">
+   <div class="wn-head-main">
+    <img class="wn-head-logo" src="icon.svg?v=5" alt="شعار مِحساب" width="38" height="38">
+    <h2 id="uiModeTitle">اختر شكل الواجهة</h2>
+   </div>
+  </div>
+  <p class="wn-sub">بياناتك وأرقامك محفوظة ومشتركة بالكامل — بدّل بين الواجهتين بأي وقت بدون فقدان أي شيء.</p>
+  <div class="um-list">
+   <button type="button" class="um-card" id="umCardSimple" data-uimode="simple">
+    <span class="um-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/></svg></span>
+    <span class="um-body">
+     <span class="um-top"><b>الواجهة المختصرة (البسيطة)</b><span class="um-tag" id="umTagSimple" style="display:none">مُفعّلة ✓</span></span>
+     <p>هادئة وأزرار أكبر بدون تفاصيل زائدة: الرصيد، إضافة مصروف أو دخل، أقرب موعد، وآخر الحركات — مثالية لمحبي البساطة وكبار السن.</p>
+    </span>
+   </button>
+   <button type="button" class="um-card" id="umCardFull" data-uimode="full">
+    <span class="um-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="8" height="7" rx="2"/><rect x="13" y="14" width="8" height="7" rx="2"/></svg></span>
+    <span class="um-body">
+     <span class="um-top"><b>الواجهة الكاملة (المفصّلة)</b><span class="um-tag" id="umTagFull" style="display:none">مُفعّلة ✓</span></span>
+     <p>كل التفاصيل والإحصائيات: وين تروح فلوسك، تقسيم الراتب، مواعيد السعودية، الصرف السريع، قارئ رسائل البنك، والقطّة.</p>
+    </span>
+   </button>
+  </div>
+  <button type="button" class="rep-close" id="uiModeClose">إغلاق</button>
  </div>
 </dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -2109,6 +2223,7 @@ function renderHome(){
  renderSpendStats();
  renderBudgetRule(inc,exp,allCommitEss,goals,paidDebts);
  if(typeof renderBackupReminder==='function')renderBackupReminder();
+ if(typeof renderSimpleHome==='function')renderSimpleHome(inc,spentTotal,cashLeft,SAUDI,mine);
 }
 /* 🏷️ فئات المصاريف السعودية + فئات المستخدم المخصصة وإحصائيات «وين تروح فلوسك؟» */
 const CUSTOM_CATS_KEY='mihsab-custom-cats-v1';
@@ -2680,11 +2795,12 @@ document.getElementById('form').addEventListener('submit',e=>{
  toast('تم الحفظ ✅');
 });
 const MORE_TABS={debts:'الديون',goals:'الأهداف',violations:'المخالفات',receivables:'القطّة'};
+const SIMPLE_EXTRA_TABS={commitments:'الالتزامات',essentials:'المستلزمات'};
 const moreBackdrop=document.getElementById('moreBackdrop');
 const moreBtn=document.getElementById('tabbtn-more');
 const moreLabel=document.getElementById('moreBtnLabel');
 function updateMoreCounts(){
- ['debts','goals','violations','receivables'].forEach(k=>{
+ ['commitments','essentials','debts','goals','violations','receivables'].forEach(k=>{
   const el=document.getElementById('moreCount-'+k);if(!el)return;
   if(k==='goals'){
    const cnt=(db.goals||[]).length;
@@ -2692,7 +2808,8 @@ function updateMoreCounts(){
    return;
   }
   const openCount=(db[k]||[]).filter(x=>!x.paid).length;
-  el.textContent=openCount?(openCount+(k==='receivables'?' مستحق':' غير مسدد')):'فارغ';
+  const suffix=k==='receivables'?' مستحق':(k==='essentials'?' متبقي':' غير مسدد');
+  el.textContent=openCount?(openCount+suffix):'فارغ';
  });
 }
 function closeMore(){
@@ -2707,14 +2824,17 @@ function openMore(){
  moreBtn.setAttribute('aria-expanded','true');
 }
 function switchTab(tab){
- const isMore=tab in MORE_TABS;
+ const isSimple=document.documentElement.dataset.ui==='simple';
+ const moreMap=isSimple?{...MORE_TABS,...SIMPLE_EXTRA_TABS}:MORE_TABS;
+ const isMore=tab in moreMap;
+ document.documentElement.dataset.activeTab=tab;
  document.querySelectorAll('#tabs button[data-tab]').forEach(x=>{
   const on=x.dataset.tab===tab;
   x.classList.toggle('active',on);
   x.setAttribute('aria-selected',on?'true':'false');
  });
  moreBtn.classList.toggle('active',isMore);
- moreLabel.textContent=isMore?MORE_TABS[tab]:'المزيد';
+ moreLabel.textContent=isMore?moreMap[tab]:'المزيد';
  document.querySelectorAll('.more-item').forEach(x=>x.classList.toggle('active',x.dataset.moreTab===tab));
  document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id==='tab-'+tab));
  closeMore();
@@ -4398,20 +4518,119 @@ document.addEventListener('touchmove',e=>{
  }
  e.preventDefault();
 },{passive:false});
+/* 🎨 الواجهة المختصرة (البسيطة) ومبدّل الواجهات */
+const UI_MODE_KEY='mihsab-ui-mode';
+const uiModeBtn=document.getElementById('uiModeBtn');
+const uiModeDlg=document.getElementById('uiModeDlg');
+const UI_SIMPLE_ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/></svg>';
+const UI_FULL_ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="8" height="7" rx="2"/><rect x="13" y="14" width="8" height="7" rx="2"/></svg>';
+function getUiMode(){return document.documentElement.dataset.ui==='simple'?'simple':'full'}
+function syncUiModeControls(){
+ const simple=getUiMode()==='simple';
+ if(uiModeBtn){
+  uiModeBtn.innerHTML=simple?UI_SIMPLE_ICO:UI_FULL_ICO;
+  uiModeBtn.classList.toggle('active',simple);
+  uiModeBtn.setAttribute('aria-pressed',simple?'true':'false');
+ }
+ const cS=document.getElementById('umCardSimple'),cF=document.getElementById('umCardFull');
+ const tS=document.getElementById('umTagSimple'),tF=document.getElementById('umTagFull');
+ if(cS)cS.classList.toggle('on',simple);
+ if(cF)cF.classList.toggle('on',!simple);
+ if(tS)tS.style.display=simple?'':'none';
+ if(tF)tF.style.display=!simple?'':'none';
+}
+window.applyUiMode=(mode,notify=true)=>{
+ const next=mode==='simple'?'simple':'full';
+ if(next==='simple')document.documentElement.dataset.ui='simple';
+ else delete document.documentElement.dataset.ui;
+ try{localStorage.setItem(UI_MODE_KEY,next)}catch(e){}
+ syncUiModeControls();
+ const curTab=document.documentElement.dataset.activeTab||'home';
+ switchTab(curTab);
+ renderAll();
+ if(uiModeDlg&&uiModeDlg.open)uiModeDlg.close();
+ if(notify)toast(next==='simple'?'تم تفعيل الواجهة المختصرة البسيطة ✨':'تم تفعيل الواجهة الكاملة المفصّلة 📊');
+};
+window.openUiModeModal=()=>{
+ syncUiModeControls();
+ showDialogClean(uiModeDlg);
+};
+if(uiModeBtn)uiModeBtn.onclick=openUiModeModal;
+document.getElementById('uiModeClose').onclick=()=>uiModeDlg.close();
+uiModeDlg.addEventListener('click',e=>{
+ if(e.target===uiModeDlg){uiModeDlg.close();return}
+ const card=e.target.closest('[data-uimode]');
+ if(card)applyUiMode(card.dataset.uimode,true);
+});
+function renderSimpleHome(inc,spentTotal,cashLeft,SAUDI,mine){
+ const el=document.getElementById('simpleHome');if(!el)return;
+ const nextSaudi=SAUDI&&SAUDI[0]?SAUDI[0]:null;
+ const nextMine=mine&&mine.all&&mine.all[0]?mine.all[0]:null;
+ let nextCard='';
+ if(nextMine&&daysTo(nextMine.date)<=5){
+  const late=daysTo(nextMine.date)<0;
+  nextCard=`<div class="sh-next">
+   <div class="sh-next-main"><span>📌 أقرب موعد قادم لك</span><b>${nextMine.icon} ${esc(nextMine.name)} • ${fmt(nextMine.amount)}</b></div>
+   <span class="count${late?' late':''}">${countText(daysTo(nextMine.date))}</span>
+  </div>`;
+ }else if(nextSaudi){
+  nextCard=`<div class="sh-next">
+   <div class="sh-next-main"><span>🇸🇦 أقرب موعد صرف</span><b>${nextSaudi.icon} ${esc(nextSaudi.name)}</b></div>
+   <span class="count">${countText(daysTo(nextSaudi.date))}</span>
+  </div>`;
+ }
+ const recent=newestTx(db.transactions).slice(0,5);
+ const recentHtml=recent.length
+  ?recent.map(x=>{
+   const isInc=x.type==='income';
+   return `<div class="sh-row">
+    <div class="sh-row-main"><b>${isInc?'💵 ':'🧾 '}${esc(x.title)}</b><span>${x.date?dateText(new Date(x.date+'T00:00:00')):''}</span></div>
+    <div class="sh-row-amt ${isInc?'income':'expense'}">${isInc?'+ ':'− '}${fmt(x.amount)}</div>
+   </div>`;
+  }).join('')
+  :'<div class="empty" style="padding:18px 8px">لا توجد حركات بعد — اضغط «+ تسجيل دخل» أو «− تسجيل مصروف» للبدء.</div>';
+ el.innerHTML=`
+  <div class="sh-hero${cashLeft<0?' deficit':''}">
+   <div class="sh-lbl">💰 المتبقي معك الآن</div>
+   <div class="sh-bal">${fmt(cashLeft)}</div>
+   <div class="sh-minis">
+    <div class="sh-mini"><span>إجمالي الدخل</span><b>+ ${fmt(inc)}</b></div>
+    <div class="sh-mini"><span>إجمالي الصرف</span><b>− ${fmt(spentTotal)}</b></div>
+   </div>
+  </div>
+  <div class="sh-actions">
+   <button type="button" class="sh-act-btn sh-act-exp" onclick="openForm('transactions',null,'expense')">− تسجيل مصروف</button>
+   <button type="button" class="sh-act-btn sh-act-inc" onclick="openForm('transactions',null,'income')">+ تسجيل دخل</button>
+  </div>
+  ${nextCard}
+  <div class="sh-recent">
+   <div class="sh-recent-head">
+    <h3>🧾 آخر الحركات</h3>
+    <button type="button" class="sh-all-btn" onclick="switchTab('transactions')">عرض الكل ◂</button>
+   </div>
+   ${recentHtml}
+  </div>
+  <div class="sh-tools">
+   <button type="button" onclick="applyUiMode('full',true)">📊 الواجهة الكاملة</button>
+   <button type="button" onclick="document.getElementById('exportBtn').click()">⬇️ حفظ نسخة احتياطية</button>
+  </div>`;
+}
+syncUiModeControls();
 /* التحديثات المهمة: غيّر رقم version فقط عند كل تحديث مهم لتظهر النافذة مرة واحدة للمستخدم */
 const WN_ICONS={
+ layout:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/></svg>',
  tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/><circle cx="7" cy="7" r="1.5" fill="currentColor" stroke="none"/></svg>',
  repeat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>',
  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>'
 };
 const APP_UPDATE={
- version:'3.4.1',
- title:'مِحساب 3.4 وصل!',
- subtitle:'3 إضافات عملية لحماية بياناتك وتخصيص مصاريفك:',
+ version:'3.5',
+ title:'مِحساب 3.5 وصل!',
+ subtitle:'الآن يمكنك اختيار شكل الواجهة التي تريحك:',
  items:[
-  {icon:WN_ICONS.tag,title:'فئاتك المخصصة في كل التطبيق',desc:'أضف فئاتك الخاصة (اشتراكات، سيارة، أطفال، مشروع) من «فئاتي» أو أثناء إضافة أي حركة لتظهر تلقائيًا في «وين تروح فلوسك؟».'},
-  {icon:WN_ICONS.repeat,title:'تكرار المصاريف والدخل الشهري تلقائيًا',desc:'علّم أي دخل أو مصروف ثابت بخيار «تكرار شهريًا» ليُعاد إضافته تلقائيًا عند بدء شهر جديد أو بضغطة واحدة.'},
-  {icon:WN_ICONS.shield,title:'تذكير النسخ الاحتياطي وتثبيت النوافذ',desc:'تذكير لطيف كل 30 يومًا لحفظ نسخة JSON من بياناتك، مع تحسين بطاقة الزكاة ومنع تحرّك الخلفية أثناء فتح أي نافذة.'}
+  {icon:WN_ICONS.layout,title:'واجهة مختصرة بسيطة + واجهة كاملة',desc:'اضغط زر الواجهة في أعلى الشاشة بجانب الوضع الداكن للتبديل فورًا بين واجهة هادئة بأزرار كبيرة بدون زحمة، أو الواجهة الكاملة بكل التفاصيل.'},
+  {icon:WN_ICONS.tag,title:'فئاتك المخصصة وتكرار الحركات',desc:'أضف فئاتك الخاصة وعلّم دخلك أو مصاريفك الثابتة بـ «تكرار شهريًا» لتتجدد تلقائيًا كل شهر.'},
+  {icon:WN_ICONS.shield,title:'تثبيت الخلفية وتذكير النسخ الاحتياطي',desc:'تجميد كامل للخلفية عند فتح أي نافذة، وتذكير لطيف كل 30 يومًا لحفظ نسخة احتياطية.'}
  ]
 };
 const SEEN_UPDATE_KEY='mihsab-seen-update';
