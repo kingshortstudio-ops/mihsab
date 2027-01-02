@@ -853,6 +853,12 @@ html[data-theme="dark"] .qatta-img-btn{background:linear-gradient(135deg,#10352b
 .storage-bar b{color:var(--text)}
 .storage-clean-btn{border:1px solid var(--border);background:var(--surface);color:var(--danger);border-radius:8px;padding:4px 9px;min-height:30px;font-size:.73rem;font-weight:800}
 #encDlg{width:min(92vw,420px);border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.uname-row{margin:8px 0 4px;padding:7px 9px;border-radius:11px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.uname-row label{margin:0;font-size:.78rem;font-weight:800;color:var(--text);white-space:nowrap}
+.uname-row input{flex:1;min-width:130px;margin:0;min-height:36px;padding:6px 10px;border-radius:9px;font-size:.82rem;background:var(--surface)}
+.uname-row button{min-height:36px;padding:6px 13px;border:0;border-radius:9px;background:#065f46;color:#fff;font-size:.78rem;font-weight:800;white-space:nowrap}
+html[data-theme="dark"] .uname-row button{background:#10b981;color:#04241a}
+.wallet-greet{font-size:.76rem;font-weight:800;color:#d1fae5;margin-bottom:3px;opacity:.92}
 @media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -937,6 +943,11 @@ html[data-theme="dark"] .qatta-img-btn{background:linear-gradient(135deg,#10352b
    </div>
   </article>
   <div class="card"><b>🔒 خصوصيتك</b><p class="small">هذه نسخة عامة فارغة. ما تدخله يُحفظ في متصفح جهازك فقط ولا يُرسل لأي خادم.</p><p class="backup-age" id="backupAgeTxt"></p>
+   <div class="uname-row" id="userNameRow">
+    <label for="userNameInput">👤 اسمك:</label>
+    <input id="userNameInput" maxlength="40" placeholder="اكتب اسمك (يظهر في القطّة والتقرير)">
+    <button type="button" id="userNameSaveBtn">حفظ</button>
+   </div>
    <div id="storageStatsBox" class="storage-bar"></div>
    <div class="backup">
     <button id="exportBtn" type="button">⬇️ تصدير نسخة JSON</button>
@@ -1422,6 +1433,10 @@ html[data-theme="dark"] .qatta-img-btn{background:linear-gradient(135deg,#10352b
     <input type="checkbox" id="qt-self" checked>
     <span>أحسب نفسي ضمن القسمة<small>يُخصم نصيبك ويُضاف فقط نصيب بقية الأشخاص في «لي عند الناس».</small></span>
    </label>
+   <div id="qt-myname-wrap" style="margin-top:6px">
+    <label for="qt-myname" style="margin-top:4px">اسمك في البطاقة (يُحفظ تلقائيًا بجهازك)</label>
+    <input id="qt-myname" maxlength="40" placeholder="اكتب اسمك (أو اتركه فارغًا لكتابة «أنا»)">
+   </div>
    <label for="qt-names">أسماء الأشخاص (اختياري — افصلهم بفاصلة أو سطر جديد)</label>
    <textarea id="qt-names" rows="2" maxlength="400" placeholder="مثال: أحمد، خالد"></textarea>
    <div id="qattaPrev" class="qatta-prev"></div>
@@ -2444,6 +2459,35 @@ try{
  }
 }catch(e){}
 const saveIbanInfo=()=>{try{localStorage.setItem(IBAN_KEY,JSON.stringify(ibanInfo))}catch(e){}};
+const USER_NAME_KEY='mihsab-username-v1';
+let userDisplayName='';
+try{userDisplayName=String(localStorage.getItem(USER_NAME_KEY)||'').trim().slice(0,40)}catch(e){}
+const saveUserName=()=>{try{if(userDisplayName)localStorage.setItem(USER_NAME_KEY,userDisplayName);else localStorage.removeItem(USER_NAME_KEY)}catch(e){}};
+function getMyQattaName(){
+ const u=userDisplayName.trim();
+ if(u)return u;
+ const ibFirst=String(ibanInfo&&ibanInfo.name||'').trim().split(/\s+/)[0]||'';
+ return ibFirst||'أنا';
+}
+function syncUserNameInput(){
+ const inp=document.getElementById('userNameInput');
+ if(inp&&inp.value!==userDisplayName)inp.value=userDisplayName;
+}
+(function initUserNameUi(){
+ const inp=document.getElementById('userNameInput');
+ const btn=document.getElementById('userNameSaveBtn');
+ if(!inp)return;
+ inp.value=userDisplayName;
+ const apply=()=>{
+  userDisplayName=inp.value.trim().slice(0,40);
+  inp.value=userDisplayName;
+  saveUserName();
+  if(typeof renderAll==='function')renderAll();
+  toast(userDisplayName?('تم حفظ اسمك محليًا: '+userDisplayName+' 👤✅'):'تم مسح الاسم المحفوظ');
+ };
+ if(btn)btn.onclick=apply;
+ inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();apply()}});
+})();
 function formatIbanShort(raw){
  const clean=String(raw||'').replace(/\s+/g,'').toUpperCase();
  if(!clean)return '';
@@ -2626,6 +2670,7 @@ function renderHome(){
  if(wc){
   wc.classList.toggle('deficit',cashLeft<0);
   wc.innerHTML=`
+   ${userDisplayName?`<div class="wallet-greet">👋 أهلاً ${esc(userDisplayName)}</div>`:''}
    <div class="wallet-top">
     <span class="wallet-lbl">💰 كم باقي معك الآن؟</span>
     <div class="wallet-btns">
@@ -3574,13 +3619,13 @@ document.querySelectorAll('.expand').forEach(b=>b.onclick=()=>{
 });
 document.getElementById('resetBtn').onclick=async()=>{
  if(await askConfirm('تصفير كل البيانات؟ سيُحذف كل ما سجلته في هذا الجهاز ولا يمكن التراجع.','تصفير البيانات')){
-  db=empty();save();notes=[];saveNotes();historyList=[];saveHistory();catLimits={};saveCatLimits();saudiPins={ids:[],customDay:null};saveSaudiPins();quickPresets=DEFAULT_QUICK.map(x=>({...x}));saveQuickPresets();ibanInfo={bank:'',name:'',iban:''};saveIbanInfo();customCats=[];saveCustomCats();rebuildCatRegistry();await clearReceipts();
+  db=empty();save();notes=[];saveNotes();historyList=[];saveHistory();catLimits={};saveCatLimits();saudiPins={ids:[],customDay:null};saveSaudiPins();quickPresets=DEFAULT_QUICK.map(x=>({...x}));saveQuickPresets();ibanInfo={bank:'',name:'',iban:''};saveIbanInfo();userDisplayName='';saveUserName();syncUserNameInput();customCats=[];saveCustomCats();rebuildCatRegistry();await clearReceipts();
   try{localStorage.removeItem(BUDGET_KEY)}catch(e){}
   const bs=document.getElementById('budgetSalary');if(bs)bs.value='';
   renderNotes();renderAll();toast('تم تصفير كل البيانات ✅');
  }};
 function buildBackupPayload(){
- return {app:'mihsab',version:5,exportedAt:new Date().toISOString(),data:db,notes:notes,history:historyList,catLimits:catLimits,saudiPins:saudiPins,quickPresets:quickPresets,customCats:customCats.map(({id,icon,name,color})=>({id,icon,name,color}))};
+ return {app:'mihsab',version:5,exportedAt:new Date().toISOString(),userName:userDisplayName,data:db,notes:notes,history:historyList,catLimits:catLimits,saudiPins:saudiPins,quickPresets:quickPresets,customCats:customCats.map(({id,icon,name,color})=>({id,icon,name,color}))};
 }
 function bytesToB64(u8){let s='';for(let i=0;i<u8.length;i++)s+=String.fromCharCode(u8[i]);return btoa(s)}
 function b64ToBytes(b64){const bin=atob(b64);const u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);return u8}
@@ -3961,6 +4006,7 @@ async function applyParsedBackup(parsed){
   if(importedLimits!==null){catLimits=importedLimits;saveCatLimits()}
   if(importedPins!==null){saudiPins=importedPins;saveSaudiPins()}
   if(importedQuick!==null){quickPresets=importedQuick;saveQuickPresets()}
+  if(parsed&&typeof parsed.userName==='string'){userDisplayName=parsed.userName.trim().slice(0,40);saveUserName();syncUserNameInput()}
   renderAll();toast('تم استيراد النسخة الاحتياطية ✅');
  }
 }
@@ -4710,8 +4756,9 @@ function buildMonthlyReport(){
  const catRows=Object.entries(mTotals)
   .map(([id,amt])=>({cat:CAT_MAP[id]||CAT_MAP.other,amt,lim:+catLimits[id]||0}))
   .sort((a,b)=>b.amt-a.amt);
+ const nameTag=userDisplayName?(' — '+userDisplayName):'';
  const lines=[
-  '📊 *تقرير مِحساب المالي — '+monthName+'*',
+  '📊 *تقرير مِحساب المالي — '+monthName+nameTag+'*',
   '━━━━━━━━━━━━━━',
   '💵 الدخل: '+fmt(inc),
   '🧾 إجمالي الصرف والمسدّد: '+fmt(spent)+(inc>0?' ('+pct+'%)':''),
@@ -4734,7 +4781,7 @@ function buildMonthlyReport(){
  lastReportText=lines.join('\n');
  reportSheet.innerHTML=`
   <div class="rep-title">
-   <b>📊 تقرير مِحساب — ${esc(monthName)}</b>
+   <b>📊 تقرير مِحساب — ${esc(monthName)}${userDisplayName?' ('+esc(userDisplayName)+')':''}</b>
    <span class="small">${dateText(new Date())}</span>
   </div>
   <div class="rep-grid">
@@ -4841,7 +4888,7 @@ document.addEventListener('keydown',e=>{
 lockNowBtn.onclick=()=>{try{sessionStorage.removeItem(PIN_SS)}catch(e){}showPinLock()};
 document.getElementById('pinForgotBtn').onclick=async()=>{
  if(await askConfirm('لأن مِحساب محلي 100% بدون خادم، لا يمكن استعادة الرمز السري عند نسيانه إلا بإزالة القفل وتصفير البيانات المحفوظة على هذا الجهاز. هل تريد المتابعة؟','نسيت الرمز السري؟')){
-  db=empty();save();notes=[];saveNotes();historyList=[];saveHistory();catLimits={};saveCatLimits();saudiPins={ids:[],customDay:null};saveSaudiPins();quickPresets=DEFAULT_QUICK.map(x=>({...x}));saveQuickPresets();ibanInfo={bank:'',name:'',iban:''};saveIbanInfo();
+  db=empty();save();notes=[];saveNotes();historyList=[];saveHistory();catLimits={};saveCatLimits();saudiPins={ids:[],customDay:null};saveSaudiPins();quickPresets=DEFAULT_QUICK.map(x=>({...x}));saveQuickPresets();ibanInfo={bank:'',name:'',iban:''};saveIbanInfo();userDisplayName='';saveUserName();syncUserNameInput();
   setSavedPinHash('');hidePinLock();syncPinUi();renderNotes();renderAll();
   toast('تمت إزالة القفل وتصفير البيانات');
  }
@@ -4981,8 +5028,13 @@ const qtItemsEl=document.getElementById('qt-items');
 const qtTotalEl=document.getElementById('qt-total');
 const qtCountEl=document.getElementById('qt-count');
 const qtSelfEl=document.getElementById('qt-self');
+const qtMyNameWrap=document.getElementById('qt-myname-wrap');
+const qtMyNameEl=document.getElementById('qt-myname');
 const qtNamesEl=document.getElementById('qt-names');
 const qattaPrevEl=document.getElementById('qattaPrev');
+function syncQattaMyNameVis(){
+ if(qtMyNameWrap)qtMyNameWrap.style.display=qtSelfEl.checked?'':'none';
+}
 function parseQattaItems(raw){
  return parseBulkList(raw).filter(x=>x&&x.title&&+x.amount>0).slice(0,30).map(x=>({title:x.title.slice(0,60),amount:Math.round((+x.amount)*100)/100}));
 }
@@ -5007,10 +5059,13 @@ function renderQattaPreview(){
   return;
  }
  const itemsLine=qItems.length?`مجموع البنود (${qItems.length}): <b>${fmt(itemsSum)}</b><br>`:'';
- qattaPrevEl.innerHTML=`${itemsLine}نصيب الشخص الواحد: <b>${fmt(res.share)}</b><br>سيُضاف <b>${res.othersCount}</b> ${res.othersCount===1?'مستحق':'مستحقات'} بإجمالي <b>${fmt(res.owedTotal)}</b> لك عند الناس: ${res.shares.map(s=>esc(s.person)).join('، ')}`;
+ const myLabel=qtSelfEl.checked?` (شامل <b>${esc((qtMyNameEl&&qtMyNameEl.value.trim())||getMyQattaName())}</b>)`:'';
+ qattaPrevEl.innerHTML=`${itemsLine}نصيب الشخص الواحد: <b>${fmt(res.share)}</b>${myLabel}<br>سيُضاف <b>${res.othersCount}</b> ${res.othersCount===1?'مستحق':'مستحقات'} بإجمالي <b>${fmt(res.owedTotal)}</b> لك عند الناس: ${res.shares.map(s=>esc(s.person)).join('، ')}`;
 }
 window.openQattaModal=()=>{
  qtTitleEl.value='';qtItemsEl.value='';qtTotalEl.value='';qtCountEl.value='3';qtSelfEl.checked=true;qtNamesEl.value='';
+ if(qtMyNameEl)qtMyNameEl.value=userDisplayName||(ibanInfo&&ibanInfo.name?ibanInfo.name.trim().split(/\s+/)[0]:'');
+ syncQattaMyNameVis();
  renderQattaPreview();
  if(!qattaDlg.open)qattaDlg.showModal();
  setTimeout(()=>qtTitleEl.focus(),50);
@@ -5025,7 +5080,14 @@ qtItemsEl.addEventListener('input',()=>{
  renderQattaPreview();
 });
 [qtTotalEl,qtCountEl,qtSelfEl,qtNamesEl].forEach(el=>el.addEventListener('input',renderQattaPreview));
-qtSelfEl.addEventListener('change',renderQattaPreview);
+qtSelfEl.addEventListener('change',()=>{syncQattaMyNameVis();renderQattaPreview()});
+if(qtMyNameEl){
+ qtMyNameEl.addEventListener('input',()=>{
+  userDisplayName=qtMyNameEl.value.trim().slice(0,40);
+  saveUserName();syncUserNameInput();renderQattaPreview();
+ });
+ qtMyNameEl.addEventListener('change',()=>{if(typeof renderAll==='function')renderAll()});
+}
 document.getElementById('qattaForm').addEventListener('submit',e=>{
  e.preventDefault();
  const title=qtTitleEl.value.trim();
@@ -5293,7 +5355,8 @@ document.getElementById('qattaImgBtn').onclick=async()=>{
  const qTotal=Math.round((+qtTotalEl.value||0)*100)/100;
  const res=calcQattaShares(qTotal,qtCountEl.value,qtSelfEl.checked,qtNamesEl.value);
  if(!res){toast('أدخل الإجمالي وعدد الأشخاص أولًا لتصميم البطاقة');return}
- const names=qtSelfEl.checked?['أنا',...res.shares.map(s=>s.person)]:res.shares.map(s=>s.person);
+ const myName=(qtMyNameEl&&qtMyNameEl.value.trim())||getMyQattaName();
+ const names=qtSelfEl.checked?[myName,...res.shares.map(s=>s.person)]:res.shares.map(s=>s.person);
  const cv=buildQattaCardCanvas(title,qItems,qTotal,res.count,res.share,names,ibanInfo);
  const dataUrl=cv.toDataURL('image/png');
  const fname='mihsab-qatta-'+dateIso(new Date())+'.png';
@@ -5785,7 +5848,7 @@ function renderSimpleHome(inc,spentTotal,cashLeft,SAUDI,mine){
   :'<div class="empty" style="padding:18px 8px">لا توجد حركات بعد — اضغط «+ تسجيل دخل» أو «− تسجيل مصروف» للبدء.</div>';
  el.innerHTML=`
   <div class="sh-hero${cashLeft<0?' deficit':''}">
-   <div class="sh-lbl">💰 المتبقي معك الآن</div>
+   <div class="sh-lbl">${userDisplayName?`👋 أهلاً ${esc(userDisplayName)} • المتبقي معك الآن`:'💰 المتبقي معك الآن'}</div>
    <div class="sh-bal">${fmt(cashLeft)}</div>
    <div class="sh-minis">
     <div class="sh-mini"><span>إجمالي الدخل</span><b>+ ${fmt(inc)}</b></div>
