@@ -821,6 +821,26 @@ html[data-theme="dark"] .actions button.rcpt-btn{border-color:#1f5e4b;background
 .rcpt-dlg-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .rcpt-dlg-acts button{min-height:44px;border-radius:11px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-weight:800;font-size:.84rem}
 .rcpt-dlg-acts .rcpt-dl-btn{background:#065f46;border-color:#065f46;color:#fff}
+/* v3.6: Installment / Tabby & Tamara Calculator + Auto-Update Banner */
+.sw-update-bar{display:none;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(135deg,#065f46,#047857);color:#fff;border:1px solid rgba(110,231,183,.35);border-radius:14px;padding:10px 12px;margin-bottom:11px;box-shadow:0 8px 22px rgba(6,78,59,.22)}
+.sw-update-bar.show{display:flex}
+.sw-update-txt{font-size:.82rem;font-weight:800;line-height:1.35;flex:1}
+.sw-update-acts{display:inline-flex;align-items:center;gap:6px;flex:none}
+.sw-update-go{border:0;border-radius:10px;background:#fbbf24;color:#1f1300;padding:7px 12px;min-height:36px;font-size:.78rem;font-weight:900;white-space:nowrap}
+.sw-update-x{border:0;border-radius:9px;background:rgba(255,255,255,.16);color:#fff;min-width:34px;min-height:36px;font-size:.9rem;font-weight:800}
+#instDlg{width:min(94vw,490px);max-height:88vh;border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.28);overflow:hidden}
+.inst-presets{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 6px}
+.inst-presets button{min-height:36px;padding:5px 11px;border:1px solid var(--border);border-radius:999px;background:var(--surface2);color:var(--text);font-size:.76rem;font-weight:800}
+.inst-presets button.active{background:#065f46;border-color:#065f46;color:#fff}
+html[data-theme="dark"] .inst-presets button.active{background:#10b981;border-color:#10b981;color:#04241a}
+.inst-verdict{margin-top:8px;padding:8px 10px;border-radius:11px;font-size:.79rem;font-weight:800;text-align:center;line-height:1.45}
+.inst-verdict.ok{background:#dcfce7;color:#14532d}
+.inst-verdict.warn{background:#fef3c7;color:#92400e}
+.inst-verdict.bad{background:#fee2e2;color:#991b1b}
+.inst-verdict.muted{background:var(--surface);color:var(--muted);border:1px dashed var(--border)}
+html[data-theme="dark"] .inst-verdict.ok{background:#103828;color:#86efac}
+html[data-theme="dark"] .inst-verdict.warn{background:#423110;color:#fde68a}
+html[data-theme="dark"] .inst-verdict.bad{background:#471922;color:#fda4af}
 @media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -853,6 +873,13 @@ html[data-theme="dark"] .actions button.rcpt-btn{border-color:#1f5e4b;background
  </div>
 </header>
 <main>
+<div id="swUpdateBar" class="sw-update-bar" role="status" aria-live="polite">
+ <span class="sw-update-txt">✨ وصل تحديث جديد لمِحساب بميزات وتحسينات أحدث!</span>
+ <div class="sw-update-acts">
+  <button type="button" class="sw-update-go" id="swUpdateGo">تحديث الآن ↻</button>
+  <button type="button" class="sw-update-x" id="swUpdateX" aria-label="إغلاق إشعار التحديث">✕</button>
+ </div>
+</div>
 <div id="installWrap" class="install-wrap">
  <button id="installBtn" class="install" type="button">📲 ثبّت التطبيق على جهازك</button>
  <button id="installClose" class="install-close" type="button" aria-label="إغلاق شريط التثبيت">✕</button>
@@ -989,6 +1016,15 @@ html[data-theme="dark"] .actions button.rcpt-btn{border-color:#1f5e4b;background
     <span class="more-tool-txt"><b>حاسبة الزكاة</b><span>احسب زكاة مالك ومدخراتك فورًا</span></span>
    </span>
    <span class="more-tool-badge">2.5% ◂</span>
+  </button>
+  <button type="button" class="more-tool-btn" id="openInstBtn">
+   <span class="more-tool-main">
+    <span class="more-tool-ico" aria-hidden="true">
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4M15 15h2"/></svg>
+    </span>
+    <span class="more-tool-txt"><b>حاسبة الأقساط وتابي / تمارا</b><span>اعرف القسط وهل يناسب راتبك قبل الشراء</span></span>
+   </span>
+   <span class="more-tool-badge">4 دفعات+ ◂</span>
   </button>
  </div>
 </div>
@@ -1496,6 +1532,48 @@ html[data-theme="dark"] .actions button.rcpt-btn{border-color:#1f5e4b;background
    <button type="button" class="zk-log-btn" id="zkLogBtn" disabled>🤲 تسجيل الزكاة في الحركات</button>
    <button type="button" id="zkCopyBtn">📋 نسخ النتيجة</button>
    <button type="button" id="zkCloseBtn">إغلاق</button>
+  </div>
+ </div>
+</dialog>
+<dialog id="instDlg" aria-labelledby="instTitle">
+ <div class="dialog-box">
+  <h2 id="instTitle">🛍️ حاسبة الأقساط وتابي / تمارا</h2>
+  <p class="small">احسب القسط الشهري وتأثيره على راتبك والتزاماتك الحالية قبل قرار الشراء.</p>
+  <div class="inst-presets" id="instPresets" role="group" aria-label="خطط تقسيط جاهزة">
+   <button type="button" class="active" data-im="4" data-ir="0">تابي / تمارا (4 دفعات)</button>
+   <button type="button" data-im="6" data-ir="0">6 شهور</button>
+   <button type="button" data-im="12" data-ir="0">12 شهر</button>
+   <button type="button" data-im="24" data-ir="3.5">24 شهر (تمويل)</button>
+   <button type="button" data-im="36" data-ir="3.5">36 شهر</button>
+   <button type="button" data-im="60" data-ir="3.5">60 شهر</button>
+  </div>
+  <label for="inst-name">اسم المنتج أو التمويل (اختياري)</label>
+  <input id="inst-name" maxlength="80" placeholder="مثال: جوال جديد، قسط سيارة، تابي">
+  <div class="zk-grid2">
+   <div>
+    <label for="inst-price">السعر الإجمالي (ر.س)</label>
+    <input id="inst-price" type="number" min="0" step="1" inputmode="decimal" placeholder="مثال: 2400">
+   </div>
+   <div>
+    <label for="inst-months">عدد الدفعات / الشهور</label>
+    <input id="inst-months" type="number" min="1" max="360" step="1" inputmode="numeric" value="4">
+   </div>
+  </div>
+  <div class="zk-grid2">
+   <div>
+    <label for="inst-down">الدفعة الأولى (اختياري)</label>
+    <input id="inst-down" type="number" min="0" step="1" inputmode="decimal" placeholder="0">
+   </div>
+   <div>
+    <label for="inst-rate">هامش الربح السنوي %</label>
+    <input id="inst-rate" type="number" min="0" max="50" step="0.1" inputmode="decimal" value="0">
+   </div>
+  </div>
+  <div class="zk-res" id="instResBox" aria-live="polite"></div>
+  <div class="zk-actions">
+   <button type="button" class="zk-log-btn" id="instAddCommBtn" disabled>+ إضافة القسط إلى الالتزامات الشهرية</button>
+   <button type="button" id="instCopyBtn">📋 نسخ الحسبة</button>
+   <button type="button" id="instCloseBtn">إغلاق</button>
   </div>
  </div>
 </dialog>
@@ -3734,7 +3812,39 @@ const dismissInstall=()=>{try{localStorage.setItem('mihsab-install-dismissed','1
  document.getElementById('installHelp').style.display='none';};
 document.getElementById('installClose').onclick=dismissInstall;
 document.getElementById('installHelpClose').onclick=dismissInstall;
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
+const swUpdateBar=document.getElementById('swUpdateBar');
+const swUpdateGo=document.getElementById('swUpdateGo');
+const swUpdateX=document.getElementById('swUpdateX');
+let swUpdateShown=false,swRegRef=null,swLastCheck=0;
+function showSwUpdateBanner(){
+ if(swUpdateShown||!swUpdateBar)return;
+ swUpdateShown=true;
+ swUpdateBar.classList.add('show');
+}
+if(swUpdateGo)swUpdateGo.onclick=()=>location.reload();
+if(swUpdateX)swUpdateX.onclick=()=>{if(swUpdateBar)swUpdateBar.classList.remove('show')};
+if('serviceWorker' in navigator){
+ const hadCtrl=Boolean(navigator.serviceWorker.controller);
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadCtrl)showSwUpdateBanner()});
+ addEventListener('load',()=>{
+  navigator.serviceWorker.register('sw.js').then(reg=>{
+   swRegRef=reg;swLastCheck=Date.now();
+   if(reg.waiting&&hadCtrl)showSwUpdateBanner();
+   reg.addEventListener('updatefound',()=>{
+    const nw=reg.installing;if(!nw)return;
+    nw.addEventListener('statechange',()=>{
+     if(nw.state==='installed'&&navigator.serviceWorker.controller)showSwUpdateBanner();
+    });
+   });
+  }).catch(()=>{});
+ });
+ document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden&&swRegRef&&Date.now()-swLastCheck>900000){
+   swLastCheck=Date.now();
+   swRegRef.update().catch(()=>{});
+  }
+ });
+}
 const infoDlg=document.getElementById('infoDlg');
 document.querySelectorAll('[data-info]').forEach(b=>b.onclick=()=>{
  const tpl=document.getElementById('info-'+b.dataset.info);
@@ -4010,7 +4120,15 @@ function handleIncomingUrl(){
  const q=new URLSearchParams(location.search);
  const smsParam=q.get('sms');
  const autoParam=q.get('auto');
- if(!smsParam && !autoParam)return false;
+ const shareText=[q.get('share_title')||'',q.get('share_text')||''].map(s=>s.trim()).filter(Boolean).join(' ').trim()||(q.get('share_url')||'').trim();
+ if(!smsParam && !autoParam && !shareText)return false;
+ if(shareText && !smsParam && !autoParam){
+  history.replaceState({},'',location.pathname);
+  openSmsModal('paste',shareText);
+  const parsed=parseBankSms(shareText);
+  toast(parsed?'⚡ تم قراءة الرسالة عبر المشاركة — راجعها واضغط حفظ':'📲 تم استلام النص عبر المشاركة — راجعه هنا');
+  return true;
+ }
  let tx=null;
  if(smsParam){
   tx=parseBankSms(smsParam);
@@ -4872,6 +4990,104 @@ document.getElementById('zkCopyBtn').onclick=async()=>{
 };
 document.getElementById('zkCloseBtn').onclick=()=>zakatDlg.close();
 zakatDlg.addEventListener('click',e=>{if(e.target===zakatDlg)zakatDlg.close()});
+/* 🛍️ حاسبة الأقساط وتابي / تمارا */
+const instDlg=document.getElementById('instDlg');
+const instName=document.getElementById('inst-name');
+const instPrice=document.getElementById('inst-price');
+const instMonths=document.getElementById('inst-months');
+const instDown=document.getElementById('inst-down');
+const instRate=document.getElementById('inst-rate');
+const instResBox=document.getElementById('instResBox');
+const instAddCommBtn=document.getElementById('instAddCommBtn');
+let lastInstState={monthly:0,months:4,grandTotal:0,summaryText:''};
+function getMonthlyIncomeRef(){
+ const incTx=sum(db.transactions.filter(x=>x.type==='income'));
+ let bSal=0;
+ try{const raw=JSON.parse(localStorage.getItem(BUDGET_KEY)||'{}');bSal=+raw.salary||0}catch(e){}
+ return Math.max(incTx,bSal);
+}
+function calcInstallment(){
+ const price=Math.max(0,+instPrice.value||0);
+ const months=Math.max(1,Math.min(360,Math.round(+instMonths.value||4)));
+ const down=Math.min(price,Math.max(0,+instDown.value||0));
+ const rate=Math.max(0,Math.min(50,+instRate.value||0));
+ const financed=Math.max(0,Math.round((price-down)*100)/100);
+ const profit=Math.round(financed*(rate/100)*(months/12)*100)/100;
+ const totalFinanced=Math.round((financed+profit)*100)/100;
+ const monthly=months>0?Math.round((totalFinanced/months)*100)/100:0;
+ const grandTotal=Math.round((down+totalFinanced)*100)/100;
+ const incRef=getMonthlyIncomeRef();
+ const existingComm=sum(db.commitments);
+ let vCls='muted',vTxt='أدخل السعر لمعرفة القسط وتأثيره على راتبك.';
+ if(monthly>0){
+  if(incRef>0){
+   const ownPct=Math.round((monthly/incRef)*100);
+   const totPct=Math.round(((existingComm+monthly)/incRef)*100);
+   if(totPct<=30){vCls='ok';vTxt='🟢 مريح على الميزانية — يشكّل '+ownPct+'% من دخلك (إجمالي الالتزامات '+totPct+'%)'}
+   else if(totPct<=45){vCls='warn';vTxt='🟡 يحتاج حذر — إجمالي التزاماتك الشهرية سيصل '+totPct+'% من دخلك'}
+   else{vCls='bad';vTxt='🔴 ضغط مرتفع على الراتب! إجمالي الالتزامات سيصل '+totPct+'% من دخلك'}
+  }else{
+   vCls='muted';vTxt='💡 أضف راتبك في الحركات أو «تقسيم الراتب» لحساب نسبة الضغط على ميزانيتك';
+  }
+ }
+ instResBox.className='zk-res'+(monthly>0?' due':'');
+ instResBox.innerHTML=`
+  <div class="zk-res-row"><span>المبلغ المقسّط</span><b>${fmt(financed)}</b></div>
+  ${profit>0?`<div class="zk-res-row"><span>إجمالي الأرباح (${rate}% سنويًا)</span><b>${fmt(profit)}</b></div>`:''}
+  <div class="zk-res-row"><span>إجمالي ما ستدفعه</span><b>${fmt(grandTotal)}</b></div>
+  <div class="zk-big">
+   <span>القسط الشهري (${months===4&&rate===0?'تابي / تمارا — 4 دفعات':months+' شهر'})</span>
+   <strong>${monthly>0?fmt(monthly):'0 ر.س'}</strong>
+   <div class="inst-verdict ${vCls}">${vTxt}</div>
+  </div>`;
+ instAddCommBtn.disabled=!(monthly>0);
+ const lbl=(instName.value.trim()||(months===4&&rate===0?'قسط تابي / تمارا':'قسط شهري'));
+ lastInstState={
+  title:lbl,monthly,months,rate,grandTotal,
+  summaryText:[
+   '🛍️ حاسبة الأقساط — مِحساب',
+   '• البند: '+lbl,
+   '• السعر: '+fmt(price)+(down>0?' (دفعة أولى '+fmt(down)+')':''),
+   '• القسط الشهري: '+fmt(monthly)+' × '+months+' دفعات',
+   '• الإجمالي: '+fmt(grandTotal)
+  ].join('\n')
+ };
+}
+window.openInstModal=()=>{
+ closeMore();
+ calcInstallment();
+ if(!instDlg.open)instDlg.showModal();
+};
+const openInstBtn=document.getElementById('openInstBtn');
+if(openInstBtn)openInstBtn.onclick=openInstModal;
+document.getElementById('instPresets').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-im]');if(!b)return;
+ document.querySelectorAll('#instPresets button').forEach(x=>x.classList.toggle('active',x===b));
+ instMonths.value=b.dataset.im;
+ instRate.value=b.dataset.ir;
+ calcInstallment();
+});
+[instName,instPrice,instMonths,instDown,instRate].forEach(inp=>inp&&inp.addEventListener('input',calcInstallment));
+instAddCommBtn.onclick=()=>{
+ if(!(lastInstState.monthly>0))return;
+ db.commitments.push({
+  id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+  title:lastInstState.title.slice(0,120),
+  amount:lastInstState.monthly,
+  cat:'debts',
+  recurring:true,
+  note:lastInstState.months+' دفعات • الإجمالي '+fmt(lastInstState.grandTotal)
+ });
+ save();renderAll();instDlg.close();
+ toast('تمت إضافة «'+lastInstState.title+'» ('+fmt(lastInstState.monthly)+') إلى الالتزامات 🛍️');
+};
+document.getElementById('instCopyBtn').onclick=async()=>{
+ if(!(lastInstState.monthly>0)){toast('أدخل السعر أولًا');return}
+ try{await navigator.clipboard.writeText(lastInstState.summaryText);toast('تم نسخ الحسبة 📋')}
+ catch(e){toast('تعذر النسخ التلقائي')}
+};
+document.getElementById('instCloseBtn').onclick=()=>instDlg.close();
+instDlg.addEventListener('click',e=>{if(e.target===instDlg)instDlg.close()});
 /* 🛡️ تذكير لطيف بالنسخ الاحتياطي الشهري (كل 30 يومًا) */
 const FIRST_SEEN_KEY='mihsab-first-seen-v1';
 const LAST_BACKUP_KEY='mihsab-last-backup-v1';
@@ -5132,19 +5348,20 @@ function renderSimpleHome(inc,spentTotal,cashLeft,SAUDI,mine){
 syncUiModeControls();
 /* التحديثات المهمة: غيّر رقم version فقط عند كل تحديث مهم لتظهر النافذة مرة واحدة للمستخدم */
 const WN_ICONS={
- layout:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/></svg>',
- tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/><circle cx="7" cy="7" r="1.5" fill="currentColor" stroke="none"/></svg>',
- repeat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>',
- shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>'
+ layout:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4M15 15h2"/></svg>',
+ chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/></svg>',
+ receipt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>',
+ share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>'
 };
 const APP_UPDATE={
- version:'3.5',
- title:'مِحساب 3.5 وصل!',
- subtitle:'الآن يمكنك اختيار شكل الواجهة التي تريحك:',
+ version:'3.6',
+ title:'مِحساب 3.6 وصل!',
+ subtitle:'أقوى حزمة أدوات ذكية لمتابعة مصاريفك بسهولة:',
  items:[
-  {icon:WN_ICONS.layout,title:'واجهة مختصرة بسيطة + واجهة كاملة',desc:'اضغط زر الواجهة في أعلى الشاشة بجانب الوضع الداكن للتبديل فورًا بين واجهة هادئة بأزرار كبيرة بدون زحمة، أو الواجهة الكاملة بكل التفاصيل.'},
-  {icon:WN_ICONS.tag,title:'فئاتك المخصصة وتكرار الالتزامات',desc:'أضف فئاتك الخاصة، وحدّد التزاماتك ومستلزماتك المتكررة شهريًا لتُعاد تلقائيًا مع كل شهر جديد.'},
-  {icon:WN_ICONS.shield,title:'تثبيت الخلفية وتذكير النسخ الاحتياطي',desc:'تجميد كامل للخلفية عند فتح أي نافذة، وتذكير لطيف كل 30 يومًا لحفظ نسخة احتياطية.'}
+  {icon:WN_ICONS.layout,title:'حاسبة الأقساط وتابي / تمارا',desc:'من قائمة «المزيد» احسب القسط الشهري وتأثيره على راتبك قبل الشراء، وأضفه للالتزامات بضغطة واحدة.'},
+  {icon:WN_ICONS.chart,title:'مقارنة اليوم بأمس + الشهر الماضي + التصفية',desc:'قارن صرف اليوم مع أمس، وشوف فرق الشهر الحالي عن الماضي، وفلتر حركاتك بالتاريخ والمبلغ والترتيب.'},
+  {icon:WN_ICONS.receipt,title:'صور الإيصالات محليًا + زر التراجع الفوري',desc:'أرفق صورة فاتورتك مضغوطة داخل جهازك فقط، واسترجع أي بند حذفته بالخطأ خلال 6 ثوانٍ بضغطة «تراجع».'},
+  {icon:WN_ICONS.share,title:'مشاركة رسائل البنك + تاريخ هجري وميلادي',desc:'شارك أي رسالة بنكية مباشرة لمِحساب، وتابع التاريخ الهجري والميلادي أعلى الصفحة مع التحديث الفوري.'}
  ]
 };
 const SEEN_UPDATE_KEY='mihsab-seen-update';
