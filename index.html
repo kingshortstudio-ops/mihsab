@@ -1026,6 +1026,13 @@ html[data-theme="dark"] .buy-verdict.bad{background:#471922;color:#fda4af;border
 .fl-types button small{display:block;font-size:.64rem;font-weight:700;opacity:.82}
 .fl-types button.active{background:#065f46;border-color:#065f46;color:#fff}
 html[data-theme="dark"] .fl-types button.active{background:#10b981;border-color:#10b981;color:#04241a}
+/* v70: Collapsible & Grouped Settings / Privacy / Backup Card */
+.set-grp{padding:10px 0;border-top:1px dashed var(--border)}
+.set-grp:first-child{border-top:0;padding-top:4px}
+.set-grp:last-child{padding-bottom:2px}
+.set-grp-lbl{font-size:.75rem;font-weight:900;color:var(--brand);margin:0 0 7px;display:flex;align-items:center;gap:5px}
+.settings-card .backup{margin-top:6px}
+.settings-card .danger{margin-top:8px}
 @media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -1109,24 +1116,46 @@ html[data-theme="dark"] .fl-types button.active{background:#10b981;border-color:
     <div class="budget-guide" id="budgetGuide"></div>
    </div>
   </article>
-  <div class="card"><b>🔒 خصوصيتك</b><p class="small">هذه نسخة عامة فارغة. ما تدخله يُحفظ في متصفح جهازك فقط ولا يُرسل لأي خادم.</p><p class="backup-age" id="backupAgeTxt"></p>
-   <div class="uname-row" id="userNameRow">
-    <label for="userNameInput">👤 اسمك:</label>
-    <input id="userNameInput" maxlength="40" placeholder="اكتب اسمك (يظهر في القطّة والتقرير)">
-    <button type="button" id="userNameSaveBtn">حفظ</button>
+  <article class="budget-card settings-card" id="settingsCard" aria-labelledby="settingsHeading">
+   <button type="button" class="budget-head-btn" id="settingsCardToggle" aria-expanded="false" aria-controls="settingsCardBody">
+    <span class="budget-head-main">
+     <span class="b-head-title" id="settingsHeading" role="heading" aria-level="3">⚙️ الإعدادات والنسخ الاحتياطي والخصوصية</span>
+     <span class="small">اسمك، القفل السري، التقارير، والتصدير • بياناتك بجهازك فقط 🔒</span>
+    </span>
+    <span class="budget-chev" id="settingsChev">عرض ▾</span>
+   </button>
+   <div class="budget-body" id="settingsCardBody">
+    <div class="set-grp">
+     <div class="set-grp-lbl">👤 حسابك المحلي والأمان</div>
+     <div class="uname-row" id="userNameRow" style="margin-top:0">
+      <label for="userNameInput">👤 اسمك:</label>
+      <input id="userNameInput" maxlength="40" placeholder="اكتب اسمك (يظهر في القطّة والتقرير)">
+      <button type="button" id="userNameSaveBtn">حفظ</button>
+     </div>
+     <div class="backup">
+      <button id="pinSettingsBtn" type="button">🔐 قفل برمز سري</button>
+      <button id="shareAppBtn" class="share-app-btn" style="margin-top:0" type="button">📤 مشاركة التطبيق</button>
+     </div>
+    </div>
+    <div class="set-grp">
+     <div class="set-grp-lbl">📄 التقارير والنسخ الاحتياطي</div>
+     <p class="backup-age" id="backupAgeTxt"></p>
+     <div class="backup">
+      <button id="reportOpenBtn" type="button">📄 التقرير الشهري / PDF</button>
+      <button id="exportCsvBtn" type="button">📊 تصدير إكسل (XLSX)</button>
+      <button id="exportBtn" type="button">⬇️ تصدير JSON</button>
+      <button id="exportEncBtn" type="button">🔒 تصدير مشفّر</button>
+      <button id="importBtn" style="grid-column:1 / -1" type="button">⬆️ استيراد نسخة (عادي / مشفّر)</button>
+     </div>
+    </div>
+    <div class="set-grp">
+     <div class="set-grp-lbl">📦 التخزين والخصوصية</div>
+     <div id="storageStatsBox" class="storage-bar" style="margin-top:0"></div>
+     <p class="small" style="margin:6px 0 0">هذه نسخة عامة محلية — ما تدخله يُحفظ في متصفح جهازك فقط ولا يُرسل لأي خادم.</p>
+     <button class="danger" id="resetBtn" type="button">🗑️ تصفير كل البيانات</button>
+    </div>
    </div>
-   <div id="storageStatsBox" class="storage-bar"></div>
-   <div class="backup">
-    <button id="exportBtn" type="button">⬇️ تصدير نسخة JSON</button>
-    <button id="exportEncBtn" type="button">🔒 تصدير مشفّر (بكلمة سر)</button>
-    <button id="importBtn" type="button">⬆️ استيراد نسخة (عادي/مشفّر)</button>
-    <button id="exportCsvBtn" type="button">📊 تصدير إكسل (XLSX)</button>
-    <button id="reportOpenBtn" type="button">📄 التقرير الشهري / PDF</button>
-    <button id="pinSettingsBtn" type="button">🔐 قفل برمز سري</button>
-    <button id="shareAppBtn" class="share-app-btn" style="margin-top:0;grid-column:1 / -1" type="button">📤 مشاركة التطبيق</button>
-   </div>
-  </div>
-  <button class="danger" id="resetBtn" type="button">🗑️ تصفير كل البيانات</button>
+  </article>
  </div>
  <input id="importFile" type="file" accept="application/json,.json" hidden aria-label="اختيار ملف النسخة الاحتياطية">
 </section>
@@ -4818,6 +4847,16 @@ if(budgetCardToggle){
   const chev=document.getElementById('budgetChev');
   const open=card.classList.toggle('open');
   budgetCardToggle.setAttribute('aria-expanded',open?'true':'false');
+  if(chev)chev.textContent=open?'إخفاء ▴':'عرض ▾';
+ };
+}
+const settingsCardToggle=document.getElementById('settingsCardToggle');
+if(settingsCardToggle){
+ settingsCardToggle.onclick=()=>{
+  const card=document.getElementById('settingsCard');
+  const chev=document.getElementById('settingsChev');
+  const open=card.classList.toggle('open');
+  settingsCardToggle.setAttribute('aria-expanded',open?'true':'false');
   if(chev)chev.textContent=open?'إخفاء ▴':'عرض ▾';
  };
 }
