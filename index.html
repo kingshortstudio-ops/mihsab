@@ -726,10 +726,19 @@ html[data-ui="simple"] .tx-add-row{grid-template-columns:1fr}
 html[data-ui="simple"] .item-main b{font-size:1.02rem}
 html[data-ui="simple"] .amount{font-size:1.02rem}
 html[data-ui="simple"] .tabs button{font-size:.82rem;min-height:56px}
+.more-tools-toggle{display:none;width:100%;margin-top:12px;min-height:46px;border:1px dashed var(--border);border-radius:13px;background:var(--surface2);color:var(--brand);font-size:.84rem;font-weight:800;padding:8px 12px}
+html[data-ui="simple"] .more-tools-toggle{display:flex;align-items:center;justify-content:center;gap:6px}
+html[data-ui="simple"] .more-sec-lbl{display:none}
+html[data-ui="simple"] .more-tools-wrap{display:none;margin-top:10px}
+html[data-ui="simple"] .more-tools-wrap.open{display:block}
 .sh-hero{background:linear-gradient(135deg,#065f46,#064e3b);color:#fff;border-radius:22px;padding:20px 18px;text-align:center;box-shadow:0 8px 24px rgba(6,78,59,.2);margin-bottom:13px}
 .sh-hero.deficit{background:linear-gradient(135deg,#9f1239,#881337);box-shadow:0 8px 24px rgba(159,18,57,.22)}
 .sh-lbl{font-size:.94rem;font-weight:800;opacity:.92}
-.sh-bal{font-size:2.15rem;font-weight:900;margin:6px 0 12px;letter-spacing:-.01em;line-height:1.15}
+.sh-bal{font-size:2.15rem;font-weight:900;margin:6px 0 10px;letter-spacing:-.01em;line-height:1.15}
+.sh-daily{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:6px 13px;margin:0 auto 11px;border-radius:999px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.22);font-size:.82rem;font-weight:800;color:#ecfdf5}
+.sh-daily b{color:#fef08a;font-weight:900}
+.sh-daily.over{background:rgba(225,29,72,.32);border-color:rgba(253,164,175,.45);color:#ffe4e6}
+.sh-daily.over b{color:#fecdd3}
 .sh-minis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sh-mini{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:9px 10px}
 .sh-mini span{display:block;font-size:.76rem;opacity:.88}
@@ -757,7 +766,9 @@ html[data-theme="dark"] .sh-act-inc{background:#10b981;color:#04241a;border-colo
 .sh-row-amt{font-size:.98rem;font-weight:900;white-space:nowrap;flex:none}
 .sh-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
 .sh-tools button{min-height:46px;border:1px solid var(--border);border-radius:13px;background:var(--surface);color:var(--text);font-size:.84rem;font-weight:800;padding:8px 10px}
+.sh-tools .sh-full-btn{grid-column:1 / -1;background:var(--surface2);color:var(--brand)}
 html.privacy-mask .sh-bal,
+html.privacy-mask .sh-daily b,
 html.privacy-mask .sh-mini b,
 html.privacy-mask .sh-row-amt{filter:blur(7px);user-select:none;transition:filter .15s}
 #uiModeDlg{width:min(92vw,450px);max-height:88dvh;border:1px solid var(--border);border-radius:22px;box-shadow:0 22px 54px rgba(0,0,0,.28);overflow:hidden}
@@ -1190,6 +1201,8 @@ html[data-theme="dark"] .fl-types button.active{background:#10b981;border-color:
    </button>
   </div>
   <div class="more-sec-lbl">🛠️ أدوات مِحساب الذكية</div>
+  <button type="button" class="more-tools-toggle" id="moreToolsToggle" aria-expanded="false" aria-controls="moreToolsWrap">🛠️ أدوات إضافية (9) ▾</button>
+  <div id="moreToolsWrap" class="more-tools-wrap">
   <button type="button" class="more-tool-btn" id="openHealthBtn" style="margin-top:0">
    <span class="more-tool-main">
     <span class="more-tool-ico" aria-hidden="true">
@@ -1264,6 +1277,7 @@ html[data-theme="dark"] .fl-types button.active{background:#10b981;border-color:
     <span class="more-tc-title">حاسبة الزكاة</span>
     <span class="more-tc-sub">زكاة المال والمدخرات</span>
    </button>
+  </div>
   </div>
  </div>
 </div>
@@ -3094,7 +3108,7 @@ function renderHome(){
   else if(diffPct>=2)cmpHtml=`<div class="wallet-cmp bad">📈 صرفت أكثر بـ ${diffPct}% عن ${esc(prevM.label)}</div>`;
   else cmpHtml=`<div class="wallet-cmp">⚖️ صرفك مطابق تقريبًا لشهر ${esc(prevM.label)}</div>`;
  }
- let dailyHtml='',streakHtml='';
+ let dailyHtml='',streakHtml='',simpleDaily=null;
  {
   const nowD=new Date();
   const todayStr=dateIso(nowD);
@@ -3105,7 +3119,7 @@ function renderHome(){
    noteDate(x.date);
    if(x.type==='expense'&&x.date&&(+x.amount||0)>0)byDay[x.date]=(byDay[x.date]||0)+(+x.amount);
   });
-  SPEND_SECS.forEach(sec=>{(db[sec]||[]).forEach(x=>{
+  ['debts','violations'].forEach(sec=>{(db[sec]||[]).forEach(x=>{
    if(x.paid&&!x.archived&&x.paidDate&&(+x.amount||0)>0){
     noteDate(x.paidDate);
     byDay[x.paidDate]=(byDay[x.paidDate]||0)+(+x.amount);
@@ -3142,9 +3156,11 @@ function renderHome(){
     const todayLeft=Math.round((todayBudget-todaySpend)*100)/100;
     const tomorrowPerDay=days>1?Math.max(0,Math.round((afterCommit/(days-1))*100)/100):Math.max(0,Math.round(afterCommit*100)/100);
     if(todayBudget<=0&&todaySpend===0){
+     simpleDaily={todayBudget:0,todayLeft:0,isOver:false};
      dailyHtml=`<div class="wallet-daily warn row-only"><span>⚠️ المتبقي بعد الالتزامات نفد (باقي ${dTxt} على ${esc(lblTxt)})</span><b>0 ر.س / يوم</b></div>`;
     }else{
      const isOver=todayLeft<0;
+     simpleDaily={todayBudget,todayLeft,isOver};
      const pctUsed=todayBudget>0?Math.min(100,Math.round((todaySpend/todayBudget)*100)):100;
      const headLbl=isOver
       ?`⚠️ زيادة عن مسموح اليوم (${esc(lblTxt)} • ${dTxt})`
@@ -3213,7 +3229,7 @@ function renderHome(){
  renderBudgetRule(inc,exp,allCommitEss,goals,paidDebts);
  if(typeof renderBackupReminder==='function')renderBackupReminder();
  if(typeof renderStorageStats==='function')renderStorageStats();
- if(typeof renderSimpleHome==='function')renderSimpleHome(inc,spentTotal,cashLeft,SAUDI,mine);
+ if(typeof renderSimpleHome==='function')renderSimpleHome(inc,spentTotal,cashLeft,SAUDI,mine,simpleDaily);
 }
 /* 🏷️ فئات المصاريف السعودية + فئات المستخدم المخصصة وإحصائيات «وين تروح فلوسك؟» */
 const CUSTOM_CATS_KEY='mihsab-custom-cats-v1';
@@ -4169,13 +4185,26 @@ function updateMoreCounts(){
   hb.textContent=hs.hasData?(hs.score+' / 100 ◂'):'افحصها ◂';
  }
 }
+const moreToolsToggle=document.getElementById('moreToolsToggle');
+const moreToolsWrap=document.getElementById('moreToolsWrap');
+function setMoreToolsOpen(open){
+ if(!moreToolsWrap||!moreToolsToggle)return;
+ moreToolsWrap.classList.toggle('open',open);
+ moreToolsToggle.setAttribute('aria-expanded',open?'true':'false');
+ moreToolsToggle.textContent=open?'🛠️ إخفاء الأدوات الإضافية ▴':'🛠️ أدوات إضافية (9) ▾';
+}
+if(moreToolsToggle){
+ moreToolsToggle.onclick=()=>setMoreToolsOpen(!moreToolsWrap.classList.contains('open'));
+}
 function closeMore(){
  moreBackdrop.classList.remove('open');
  moreBackdrop.setAttribute('aria-hidden','true');
  moreBtn.setAttribute('aria-expanded','false');
+ setMoreToolsOpen(false);
 }
 function openMore(){
  updateMoreCounts();
+ setMoreToolsOpen(false);
  moreBackdrop.classList.add('open');
  moreBackdrop.setAttribute('aria-hidden','false');
  moreBtn.setAttribute('aria-expanded','true');
@@ -7286,7 +7315,7 @@ uiModeDlg.addEventListener('click',e=>{
  const card=e.target.closest('[data-uimode]');
  if(card)applyUiMode(card.dataset.uimode,true);
 });
-function renderSimpleHome(inc,spentTotal,cashLeft,SAUDI,mine){
+function renderSimpleHome(inc,spentTotal,cashLeft,SAUDI,mine,simpleDaily=null){
  const el=document.getElementById('simpleHome');if(!el)return;
  const nextSaudi=SAUDI&&SAUDI[0]?SAUDI[0]:null;
  const nextMine=mine&&mine.all&&mine.all[0]?mine.all[0]:null;
@@ -7303,6 +7332,11 @@ function renderSimpleHome(inc,spentTotal,cashLeft,SAUDI,mine){
    <span class="count">${countText(daysTo(nextSaudi.date))}</span>
   </div>`;
  }
+ const shDailyHtml=inc>0&&simpleDaily
+  ?(simpleDaily.isOver
+   ?`<div class="sh-daily over">⚠️ زيادة عن مسموح اليوم: <b>− ${fmt(Math.abs(simpleDaily.todayLeft))}</b></div>`
+   :`<div class="sh-daily">📆 المتبقي لك اليوم: <b>${fmt(simpleDaily.todayLeft)}</b></div>`)
+  :'';
  const recent=newestTx(db.transactions).slice(0,5);
  const recentHtml=recent.length
   ?recent.map(x=>{
@@ -7317,6 +7351,7 @@ function renderSimpleHome(inc,spentTotal,cashLeft,SAUDI,mine){
   <div class="sh-hero${cashLeft<0?' deficit':''}">
    <div class="sh-lbl">💰 المتبقي معك الآن</div>
    <div class="sh-bal">${fmt(cashLeft)}</div>
+   ${shDailyHtml}
    <div class="sh-minis">
     <div class="sh-mini"><span>إجمالي الدخل</span><b>+ ${fmt(inc)}</b></div>
     <div class="sh-mini"><span>إجمالي الصرف</span><b>− ${fmt(spentTotal)}</b></div>
@@ -7335,8 +7370,9 @@ function renderSimpleHome(inc,spentTotal,cashLeft,SAUDI,mine){
    ${recentHtml}
   </div>
   <div class="sh-tools">
-   <button type="button" onclick="applyUiMode('full',true)">📊 الواجهة الكاملة</button>
-   <button type="button" onclick="document.getElementById('exportBtn').click()">⬇️ حفظ نسخة احتياطية</button>
+   <button type="button" id="shNewMonthBtn" onclick="openMonthModal('close')">🔄 شهر جديد${historyList.length?' ('+historyList.length+')':''}</button>
+   <button type="button" onclick="document.getElementById('exportBtn').click()">⬇️ نسخة احتياطية</button>
+   <button type="button" class="sh-full-btn" onclick="applyUiMode('full',true)">📊 التبديل إلى الواجهة الكاملة</button>
   </div>`;
 }
 syncUiModeControls();
