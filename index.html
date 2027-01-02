@@ -1405,9 +1405,9 @@ html[data-theme="dark"] .qatta-img-btn{background:linear-gradient(135deg,#10352b
   <p class="small">قسّم فاتورة مطعم أو طلعة بين أصدقائك وأضف نصيب كل شخص تلقائيًا في قائمة «لي عند الناس» لتتابع من حوّل لك.</p>
   <form id="qattaForm" novalidate style="padding:0">
    <label for="qt-title">اسم الطلعة أو الفاتورة</label>
-   <input id="qt-title" required maxlength="80" placeholder="مثال: قطّة الشقة، عشاء المطعم">
+   <input id="qt-title" required maxlength="80" placeholder="مثال: قطّة الاستراحة، عشاء المطعم">
    <label for="qt-items">تفاصيل البنود (اختياري — يُجمع الإجمالي تلقائيًا)</label>
-   <textarea id="qt-items" rows="3" maxlength="800" placeholder="250 الشقة&#10;250 النت&#10;300 الكهرباء"></textarea>
+   <textarea id="qt-items" rows="3" maxlength="800" placeholder="400 الاستراحة&#10;220 العشاء&#10;100 القهوة والحلى"></textarea>
    <div class="q-add-grid" style="grid-template-columns:1fr 110px">
     <div>
      <label for="qt-total" style="margin-top:8px">الإجمالي (ريال)</label>
@@ -5003,7 +5003,7 @@ function renderQattaPreview(){
  const itemsSum=Math.round(qItems.reduce((s,x)=>s+x.amount,0)*100)/100;
  const res=calcQattaShares(qtTotalEl.value,qtCountEl.value,qtSelfEl.checked,qtNamesEl.value);
  if(!res){
-  qattaPrevEl.innerHTML='اكتب تفاصيل البنود (مثال: 250 الشقة) أو أدخل الإجمالي وعدد الأشخاص (2 فأكثر) لعرض نصيب كل شخص فورًا.';
+  qattaPrevEl.innerHTML='اكتب تفاصيل البنود (مثال: 400 الاستراحة) أو أدخل الإجمالي وعدد الأشخاص (2 فأكثر) لعرض نصيب كل شخص فورًا.';
   return;
  }
  const itemsLine=qItems.length?`مجموع البنود (${qItems.length}): <b>${fmt(itemsSum)}</b><br>`:'';
