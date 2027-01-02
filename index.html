@@ -916,6 +916,57 @@ html[data-theme="dark"] .dp-strats button.active{background:#10b981;border-color
 .dp-step-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#065f46;color:#fff;font-size:.72rem;font-weight:900;margin-inline-end:6px;flex:none}
 .dp-step-bar{height:7px;border-radius:999px;background:var(--surface2);overflow:hidden;margin-top:6px;position:relative}
 .dp-step-fill{position:absolute;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,#059669,#34d399)}
+/* v65: Savings Challenge, Financial Health Score & Currency Converter */
+#challengeDlg,#healthDlg,#fxDlg{width:min(94vw,510px);max-height:90vh;border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.28);overflow:hidden}
+.ch-targets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.ch-targets button{min-height:36px;padding:4px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:.76rem;font-weight:800}
+.ch-targets button.active{background:#065f46;border-color:#065f46;color:#fff}
+html[data-theme="dark"] .ch-targets button.active{background:#10b981;border-color:#10b981;color:#04241a}
+.ch-hero{background:linear-gradient(135deg,#065f46,#047857);color:#fff;border-radius:15px;padding:12px 14px;margin:6px 0 10px}
+.ch-hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.78rem;color:#d1fae5;font-weight:800}
+.ch-hero-amt{font-size:1.35rem;font-weight:900;color:#fef08a;margin:3px 0 6px}
+.ch-bar{height:8px;border-radius:999px;background:rgba(255,255,255,.22);overflow:hidden}
+.ch-bar span{display:block;height:100%;border-radius:999px;background:#fde047;transition:width .25s ease}
+.ch-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
+.ch-tile{min-height:46px;border:1.5px solid var(--border);border-radius:11px;background:var(--surface);color:var(--text);font-size:.78rem;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 2px;transition:transform .12s,background .15s,border-color .15s}
+.ch-tile:active{transform:scale(.94)}
+.ch-tile small{font-size:.62rem;color:var(--muted);font-weight:700}
+.ch-tile.done{background:#065f46;border-color:#065f46;color:#fff}
+.ch-tile.done small{color:#a7f3d0}
+html[data-theme="dark"] .ch-tile.done{background:#10b981;border-color:#10b981;color:#04241a}
+html[data-theme="dark"] .ch-tile.done small{color:#064e3b}
+.hl-top{display:flex;align-items:center;gap:14px;background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:12px 14px;margin:8px 0 10px}
+.hl-gauge{width:92px;height:92px;flex:none;position:relative;display:flex;align-items:center;justify-content:center}
+.hl-gauge svg{width:92px;height:92px;transform:rotate(-90deg)}
+.hl-gauge-val{position:absolute;text-align:center;line-height:1.1}
+.hl-gauge-val b{display:block;font-size:1.35rem;font-weight:900;color:var(--text)}
+.hl-gauge-val span{font-size:.66rem;color:var(--muted);font-weight:800}
+.hl-grade{flex:1;min-width:0}
+.hl-pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:900;margin-bottom:4px}
+.hl-pill.great{background:#dcfce7;color:#14532d}
+.hl-pill.good{background:#e0f2fe;color:#075985}
+.hl-pill.warn{background:#fef3c7;color:#92400e}
+.hl-pill.bad{background:#fee2e2;color:#991b1b}
+html[data-theme="dark"] .hl-pill.great{background:#103828;color:#86efac}
+html[data-theme="dark"] .hl-pill.good{background:#0c2d48;color:#7dd3fc}
+html[data-theme="dark"] .hl-pill.warn{background:#423110;color:#fde68a}
+html[data-theme="dark"] .hl-pill.bad{background:#471922;color:#fda4af}
+.hl-pillars{display:flex;flex-direction:column;gap:7px;margin:8px 0 10px}
+.hl-p{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:8px 10px}
+.hl-p-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.78rem;font-weight:800}
+.hl-p-bar{height:6px;border-radius:999px;background:var(--surface2);overflow:hidden;margin-top:5px}
+.hl-p-bar span{display:block;height:100%;border-radius:999px;background:#059669}
+.hl-tips{background:var(--surface2);border:1px solid var(--border);border-radius:13px;padding:10px 12px;margin:8px 0}
+.hl-tips h4{margin:0 0 6px;font-size:.82rem;color:var(--brand)}
+.hl-tips ul{margin:0;padding-inline-start:18px;font-size:.78rem;line-height:1.65;color:var(--text)}
+.fx-box{background:linear-gradient(135deg,#065f46,#0f766e);color:#fff;border-radius:15px;padding:14px;margin:10px 0;text-align:center}
+.fx-box-lbl{font-size:.75rem;color:#d1fae5;font-weight:800}
+.fx-box-val{font-size:1.55rem;font-weight:900;color:#fef08a;margin:4px 0}
+.fx-box-rate{font-size:.73rem;color:#ecfdf5;opacity:.92}
+.fx-dir-row{display:flex;gap:6px;align-items:center;margin:8px 0}
+.fx-dir-row button{flex:1;min-height:38px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:.77rem;font-weight:800}
+.fx-dir-row button.active{background:#065f46;border-color:#065f46;color:#fff}
+html[data-theme="dark"] .fx-dir-row button.active{background:#10b981;border-color:#10b981;color:#04241a}
 @media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -1125,6 +1176,33 @@ html[data-theme="dark"] .dp-strats button.active{background:#10b981;border-color
     <span class="more-tool-txt"><b>مقارنة الشهور بالرسم البياني</b><span>قارن دخلك وصرفك وادخارك عبر الشهور</span></span>
    </span>
    <span class="more-tool-badge" id="moreTrendsBadge">الأرشيف ◂</span>
+  </button>
+  <button type="button" class="more-tool-btn" id="openChallengeBtn">
+   <span class="more-tool-main">
+    <span class="more-tool-ico" aria-hidden="true">
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+    </span>
+    <span class="more-tool-txt"><b>تحدّي التوفير التفاعلي (30 مربع)</b><span>اشطب مربعات صغيرة ووفّر 1,000 إلى 10,000 ر.س</span></span>
+   </span>
+   <span class="more-tool-badge" id="moreChallengeBadge">ابدأ ◂</span>
+  </button>
+  <button type="button" class="more-tool-btn" id="openHealthBtn">
+   <span class="more-tool-main">
+    <span class="more-tool-ico" aria-hidden="true">
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l1.5-3 2 6 1.5-3h6.28"/></svg>
+    </span>
+    <span class="more-tool-txt"><b>مقياس صحة محفظتك المالية</b><span>تقييمك من 100 مع 3 نصائح مخصّصة لأرقامك</span></span>
+   </span>
+   <span class="more-tool-badge" id="moreHealthBadge">100 / ? ◂</span>
+  </button>
+  <button type="button" class="more-tool-btn" id="openFxBtn">
+   <span class="more-tool-main">
+    <span class="more-tool-ico" aria-hidden="true">
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/></svg>
+    </span>
+    <span class="more-tool-txt"><b>محوّل العملات السريع (للسفر وأونلاين)</b><span>حوّل للريال فورًا وسجّله كمصروف بضغطة</span></span>
+   </span>
+   <span class="more-tool-badge">SAR ⇄ ◂</span>
   </button>
  </div>
 </div>
@@ -1773,6 +1851,72 @@ html[data-theme="dark"] .dp-strats button.active{background:#10b981;border-color
   <div class="zk-actions">
    <button type="button" id="dpCopyBtn">📋 نسخ الخطة</button>
    <button type="button" id="dpCloseBtn">إغلاق</button>
+  </div>
+ </div>
+</dialog>
+<dialog id="challengeDlg" aria-labelledby="challengeTitle">
+ <div class="dialog-box">
+  <h2 id="challengeTitle">🏆 تحدّي التوفير التفاعلي (30 مربع)</h2>
+  <p class="small">اختر مبلغ التحدي وكل ما تحوّش مبلغًا اضغط على مربعه ليتلوّن بالأخضر حتى تكمل الـ 30 مربعًا!</p>
+  <div class="ch-targets" id="chTargets" role="group" aria-label="هدف التحدي">
+   <button type="button" data-cht="1000" class="active">1,000 ر.س</button>
+   <button type="button" data-cht="3000">3,000 ر.س</button>
+   <button type="button" data-cht="5000">5,000 ر.س</button>
+   <button type="button" data-cht="10000">10,000 ر.س</button>
+  </div>
+  <div id="chHeroBox" class="ch-hero"></div>
+  <div id="chGrid" class="ch-grid" aria-label="شبكة مربعات تحدي التوفير"></div>
+  <div class="zk-actions">
+   <button type="button" class="zk-log-btn" id="chSyncGoalBtn">🎯 ترحيل المبلغ إلى «الأهداف»</button>
+   <button type="button" id="chResetBtn">🔄 تصفير</button>
+   <button type="button" id="chCloseBtn">إغلاق</button>
+  </div>
+ </div>
+</dialog>
+<dialog id="healthDlg" aria-labelledby="healthTitle">
+ <div class="dialog-box">
+  <h2 id="healthTitle">🩺 مقياس صحة محفظتك المالية</h2>
+  <p class="small">تقييم فوري لوضعك المالي داخل جهازك فقط مع نصائح عملية مخصّصة لأرقامك.</p>
+  <div id="healthContent" aria-live="polite"></div>
+  <div class="zk-actions">
+   <button type="button" class="zk-log-btn" id="healthShareBtn">📤 نسخ نتيجتي (بدون أرقام)</button>
+   <button type="button" id="healthCloseBtn">إغلاق</button>
+  </div>
+ </div>
+</dialog>
+<dialog id="fxDlg" aria-labelledby="fxTitle">
+ <div class="dialog-box">
+  <h2 id="fxTitle">✈️ محوّل العملات السريع</h2>
+  <p class="small">حوّل أسعار السفر والمشتريات العالمية إلى الريال السعودي فورًا (يعمل حتى بدون نت، وتقدر تعدّل السعر يدويًا).</p>
+  <div class="fx-dir-row" id="fxDirRow" role="group" aria-label="اتجاه التحويل">
+   <button type="button" data-fxd="toSar" class="active">العملة الأجنبية ← ريال (SAR)</button>
+   <button type="button" data-fxd="fromSar">ريال (SAR) ← العملة الأجنبية</button>
+  </div>
+  <div class="zk-grid2">
+   <div>
+    <label for="fx-cur">العملة</label>
+    <select id="fx-cur"></select>
+   </div>
+   <div>
+    <label for="fx-amt" id="fxAmtLbl">المبلغ</label>
+    <input id="fx-amt" type="number" min="0" step="0.01" inputmode="decimal" value="100" placeholder="100">
+   </div>
+  </div>
+  <div class="zk-grid2">
+   <div>
+    <label for="fx-rate">سعر الصرف (1 عملة = ؟ ر.س)</label>
+    <input id="fx-rate" type="number" min="0.00001" step="any" inputmode="decimal">
+   </div>
+   <div>
+    <label for="fx-title">وصف المصروف (اختياري)</label>
+    <input id="fx-title" maxlength="80" placeholder="مثال: أمازون، فندق، مطعم">
+   </div>
+  </div>
+  <div id="fxResultBox" class="fx-box" aria-live="polite"></div>
+  <div class="zk-actions">
+   <button type="button" class="zk-log-btn" id="fxLogBtn">🧾 تسجيله كمصروف بالريال</button>
+   <button type="button" id="fxRefreshBtn">🔄 تحديث الأسعار</button>
+   <button type="button" id="fxCloseBtn">إغلاق</button>
   </div>
  </div>
 </dialog>
@@ -2632,6 +2776,27 @@ function sanitizeSubsArr(arr){
 }
 try{subsList=sanitizeSubsArr(JSON.parse(localStorage.getItem(SUBS_KEY)))}catch(e){}
 const saveSubs=()=>{try{localStorage.setItem(SUBS_KEY,JSON.stringify(subsList))}catch(e){}};
+const CHALLENGE_KEY='mihsab-challenge-v1';
+const CHALLENGE_BASE_TILES=[10,15,20,20,20,25,25,25,30,30,30,30,30,35,35,35,35,35,35,40,40,40,40,40,45,45,45,45,50,50];
+const CHALLENGE_TARGETS=[1000,3000,5000,10000];
+function sanitizeChallengeObj(raw){
+ const target=raw&&CHALLENGE_TARGETS.includes(+raw.target)?+raw.target:1000;
+ const done=raw&&Array.isArray(raw.done)?[...new Set(raw.done.map(Number).filter(n=>Number.isInteger(n)&&n>=0&&n<30))]:[];
+ return {target,done};
+}
+let challengeState={target:1000,done:[]};
+try{challengeState=sanitizeChallengeObj(JSON.parse(localStorage.getItem(CHALLENGE_KEY)))}catch(e){}
+const saveChallenge=()=>{try{localStorage.setItem(CHALLENGE_KEY,JSON.stringify(challengeState))}catch(e){}};
+function getChallengeTiles(target=challengeState.target){
+ const mult=target/1000;
+ return CHALLENGE_BASE_TILES.map(v=>Math.round(v*mult));
+}
+function calcChallengeProgress(){
+ const tiles=getChallengeTiles(challengeState.target);
+ const saved=challengeState.done.reduce((s,idx)=>s+(tiles[idx]||0),0);
+ const pct=Math.min(100,Math.round((saved/challengeState.target)*100));
+ return {target:challengeState.target,saved,pct,doneCount:challengeState.done.length,tiles};
+}
 function calcSubsTotals(){
  let monthly=0,yearly=0,activeCnt=0;
  subsList.forEach(s=>{
@@ -3827,6 +3992,16 @@ function updateMoreCounts(){
   const hc=(historyList||[]).length;
   tb.textContent=hc?(hc+(hc===1?' شهر':(hc===2?' شهران':(hc<=10?' أشهر':' شهر')))+' ◂'):'رسم بياني ◂';
  }
+ const cb=document.getElementById('moreChallengeBadge');
+ if(cb){
+  const cp=calcChallengeProgress();
+  cb.textContent=cp.doneCount>0?(cp.pct+'% ('+cp.doneCount+'/30) ◂'):'ابدأ ◂';
+ }
+ const hb=document.getElementById('moreHealthBadge');
+ if(hb&&typeof calcFinancialHealth==='function'){
+  const hs=calcFinancialHealth();
+  hb.textContent=hs.hasData?(hs.score+' / 100 ◂'):'افحصها ◂';
+ }
 }
 function closeMore(){
  moreBackdrop.classList.remove('open');
@@ -3875,13 +4050,13 @@ document.querySelectorAll('.expand').forEach(b=>b.onclick=()=>{
 });
 document.getElementById('resetBtn').onclick=async()=>{
  if(await askConfirm('تصفير كل البيانات؟ سيُحذف كل ما سجلته في هذا الجهاز ولا يمكن التراجع.','تصفير البيانات')){
-  db=empty();save();notes=[];saveNotes();historyList=[];saveHistory();catLimits={};saveCatLimits();saudiPins={ids:[],customDay:null};saveSaudiPins();quickPresets=DEFAULT_QUICK.map(x=>({...x}));saveQuickPresets();ibanInfo={bank:'',name:'',iban:''};saveIbanInfo();userDisplayName='';saveUserName();syncUserNameInput();subsList=[];saveSubs();customCats=[];saveCustomCats();rebuildCatRegistry();await clearReceipts();
+  db=empty();save();notes=[];saveNotes();historyList=[];saveHistory();catLimits={};saveCatLimits();saudiPins={ids:[],customDay:null};saveSaudiPins();quickPresets=DEFAULT_QUICK.map(x=>({...x}));saveQuickPresets();ibanInfo={bank:'',name:'',iban:''};saveIbanInfo();userDisplayName='';saveUserName();syncUserNameInput();subsList=[];saveSubs();challengeState={target:1000,done:[]};saveChallenge();customCats=[];saveCustomCats();rebuildCatRegistry();await clearReceipts();
   try{localStorage.removeItem(BUDGET_KEY)}catch(e){}
   const bs=document.getElementById('budgetSalary');if(bs)bs.value='';
   renderNotes();renderAll();toast('تم تصفير كل البيانات ✅');
  }};
 function buildBackupPayload(){
- return {app:'mihsab',version:5,exportedAt:new Date().toISOString(),userName:userDisplayName,subs:subsList,data:db,notes:notes,history:historyList,catLimits:catLimits,saudiPins:saudiPins,quickPresets:quickPresets,customCats:customCats.map(({id,icon,name,color})=>({id,icon,name,color}))};
+ return {app:'mihsab',version:5,exportedAt:new Date().toISOString(),userName:userDisplayName,subs:subsList,challenge:challengeState,data:db,notes:notes,history:historyList,catLimits:catLimits,saudiPins:saudiPins,quickPresets:quickPresets,customCats:customCats.map(({id,icon,name,color})=>({id,icon,name,color}))};
 }
 function bytesToB64(u8){let s='';for(let i=0;i<u8.length;i++)s+=String.fromCharCode(u8[i]);return btoa(s)}
 function b64ToBytes(b64){const bin=atob(b64);const u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);return u8}
@@ -4264,6 +4439,7 @@ async function applyParsedBackup(parsed){
   if(importedQuick!==null){quickPresets=importedQuick;saveQuickPresets()}
   if(parsed&&typeof parsed.userName==='string'){userDisplayName=parsed.userName.trim().slice(0,40);saveUserName();syncUserNameInput()}
   if(parsed&&Array.isArray(parsed.subs)){subsList=sanitizeSubsArr(parsed.subs);saveSubs()}
+  if(parsed&&parsed.challenge&&typeof parsed.challenge==='object'){challengeState=sanitizeChallengeObj(parsed.challenge);saveChallenge()}
   renderAll();toast('تم استيراد النسخة الاحتياطية ✅');
  }
 }
@@ -5165,7 +5341,7 @@ document.addEventListener('keydown',e=>{
 lockNowBtn.onclick=()=>{try{sessionStorage.removeItem(PIN_SS)}catch(e){}showPinLock()};
 document.getElementById('pinForgotBtn').onclick=async()=>{
  if(await askConfirm('لأن مِحساب محلي 100% بدون خادم، لا يمكن استعادة الرمز السري عند نسيانه إلا بإزالة القفل وتصفير البيانات المحفوظة على هذا الجهاز. هل تريد المتابعة؟','نسيت الرمز السري؟')){
-  db=empty();save();notes=[];saveNotes();historyList=[];saveHistory();catLimits={};saveCatLimits();saudiPins={ids:[],customDay:null};saveSaudiPins();quickPresets=DEFAULT_QUICK.map(x=>({...x}));saveQuickPresets();ibanInfo={bank:'',name:'',iban:''};saveIbanInfo();userDisplayName='';saveUserName();syncUserNameInput();subsList=[];saveSubs();
+  db=empty();save();notes=[];saveNotes();historyList=[];saveHistory();catLimits={};saveCatLimits();saudiPins={ids:[],customDay:null};saveSaudiPins();quickPresets=DEFAULT_QUICK.map(x=>({...x}));saveQuickPresets();ibanInfo={bank:'',name:'',iban:''};saveIbanInfo();userDisplayName='';saveUserName();syncUserNameInput();subsList=[];saveSubs();challengeState={target:1000,done:[]};saveChallenge();
   setSavedPinHash('');hidePinLock();syncPinUi();renderNotes();renderAll();
   toast('تمت إزالة القفل وتصفير البيانات');
  }
@@ -6152,6 +6328,357 @@ document.getElementById('dpCopyBtn').onclick=async()=>{
 };
 document.getElementById('dpCloseBtn').onclick=()=>debtPlanDlg.close();
 debtPlanDlg.addEventListener('click',e=>{if(e.target===debtPlanDlg)debtPlanDlg.close()});
+/* 🏆 تحدّي التوفير التفاعلي (30 مربع) */
+const challengeDlg=document.getElementById('challengeDlg');
+const chHeroBox=document.getElementById('chHeroBox');
+const chGridEl=document.getElementById('chGrid');
+function renderChallengeModal(){
+ const cp=calcChallengeProgress();
+ const rem=Math.max(0,cp.target-cp.saved);
+ document.querySelectorAll('#chTargets button').forEach(b=>b.classList.toggle('active',+b.dataset.cht===cp.target));
+ chHeroBox.innerHTML=`
+  <div class="ch-hero-top"><span>وفّرت حتى الآن (${cp.doneCount} / 30 مربع)</span><span>${cp.pct}%</span></div>
+  <div class="ch-hero-amt">${fmt(cp.saved)} <span style="font-size:.82rem;font-weight:700;color:#d1fae5">من ${fmt(cp.target)}</span></div>
+  <div class="ch-bar"><span style="width:${cp.pct}%"></span></div>
+  <div class="small" style="color:#ecfdf5;margin-top:5px">${cp.doneCount===30?'🎉 مبروك! أتممت تحدّي التوفير بالكامل!':'المتبقي لإكمال التحدي: '+fmt(rem)}</div>`;
+ const doneSet=new Set(challengeState.done);
+ chGridEl.innerHTML=cp.tiles.map((val,idx)=>{
+  const isDone=doneSet.has(idx);
+  return `<button type="button" class="ch-tile${isDone?' done':''}" data-ch-idx="${idx}" aria-pressed="${isDone}">
+   <span>${isDone?'✓ ':''}${val}</span>
+   <small>ر.س</small>
+  </button>`;
+ }).join('');
+}
+window.openChallengeModal=()=>{
+ closeMore();
+ renderChallengeModal();
+ if(!challengeDlg.open)challengeDlg.showModal();
+};
+const openChallengeBtn=document.getElementById('openChallengeBtn');
+if(openChallengeBtn)openChallengeBtn.onclick=openChallengeModal;
+document.getElementById('chTargets').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-cht]');if(!b)return;
+ const next=+b.dataset.cht;
+ if(!CHALLENGE_TARGETS.includes(next))return;
+ challengeState.target=next;
+ saveChallenge();updateMoreCounts();renderChallengeModal();
+});
+chGridEl.addEventListener('click',e=>{
+ const tile=e.target.closest('button[data-ch-idx]');if(!tile)return;
+ const idx=+tile.dataset.chIdx;
+ if(!Number.isInteger(idx)||idx<0||idx>=30)return;
+ const pos=challengeState.done.indexOf(idx);
+ if(pos>=0)challengeState.done.splice(pos,1);
+ else challengeState.done.push(idx);
+ saveChallenge();updateMoreCounts();renderChallengeModal();
+ if(challengeState.done.length===30){
+  toast('🎉 مبروك! أتممت تحدّي التوفير ('+fmt(challengeState.target)+') بالكامل! 🏆');
+ }
+});
+document.getElementById('chSyncGoalBtn').onclick=()=>{
+ const cp=calcChallengeProgress();
+ if(cp.saved<=0){toast('اشطب مربعًا واحدًا على الأقل لترحيله إلى الأهداف');return}
+ const gTitle='تحدّي التوفير ('+cp.target.toLocaleString('en-US')+' ر.س)';
+ const existing=db.goals.find(g=>g.title===gTitle);
+ if(existing){
+  existing.amount=cp.target;
+  existing.saved=cp.saved;
+  existing.note='محدّث من تحدّي التوفير ('+cp.doneCount+'/30 مربع)';
+ }else{
+  db.goals.push({
+   id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+   title:gTitle,amount:cp.target,saved:cp.saved,
+   note:'تحدّي التوفير التفاعلي ('+cp.doneCount+'/30 مربع)'
+  });
+ }
+ save();renderAll();
+ toast('تم ترحيل '+fmt(cp.saved)+' إلى قسم «الأهداف» 🎯✅');
+};
+document.getElementById('chResetBtn').onclick=async()=>{
+ if(!challengeState.done.length){toast('التحدي فارغ بالفعل');return}
+ if(await askConfirm('تصفير مربعات التحدي والبدء من جديد؟','تصفير التحدي')){
+  challengeState.done=[];saveChallenge();updateMoreCounts();renderChallengeModal();
+  toast('تم تصفير التحدي 🔄');
+ }
+};
+document.getElementById('chCloseBtn').onclick=()=>challengeDlg.close();
+challengeDlg.addEventListener('click',e=>{if(e.target===challengeDlg)challengeDlg.close()});
+/* 🩺 مقياس صحة محفظتك المالية (0–100 + نصائح مخصّصة) */
+const healthDlg=document.getElementById('healthDlg');
+const healthContent=document.getElementById('healthContent');
+let lastHealthShareText='';
+function calcFinancialHealth(){
+ const inc=sum(db.transactions.filter(x=>x.type==='income'));
+ const exp=sum(db.transactions.filter(x=>x.type==='expense'));
+ const paidAll=SPEND_SECS.reduce((s,sec)=>s+sum((db[sec]||[]).filter(x=>x.paid&&!x.archived)),0);
+ const spent=Math.round((exp+paidAll)*100)/100;
+ const unpaidDebts=sum(db.debts.filter(x=>!x.paid))+sum(db.violations.filter(x=>!x.paid));
+ const goalsSaved=sum(db.goals,x=>+x.saved||0)+calcChallengeProgress().saved;
+ const hasData=inc>0||spent>0||unpaidDebts>0||goalsSaved>0||db.commitments.length>0;
+ // Pillar 1: Cashflow & Savings Rate (30 pts)
+ let p1=15,p1Note='سجّل دخلك لحساب معدل التوفير بدقة';
+ if(inc>0){
+  const rate=((inc-spent)/inc)*100;
+  if(rate>=25){p1=30;p1Note='ممتاز — وفّرت '+Math.round(rate)+'% من دخلك'}
+  else if(rate>=15){p1=25;p1Note='جيد جدًا — وفّرت '+Math.round(rate)+'% من دخلك'}
+  else if(rate>=5){p1=18;p1Note='متبقي '+Math.round(rate)+'% — حاول رفع التوفير لـ 20%'}
+  else if(rate>=0){p1=11;p1Note='الصرف قريب جدًا من الدخل ('+Math.round(100-rate)+'%)'}
+  else{p1=4;p1Note='الصرف تجاوز الدخل المسجّل'}
+ }
+ // Pillar 2: Budget & Category Discipline (20 pts)
+ const mTotals=getCatMonthTotals();
+ const overCats=Object.entries(catLimits).filter(([id,lim])=>lim>0&&(mTotals[id]||0)>lim);
+ let p2=16,p2Note='ضمن حدود الفئات';
+ if(overCats.length===0&&Object.keys(catLimits).length>0){p2=20;p2Note='ممتاز — لم تتجاوز أي حد فئة هذا الشهر'}
+ else if(overCats.length===1){p2=12;p2Note='تجاوزت الحد في فئة واحدة'}
+ else if(overCats.length>=2){p2=6;p2Note='تجاوزت الحد في '+overCats.length+' فئات'}
+ else if(inc>0&&spent>inc){p2=7;p2Note='تجاوز الصرف الإجمالي للدخل'}
+ // Pillar 3: Savings Goals & Buffer (20 pts)
+ let p3=6,p3Note='لم تبدأ هدف ادخار أو تحدّي توفير بعد';
+ if(goalsSaved>0&&inc>0&&goalsSaved>=inc*0.2){p3=20;p3Note='مدخراتك الحالية قوية ('+fmt(goalsSaved)+')'}
+ else if(goalsSaved>0){p3=15;p3Note='بداية رائعة — ادخرت '+fmt(goalsSaved)}
+ else if(db.goals.length>0){p3=11;p3Note='حددت أهدافك — ابدأ بأول إيداع'}
+ // Pillar 4: Debt & Violations Load (20 pts)
+ let p4=20,p4Note='لا توجد ديون أو مخالفات غير مسددة';
+ if(unpaidDebts>0){
+  if(inc>0){
+   const dRatio=unpaidDebts/inc;
+   if(dRatio<=0.3){p4=15;p4Note='ديون/مخالفات خفيفة ويمكن إنهاؤها سريعًا'}
+   else if(dRatio<=0.8){p4=10;p4Note='الديون تشكّل عبئًا متوسطًا — استخدم خطة السداد'}
+   else{p4=4;p4Note='الديون مرتفعة مقارنة بالدخل — أعطها الأولوية'}
+  }else{
+   p4=10;p4Note='عليك ديون/مخالفات بقيمة '+fmt(unpaidDebts);
+  }
+ }
+ // Pillar 5: Organization & Habits (10 pts)
+ let p5=4;
+ if(db.transactions.length>=3)p5+=2;
+ if(db.commitments.length>0||subsList.length>0)p5+=2;
+ if(getStoredTs(LAST_BACKUP_KEY)>0||historyList.length>0)p5+=2;
+ const p5Note=p5>=8?'متابعة منتظمة وممتازة لمصاريفك':'استمر بتسجيل حركاتك واحفظ نسخة احتياطية';
+ const score=Math.max(0,Math.min(100,p1+p2+p3+p4+p5));
+ let grade='يحتاج انتباه ⚠️',gradeCls='warn',color='#d97706';
+ if(score>=82){grade='ممتاز جدًا 🌟';gradeCls='great';color='#059669'}
+ else if(score>=65){grade='جيد ومتوازن 👍';gradeCls='good';color='#0284c7'}
+ else if(score<45){grade='ضغط مالي — انتبه 🚨';gradeCls='bad';color='#e11d48'}
+ // Build 3 dynamic personalized tips
+ const tips=[];
+ const topCatEntry=Object.entries(mTotals).sort((a,b)=>b[1]-a[1])[0];
+ if(inc===0)tips.push('سجّل راتبك أو دخلك الشهري في «الحركات» لتنفتح لك كل الحسبات والتقارير الدقيقة.');
+ if(overCats.length>0){
+  const cObj=CAT_MAP[overCats[0][0]]||CAT_MAP.other;
+  tips.push('فئة «'+cObj.icon+' '+cObj.name+'» تجاوزت حدّها الشهري — خفّف الصرف فيها لباقي الشهر.');
+ }else if(topCatEntry&&spent>0){
+  const cObj=CAT_MAP[topCatEntry[0]]||CAT_MAP.other;
+  const pct=Math.round((topCatEntry[1]/spent)*100);
+  if(pct>=35)tips.push('فئة «'+cObj.icon+' '+cObj.name+'» تستهلك '+pct+'% من صرفك — وضع حد شهري لها سيوفر عليك كثيرًا.');
+ }
+ const subSt=calcSubsTotals();
+ if(subSt.yearly>=600)tips.push('اشتراكاتك النشطة تكلّفك '+fmt(subSt.yearly)+' في السنة — راجعها من «متتبّع الاشتراكات» وأوقف غير الضروري.');
+ if(unpaidDebts>0)tips.push('استخدم «خطة سداد الديون الذكية» داخل قسم الديون لتحديد أسرع جدول لتصفير '+fmt(unpaidDebts)+'.');
+ if(goalsSaved<=0)tips.push('ابدأ «تحدّي التوفير التفاعلي» بمبلغ 1,000 ر.س لبناء عادة ادخار ممتعة وسهلة.');
+ if(!getStoredTs(LAST_BACKUP_KEY))tips.push('احفظ نسخة احتياطية JSON من الصفحة الرئيسية مرة شهريًا لضمان عدم ضياع بياناتك.');
+ const finalTips=tips.slice(0,3);
+ if(!finalTips.length)finalTips.push('وضعك المالي متوازن جدًا — حافظ على نفس الوتيرة ووجّه الفائض لهدف ادخار أكبر! 💪');
+ const shareText='🩺 نتيجة صحة محفظتي في تطبيق مِحساب: '+score+'/100 ('+grade+')\nجرّب تفحص ميزانيتك وتنظم راتبك مجانًا وبخصوصية تامة:\nhttps://kingshortstudio-ops.github.io/mihsab/';
+ return {
+  hasData,score,grade,gradeCls,color,
+  pillars:[
+   {name:'💰 السيولة ومعدل التوفير',pts:p1,max:30,note:p1Note},
+   {name:'🎯 الالتزام بالميزانية والحدود',pts:p2,max:20,note:p2Note},
+   {name:'🏆 الأهداف والادخار',pts:p3,max:20,note:p3Note},
+   {name:'💳 السيطرة على الديون والمخالفات',pts:p4,max:20,note:p4Note},
+   {name:'📋 الانتظام والتنظيم',pts:p5,max:10,note:p5Note}
+  ],
+  tips:finalTips,
+  shareText
+ };
+}
+function renderHealthModal(){
+ const h=calcFinancialHealth();
+ lastHealthShareText=h.shareText;
+ const circ=2*Math.PI*38;
+ const dash=(circ*(h.score/100)).toFixed(1);
+ healthContent.innerHTML=`
+  <div class="hl-top">
+   <div class="hl-gauge">
+    <svg viewBox="0 0 92 92" aria-hidden="true">
+     <circle cx="46" cy="46" r="38" fill="none" stroke="var(--border)" stroke-width="8"/>
+     <circle cx="46" cy="46" r="38" fill="none" stroke="${h.color}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${dash} ${circ.toFixed(1)}"/>
+    </svg>
+    <div class="hl-gauge-val"><b>${h.score}</b><span>من 100</span></div>
+   </div>
+   <div class="hl-grade">
+    <span class="hl-pill ${h.gradeCls}">${h.grade}</span>
+    <div class="small">${h.hasData?'التقييم مبني على دخلك ومصاريفك وديونك وأهدافك المسجّلة حاليًا.':'أضف دخلك ومصاريفك ليتحدث تقييمك بدقة مع أرقامك.'}</div>
+   </div>
+  </div>
+  <div class="hl-pillars">${h.pillars.map(p=>`
+   <div class="hl-p">
+    <div class="hl-p-head"><span>${p.name}</span><span>${p.pts} / ${p.max}</span></div>
+    <div class="hl-p-bar"><span style="width:${Math.round((p.pts/p.max)*100)}%;background:${h.color}"></span></div>
+    <div class="small" style="margin-top:3px">${esc(p.note)}</div>
+   </div>`).join('')}
+  </div>
+  <div class="hl-tips">
+   <h4>💡 نصائح مخصّصة لرفع درجتك:</h4>
+   <ul>${h.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+  </div>`;
+}
+window.openHealthModal=()=>{
+ closeMore();
+ renderHealthModal();
+ if(!healthDlg.open)healthDlg.showModal();
+};
+const openHealthBtn=document.getElementById('openHealthBtn');
+if(openHealthBtn)openHealthBtn.onclick=openHealthModal;
+document.getElementById('healthShareBtn').onclick=async()=>{
+ try{await navigator.clipboard.writeText(lastHealthShareText);toast('تم نسخ نتيجتك (بدون أرقامك الخاصة) 📤')}
+ catch(e){toast('تعذر النسخ التلقائي')}
+};
+document.getElementById('healthCloseBtn').onclick=()=>healthDlg.close();
+healthDlg.addEventListener('click',e=>{if(e.target===healthDlg)healthDlg.close()});
+/* ✈️ محوّل العملات السريع (بدون نت + تحديث اختياري + تسجيل كمصروف بالريال) */
+const FX_RATES_KEY='mihsab-fx-v1';
+const FX_DEFAULT_LIST=[
+ {code:'USD',flag:'🇺🇸',name:'دولار أمريكي',rate:3.75},
+ {code:'EUR',flag:'🇪🇺',name:'يورو أوروبي',rate:4.05},
+ {code:'AED',flag:'🇦🇪',name:'درهم إماراتي',rate:1.021},
+ {code:'KWD',flag:'🇰🇼',name:'دينار كويتي',rate:12.22},
+ {code:'BHD',flag:'🇧🇭',name:'دينار بحريني',rate:9.95},
+ {code:'QAR',flag:'🇶🇦',name:'ريال قطري',rate:1.03},
+ {code:'OMR',flag:'🇴🇲',name:'ريال عماني',rate:9.74},
+ {code:'GBP',flag:'🇬🇧',name:'جنيه إسترليني',rate:4.78},
+ {code:'TRY',flag:'🇹🇷',name:'ليرة تركية',rate:0.105},
+ {code:'EGP',flag:'🇪🇬',name:'جنيه مصري',rate:0.076},
+ {code:'JPY',flag:'🇯🇵',name:'ين ياباني',rate:0.025},
+ {code:'MYR',flag:'🇲🇾',name:'رينغيت ماليزي',rate:0.85},
+ {code:'IDR',flag:'🇮🇩',name:'روبية إندونيسية',rate:0.000235}
+];
+let fxRates=Object.fromEntries(FX_DEFAULT_LIST.map(c=>[c.code,c.rate]));
+let fxUpdatedAt='';
+try{
+ const savedFx=JSON.parse(localStorage.getItem(FX_RATES_KEY));
+ if(savedFx&&typeof savedFx==='object'){
+  if(savedFx.rates&&typeof savedFx.rates==='object'){
+   FX_DEFAULT_LIST.forEach(c=>{const v=+savedFx.rates[c.code];if(isFinite(v)&&v>0)fxRates[c.code]=v});
+  }
+  if(typeof savedFx.updatedAt==='string')fxUpdatedAt=savedFx.updatedAt;
+ }
+}catch(e){}
+const saveFxRates=()=>{try{localStorage.setItem(FX_RATES_KEY,JSON.stringify({rates:fxRates,updatedAt:fxUpdatedAt}))}catch(e){}};
+const fxDlg=document.getElementById('fxDlg');
+const fxCurEl=document.getElementById('fx-cur');
+const fxAmtEl=document.getElementById('fx-amt');
+const fxRateEl=document.getElementById('fx-rate');
+const fxTitleEl=document.getElementById('fx-title');
+const fxAmtLbl=document.getElementById('fxAmtLbl');
+const fxResultBox=document.getElementById('fxResultBox');
+let fxDir='toSar',lastFxSar=0;
+if(fxCurEl){
+ fxCurEl.innerHTML=FX_DEFAULT_LIST.map(c=>`<option value="${c.code}">${c.flag} ${c.code} — ${c.name}</option>`).join('');
+}
+function syncFxRateInput(){
+ const code=fxCurEl.value||'USD';
+ const r=fxRates[code]||1;
+ fxRateEl.value=String(Number(r.toPrecision(6)));
+}
+function renderFxCalc(){
+ const code=fxCurEl.value||'USD';
+ const curObj=FX_DEFAULT_LIST.find(c=>c.code===code)||FX_DEFAULT_LIST[0];
+ const amt=+fxAmtEl.value||0;
+ const rate=+fxRateEl.value||0;
+ fxAmtLbl.textContent=fxDir==='toSar'?('المبلغ بـ '+curObj.code):'المبلغ بالريال (SAR)';
+ if(!(amt>0)||!(rate>0)){
+  lastFxSar=0;
+  fxResultBox.innerHTML='<div class="fx-box-lbl">النتيجة</div><div class="fx-box-val">0 ر.س</div><div class="fx-box-rate">أدخل مبلغًا وسعر صرف صحيحًا</div>';
+  return;
+ }
+ if(fxDir==='toSar'){
+  const sar=Math.round(amt*rate*100)/100;
+  lastFxSar=sar;
+  fxResultBox.innerHTML=`
+   <div class="fx-box-lbl">${amt.toLocaleString('en-US',{maximumFractionDigits:2})} ${curObj.code} ${curObj.flag} يساوي تقريبًا</div>
+   <div class="fx-box-val">${fmt(sar)}</div>
+   <div class="fx-box-rate">1 ${curObj.code} = ${Number(rate.toPrecision(5))} ر.س${fxUpdatedAt?' • محدث '+fxUpdatedAt:' • سعر مرجعي قابل للتعديل'}</div>`;
+ }else{
+  const foreign=Math.round((amt/rate)*100)/100;
+  lastFxSar=Math.round(amt*100)/100;
+  fxResultBox.innerHTML=`
+   <div class="fx-box-lbl">${fmt(amt)} تساوي تقريبًا</div>
+   <div class="fx-box-val">${foreign.toLocaleString('en-US',{maximumFractionDigits:2})} ${curObj.code} ${curObj.flag}</div>
+   <div class="fx-box-rate">1 ${curObj.code} = ${Number(rate.toPrecision(5))} ر.س${fxUpdatedAt?' • محدث '+fxUpdatedAt:' • سعر مرجعي قابل للتعديل'}</div>`;
+ }
+}
+window.openFxModal=()=>{
+ closeMore();
+ syncFxRateInput();
+ renderFxCalc();
+ if(!fxDlg.open)fxDlg.showModal();
+};
+const openFxBtn=document.getElementById('openFxBtn');
+if(openFxBtn)openFxBtn.onclick=openFxModal;
+document.getElementById('fxDirRow').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-fxd]');if(!b)return;
+ fxDir=b.dataset.fxd;
+ document.querySelectorAll('#fxDirRow button').forEach(x=>x.classList.toggle('active',x===b));
+ renderFxCalc();
+});
+fxCurEl.addEventListener('change',()=>{syncFxRateInput();renderFxCalc()});
+fxAmtEl.addEventListener('input',renderFxCalc);
+fxRateEl.addEventListener('input',()=>{
+ const r=+fxRateEl.value;
+ if(isFinite(r)&&r>0){fxRates[fxCurEl.value||'USD']=r;saveFxRates()}
+ renderFxCalc();
+});
+document.getElementById('fxLogBtn').onclick=()=>{
+ if(!(lastFxSar>0)||lastFxSar>MAX_AMOUNT){toast('أدخل مبلغًا صحيحًا أولًا');return}
+ const code=fxCurEl.value||'USD';
+ const curObj=FX_DEFAULT_LIST.find(c=>c.code===code)||FX_DEFAULT_LIST[0];
+ const amt=+fxAmtEl.value||0;
+ const rate=+fxRateEl.value||0;
+ const title=(fxTitleEl.value.trim()||('مصروف ('+curObj.name+')')).slice(0,120);
+ const note=fxDir==='toSar'?(amt+' '+code+' × '+Number(rate.toPrecision(5))):('تحويل '+fmt(amt)+' إلى '+code);
+ db.transactions.push({
+  id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+  type:'expense',
+  title,
+  amount:lastFxSar,
+  cat:guessCategory(title,note,'transactions'),
+  date:dateIso(new Date()),
+  note:note.slice(0,300)
+ });
+ save();renderAll();fxDlg.close();
+ fxTitleEl.value='';
+ toast('تم تسجيل «'+title+'» ('+fmt(lastFxSar)+') في الحركات ✈️✅');
+};
+document.getElementById('fxRefreshBtn').onclick=async()=>{
+ const btn=document.getElementById('fxRefreshBtn');
+ btn.disabled=true;btn.textContent='جاري التحديث...';
+ try{
+  const ctrl=new AbortController();
+  const t=setTimeout(()=>ctrl.abort(),6000);
+  const res=await fetch('https://open.er-api.com/v6/latest/SAR',{signal:ctrl.signal});
+  clearTimeout(t);
+  if(!res.ok)throw new Error('HTTP '+res.status);
+  const data=await res.json();
+  if(!data||!data.rates)throw new Error('Bad data');
+  FX_DEFAULT_LIST.forEach(c=>{
+   const perSar=+data.rates[c.code];
+   if(isFinite(perSar)&&perSar>0)fxRates[c.code]=Number((1/perSar).toPrecision(6));
+  });
+  fxUpdatedAt=dateIso(new Date());
+  saveFxRates();syncFxRateInput();renderFxCalc();
+  toast('تم تحديث أسعار الصرف مباشرة 🌐✅');
+ }catch(e){
+  toast('تعذر التحديث التلقائي (تأكد من الاتصال أو عدّل السعر يدويًا)');
+ }finally{
+  btn.disabled=false;btn.textContent='🔄 تحديث الأسعار';
+ }
+};
+document.getElementById('fxCloseBtn').onclick=()=>fxDlg.close();
+fxDlg.addEventListener('click',e=>{if(e.target===fxDlg)fxDlg.close()});
 /* 🛡️ تذكير لطيف بالنسخ الاحتياطي الشهري (كل 30 يومًا) */
 const FIRST_SEEN_KEY='mihsab-first-seen-v1';
 const LAST_BACKUP_KEY='mihsab-last-backup-v1';
@@ -6418,14 +6945,14 @@ const WN_ICONS={
  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>'
 };
 const APP_UPDATE={
- version:'3.6',
- title:'مِحساب 3.6 وصل!',
- subtitle:'أقوى حزمة أدوات ذكية لمتابعة مصاريفك بسهولة:',
+ version:'3.7',
+ title:'مِحساب 3.7 وصل!',
+ subtitle:'حزمة أدوات مالية ذكية جديدة بالكامل (100% محليًا):',
  items:[
-  {icon:WN_ICONS.layout,title:'حاسبة الأقساط وتابي / تمارا',desc:'من قائمة «المزيد» احسب القسط الشهري وتأثيره على راتبك قبل الشراء، وأضفه للالتزامات بضغطة واحدة.'},
-  {icon:WN_ICONS.chart,title:'مقارنة اليوم بأمس + الشهر الماضي + التصفية',desc:'قارن صرف اليوم مع أمس، وشوف فرق الشهر الحالي عن الماضي، وفلتر حركاتك بالتاريخ والمبلغ والترتيب.'},
-  {icon:WN_ICONS.receipt,title:'صور الإيصالات محليًا + زر التراجع الفوري',desc:'أرفق صورة فاتورتك مضغوطة داخل جهازك فقط، واسترجع أي بند حذفته بالخطأ خلال 6 ثوانٍ بضغطة «تراجع».'},
-  {icon:WN_ICONS.share,title:'مشاركة رسائل البنك + تاريخ هجري وميلادي',desc:'شارك أي رسالة بنكية مباشرة لمِحساب، وتابع التاريخ الهجري والميلادي أعلى الصفحة مع التحديث الفوري.'}
+  {icon:WN_ICONS.layout,title:'متتبّع الاشتراكات + تحدّي التوفير التفاعلي',desc:'اعرف كم تدفع سنويًا على اشتراكاتك، واشطب مربعات تحدّي التوفير (1,000 إلى 10,000 ر.س) من قائمة «المزيد».'},
+  {icon:WN_ICONS.chart,title:'صحة محفظتك المالية (من 100) + مقارنة الشهور',desc:'احصل على تقييمك المالي مع نصائح مخصّصة لأرقامك، وقارن دخلك وصرفك عبر الشهور بالرسم البياني.'},
+  {icon:WN_ICONS.receipt,title:'خطة سداد الديون الذكية + محوّل العملات',desc:'اعرف تاريخ تصفير كل ديونك، وحوّل عملات السفر والمواقع العالمية للريال وسجّلها كمصروف بضغطة.'},
+  {icon:WN_ICONS.share,title:'بطاقة صورة للقطّة باسمك + نسخ احتياطي مشفّر',desc:'صمّم بطاقة قطّة أنيقة باسمك للقروب، واحفظ نسختك الاحتياطية بتشفير AES-256 بكلمة سر.'}
  ]
 };
 const SEEN_UPDATE_KEY='mihsab-seen-update';
