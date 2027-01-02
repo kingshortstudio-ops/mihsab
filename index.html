@@ -841,6 +841,18 @@ html[data-theme="dark"] .inst-presets button.active{background:#10b981;border-co
 html[data-theme="dark"] .inst-verdict.ok{background:#103828;color:#86efac}
 html[data-theme="dark"] .inst-verdict.warn{background:#423110;color:#fde68a}
 html[data-theme="dark"] .inst-verdict.bad{background:#471922;color:#fda4af}
+/* v57: Discipline Streak, Qatta Shareable Image Card, AES-256 Encrypted Backup & Storage Stats */
+.wallet-streak{margin-top:8px;padding:7px 11px;border-radius:11px;background:rgba(255,255,255,.13);border:1px solid rgba(254,240,138,.28);font-size:.77rem;font-weight:800;color:#ecfdf5;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wallet-streak.over{background:rgba(225,29,72,.26);border-color:rgba(253,164,175,.38);color:#ffe4e6}
+.wallet-streak .st-badge{background:rgba(251,191,36,.24);color:#fef08a;border-radius:999px;padding:2px 8px;font-size:.72rem;font-weight:900;white-space:nowrap}
+.wallet-streak.over .st-badge{background:rgba(253,164,175,.24);color:#ffe4e6}
+html.privacy-mask .wallet-streak{filter:blur(6px);user-select:none}
+.qatta-img-btn{width:100%;margin-top:8px;min-height:44px;border:1.5px solid #065f46;border-radius:11px;background:linear-gradient(135deg,#ecfdf5,#fef9c3);color:#065f46;font-size:.84rem;font-weight:900;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 12px}
+html[data-theme="dark"] .qatta-img-btn{background:linear-gradient(135deg,#10352b,#2e2812);border-color:#34d399;color:#a7f3d0}
+.storage-bar{margin:8px 0 4px;padding:8px 10px;border-radius:11px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.76rem;color:var(--muted);font-weight:700}
+.storage-bar b{color:var(--text)}
+.storage-clean-btn{border:1px solid var(--border);background:var(--surface);color:var(--danger);border-radius:8px;padding:4px 9px;min-height:30px;font-size:.73rem;font-weight:800}
+#encDlg{width:min(92vw,420px);border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.28)}
 @media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -925,13 +937,15 @@ html[data-theme="dark"] .inst-verdict.bad{background:#471922;color:#fda4af}
    </div>
   </article>
   <div class="card"><b>🔒 خصوصيتك</b><p class="small">هذه نسخة عامة فارغة. ما تدخله يُحفظ في متصفح جهازك فقط ولا يُرسل لأي خادم.</p><p class="backup-age" id="backupAgeTxt"></p>
+   <div id="storageStatsBox" class="storage-bar"></div>
    <div class="backup">
     <button id="exportBtn" type="button">⬇️ تصدير نسخة JSON</button>
-    <button id="importBtn" type="button">⬆️ استيراد نسخة JSON</button>
+    <button id="exportEncBtn" type="button">🔒 تصدير مشفّر (بكلمة سر)</button>
+    <button id="importBtn" type="button">⬆️ استيراد نسخة (عادي/مشفّر)</button>
     <button id="exportCsvBtn" type="button">📊 تصدير إكسل (XLSX)</button>
     <button id="reportOpenBtn" type="button">📄 التقرير الشهري / PDF</button>
     <button id="pinSettingsBtn" type="button">🔐 قفل برمز سري</button>
-    <button id="shareAppBtn" class="share-app-btn" style="margin-top:0" type="button">📤 مشاركة التطبيق</button>
+    <button id="shareAppBtn" class="share-app-btn" style="margin-top:0;grid-column:1 / -1" type="button">📤 مشاركة التطبيق</button>
    </div>
   </div>
   <button class="danger" id="resetBtn" type="button">🗑️ تصفير كل البيانات</button>
@@ -1411,9 +1425,29 @@ html[data-theme="dark"] .inst-verdict.bad{background:#471922;color:#fda4af}
    <label for="qt-names">أسماء الأشخاص (اختياري — افصلهم بفاصلة أو سطر جديد)</label>
    <textarea id="qt-names" rows="2" maxlength="400" placeholder="مثال: أحمد، خالد"></textarea>
    <div id="qattaPrev" class="qatta-prev"></div>
+   <button type="button" class="qatta-img-btn" id="qattaImgBtn">🖼️ إنشاء بطاقة صورة للقطّة (لإرسالها في القروب)</button>
    <div class="form-actions">
     <button type="button" class="cancel" id="qattaClose">إغلاق</button>
     <button type="submit" class="save">إضافة القطّة 🤝</button>
+   </div>
+  </form>
+ </div>
+</dialog>
+
+<dialog id="encDlg" aria-labelledby="encDlgTitle">
+ <div class="dialog-box">
+  <h2 id="encDlgTitle">🔒 تصدير نسخة مشفّرة (AES-256)</h2>
+  <p class="small" id="encDlgDesc">اختر كلمة مرور لحماية ملف النسخة الاحتياطية بتشفير قوي (AES-256-GCM) قبل حفظها في واتساب أو السحابة.</p>
+  <form id="encForm" novalidate style="padding:0">
+   <label for="enc-pass">كلمة المرور</label>
+   <input id="enc-pass" type="password" autocomplete="new-password" minlength="4" maxlength="100" required placeholder="4 أحرف أو أرقام على الأقل">
+   <div id="enc-pass2-wrap">
+    <label for="enc-pass2">تأكيد كلمة المرور</label>
+    <input id="enc-pass2" type="password" autocomplete="new-password" minlength="4" maxlength="100" placeholder="أعد كتابة كلمة المرور">
+   </div>
+   <div class="form-actions">
+    <button type="button" class="cancel" id="encCancel">إلغاء</button>
+    <button type="submit" class="save" id="encSubmitBtn">تشفير وتنزيل 🔒</button>
    </div>
   </form>
  </div>
@@ -1931,6 +1965,21 @@ async function clearReceipts(){
    tx.oncomplete=()=>res(true);tx.onerror=()=>rej(tx.error);
   });
  }catch(e){return false}
+}
+async function getReceiptsStats(){
+ try{
+  const d=await openRcptDb();
+  return await new Promise((res,rej)=>{
+   const tx=d.transaction(RCPT_STORE,'readonly');
+   const r=tx.objectStore(RCPT_STORE).getAll();
+   r.onsuccess=()=>{
+    const list=r.result||[];
+    const kb=list.reduce((s,x)=>s+(+x.sizeKb||Math.max(1,Math.round(((x.dataUrl||'').length*3/4)/1024))),0);
+    res({count:list.length,kb});
+   };
+   r.onerror=()=>rej(r.error);
+  });
+ }catch(e){return {count:0,kb:0}}
 }
 function compressReceiptFile(file,maxDim=960,quality=0.72){
  return new Promise((res,rej)=>{
@@ -2526,6 +2575,53 @@ function renderHome(){
     :`<div class="wallet-daily warn"><span>⚠️ المتبقي بعد الالتزامات نفد (باقي ${dTxt} على ${esc(lblTxt)})</span><b>0 ر.س / يوم</b></div>`;
   }
  }
+ let streakHtml='';
+ {
+  const nowD=new Date();
+  const todayStr=dateIso(nowD);
+  const byDay={};
+  let earliestStr='';
+  const noteDate=d=>{if(d&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=todayStr&&(!earliestStr||d<earliestStr))earliestStr=d};
+  db.transactions.forEach(x=>{
+   noteDate(x.date);
+   if(x.type==='expense'&&x.date&&(+x.amount||0)>0)byDay[x.date]=(byDay[x.date]||0)+(+x.amount);
+  });
+  SPEND_SECS.forEach(sec=>{(db[sec]||[]).forEach(x=>{
+   if(x.paid&&!x.archived&&x.paidDate&&(+x.amount||0)>0){
+    noteDate(x.paidDate);
+    byDay[x.paidDate]=(byDay[x.paidDate]||0)+(+x.amount);
+   }
+  })});
+  if(earliestStr){
+   const d0=new Date(earliestStr+'T00:00:00'),dNow=new Date(todayStr+'T00:00:00');
+   const spanDays=Math.min(30,Math.max(1,Math.round((dNow-d0)/86400000)+1));
+   const perDay=da&&!da.today&&inc>0&&afterCommit>0?da.perDay:0;
+   const todaySpend=Math.round((byDay[todayStr]||0)*100)/100;
+   let noSpend=0,inBud=0;
+   for(let off=0;off<spanDays;off++){
+    const k=dateIso(new Date(nowD.getFullYear(),nowD.getMonth(),nowD.getDate()-off));
+    if((byDay[k]||0)===0)noSpend++;else break;
+   }
+   if(perDay>0){
+    for(let off=0;off<spanDays;off++){
+     const k=dateIso(new Date(nowD.getFullYear(),nowD.getMonth(),nowD.getDate()-off));
+     if((byDay[k]||0)<=perDay)inBud++;else break;
+    }
+   }
+   const arDays=n=>n===2?'يومان':(n<=10?n+' أيام':n+' يومًا');
+   if(noSpend>=2){
+    streakHtml=`<div class="wallet-streak"><span>🔥 ${arDays(noSpend)} متتالية بدون صرف</span><span class="st-badge">كفو 💪</span></div>`;
+   }else if(todaySpend===0&&(inc>0||Object.keys(byDay).length>0)){
+    streakHtml=`<div class="wallet-streak"><span>✨ يوم بدون صرف حتى الآن — استمر!</span><span class="st-badge">🔥 1 يوم</span></div>`;
+   }else if(perDay>0&&inBud>=2){
+    streakHtml=`<div class="wallet-streak"><span>🔥 ${arDays(inBud)} متتالية ضمن الميزانية اليومية</span><span class="st-badge">انضباط 👍</span></div>`;
+   }else if(perDay>0&&todaySpend<=perDay){
+    streakHtml=`<div class="wallet-streak"><span>✅ صرف اليوم (${fmt(todaySpend)}) ضمن المسموح اليومي</span><span class="st-badge">ممتاز 👍</span></div>`;
+   }else if(perDay>0&&todaySpend>perDay){
+    streakHtml=`<div class="wallet-streak over"><span>⚠️ صرف اليوم تجاوز المسموح بـ ${fmt(todaySpend-perDay)}</span><span class="st-badge">انتبه</span></div>`;
+   }
+  }
+ }
  const wc=document.getElementById('walletCard');
  if(wc){
   wc.classList.toggle('deficit',cashLeft<0);
@@ -2540,6 +2636,7 @@ function renderHome(){
    <div class="wallet-main">${fmt(cashLeft)}</div>
    <div class="wallet-sub">${inc>0?`صُرف وسُدِّد ${fmt(spentTotal)} (${spentPct}%) من أصل ${fmt(inc)}`:'سجّل دخلك أو راتبك لتظهر لك الحسبة تلقائيًا'}</div>
    ${dailyHtml}
+   ${streakHtml}
    ${cmpHtml}
    ${inc>0?`<div class="wallet-bar" aria-hidden="true"><span style="width:${spentPct}%"></span></div>`:''}
    <div class="wallet-grid">
@@ -2561,6 +2658,7 @@ function renderHome(){
  renderSpendStats();
  renderBudgetRule(inc,exp,allCommitEss,goals,paidDebts);
  if(typeof renderBackupReminder==='function')renderBackupReminder();
+ if(typeof renderStorageStats==='function')renderStorageStats();
  if(typeof renderSimpleHome==='function')renderSimpleHome(inc,spentTotal,cashLeft,SAUDI,mine);
 }
 /* 🏷️ فئات المصاريف السعودية + فئات المستخدم المخصصة وإحصائيات «وين تروح فلوسك؟» */
@@ -3481,15 +3579,114 @@ document.getElementById('resetBtn').onclick=async()=>{
   const bs=document.getElementById('budgetSalary');if(bs)bs.value='';
   renderNotes();renderAll();toast('تم تصفير كل البيانات ✅');
  }};
-document.getElementById('exportBtn').onclick=()=>{
- const payload={app:'mihsab',version:5,exportedAt:new Date().toISOString(),data:db,notes:notes,history:historyList,catLimits:catLimits,saudiPins:saudiPins,quickPresets:quickPresets,customCats:customCats.map(({id,icon,name,color})=>({id,icon,name,color}))};
- const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+function buildBackupPayload(){
+ return {app:'mihsab',version:5,exportedAt:new Date().toISOString(),data:db,notes:notes,history:historyList,catLimits:catLimits,saudiPins:saudiPins,quickPresets:quickPresets,customCats:customCats.map(({id,icon,name,color})=>({id,icon,name,color}))};
+}
+function bytesToB64(u8){let s='';for(let i=0;i<u8.length;i++)s+=String.fromCharCode(u8[i]);return btoa(s)}
+function b64ToBytes(b64){const bin=atob(b64);const u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);return u8}
+async function deriveAesKey(pass,salt,iter=150000){
+ const enc=new TextEncoder();
+ const baseKey=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:iter,hash:'SHA-256'},baseKey,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function encryptBackupPayload(payload,pass){
+ const salt=crypto.getRandomValues(new Uint8Array(16));
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const key=await deriveAesKey(pass,salt,150000);
+ const pt=new TextEncoder().encode(JSON.stringify(payload));
+ const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,pt));
+ return {app:'mihsab',encrypted:true,alg:'AES-GCM',kdf:'PBKDF2-SHA256',iter:150000,exportedAt:new Date().toISOString(),salt:bytesToB64(salt),iv:bytesToB64(iv),ct:bytesToB64(ct)};
+}
+async function decryptBackupPayload(wrapper,pass){
+ const salt=b64ToBytes(wrapper.salt),iv=b64ToBytes(wrapper.iv),ct=b64ToBytes(wrapper.ct);
+ const iter=Math.min(500000,Math.max(10000,+wrapper.iter||150000));
+ const key=await deriveAesKey(pass,salt,iter);
+ const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,ct);
+ return JSON.parse(new TextDecoder().decode(pt));
+}
+function downloadJsonFile(obj,filename){
+ const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
- a.download='mihsab-backup-'+dateIso(new Date())+'.json';
+ a.download=filename;
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+document.getElementById('exportBtn').onclick=()=>{
+ downloadJsonFile(buildBackupPayload(),'mihsab-backup-'+dateIso(new Date())+'.json');
  if(typeof recordBackupNow==='function')recordBackupNow();
  toast('تم تصدير النسخة الاحتياطية ⬇️');
 };
+const encDlg=document.getElementById('encDlg');
+const encForm=document.getElementById('encForm');
+const encPass=document.getElementById('enc-pass');
+const encPass2=document.getElementById('enc-pass2');
+const encPass2Wrap=document.getElementById('enc-pass2-wrap');
+let encMode='export',pendingEncImport=null;
+function openEncDlg(mode,rawWrapper=null){
+ encMode=mode;pendingEncImport=rawWrapper;
+ encPass.value='';encPass2.value='';
+ const isExp=mode==='export';
+ document.getElementById('encDlgTitle').textContent=isExp?'🔒 تصدير نسخة مشفّرة (AES-256)':'🔓 فك تشفير النسخة الاحتياطية';
+ document.getElementById('encDlgDesc').textContent=isExp?'اختر كلمة مرور لحماية ملف النسخة الاحتياطية بتشفير قوي (AES-256-GCM) قبل حفظها في واتساب أو السحابة.':'هذا الملف محمي بكلمة مرور — أدخل كلمة المرور لفك تشفير النسخة واستعادتها.';
+ encPass2Wrap.style.display=isExp?'':'none';
+ document.getElementById('encSubmitBtn').textContent=isExp?'تشفير وتنزيل 🔒':'فك التشفير والاستيراد 🔓';
+ if(!encDlg.open)encDlg.showModal();
+ setTimeout(()=>encPass.focus(),50);
+}
+document.getElementById('exportEncBtn').onclick=()=>{
+ if(!(window.crypto&&crypto.subtle)){toast('متصفحك لا يدعم التشفير المحلي — استخدم التصدير العادي');return}
+ openEncDlg('export');
+};
+document.getElementById('encCancel').onclick=()=>{pendingEncImport=null;encDlg.close()};
+encDlg.addEventListener('click',e=>{if(e.target===encDlg){pendingEncImport=null;encDlg.close()}});
+encForm.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const p1=encPass.value;
+ if(!p1||p1.length<4){toast('أدخل كلمة مرور من 4 أحرف أو أرقام على الأقل');encPass.focus();return}
+ if(encMode==='export'){
+  if(p1!==encPass2.value){toast('كلمتا المرور غير متطابقتين');encPass2.focus();return}
+  try{
+   const wrapped=await encryptBackupPayload(buildBackupPayload(),p1);
+   downloadJsonFile(wrapped,'mihsab-encrypted-'+dateIso(new Date())+'.json');
+   if(typeof recordBackupNow==='function')recordBackupNow();
+   encDlg.close();
+   toast('🔒 تم تصدير النسخة المشفّرة (AES-256) بنجاح ✅');
+  }catch(err){toast('تعذر تشفير النسخة، جرّب مجددًا')}
+ }else if(pendingEncImport){
+  try{
+   const decrypted=await decryptBackupPayload(pendingEncImport,p1);
+   pendingEncImport=null;
+   encDlg.close();
+   await applyParsedBackup(decrypted);
+  }catch(err){
+   toast('❌ كلمة المرور غير صحيحة — تعذر فك تشفير النسخة');
+   encPass.select();
+  }
+ }
+});
+async function renderStorageStats(){
+ const box=document.getElementById('storageStatsBox');if(!box)return;
+ let lsBytes=0;
+ try{
+  for(let i=0;i<localStorage.length;i++){
+   const k=localStorage.key(i)||'';
+   if(k.startsWith('mihsab-'))lsBytes+=(k.length+(localStorage.getItem(k)||'').length)*2;
+  }
+ }catch(e){}
+ const dataKb=Math.max(1,Math.round(lsBytes/1024));
+ const rStats=await getReceiptsStats();
+ const rcptTxt=rStats.count?(`🧾 الإيصالات: <b>${rStats.count}</b> (~${rStats.kb} KB)`):'🧾 الإيصالات: <b>لا يوجد</b>';
+ const cleanBtn=rStats.count?'<button type="button" class="storage-clean-btn" id="cleanReceiptsBtn">🧹 حذف صور الإيصالات</button>':'';
+ box.innerHTML=`<span>📦 البيانات المحلية: <b>~${dataKb} KB</b> • ${rcptTxt}</span>${cleanBtn}`;
+ const cb=document.getElementById('cleanReceiptsBtn');
+ if(cb)cb.onclick=async()=>{
+  if(await askConfirm('حذف جميع صور الإيصالات المحفوظة محليًا ('+rStats.count+' صورة) مع الإبقاء على كل الحركات والمبالغ كما هي؟','تنظيف صور الإيصالات')){
+   await clearReceipts();
+   Object.keys(db).forEach(k=>(db[k]||[]).forEach(x=>{delete x.hasReceipt}));
+   save();renderAll();
+   toast('🧹 تم حذف صور الإيصالات وتوفير المساحة ✅');
+  }
+ };
+}
 function xmlEsc(v){
  return String(v??'').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 }
@@ -3740,12 +3937,9 @@ function sanitizeQuickPresets(raw,validCats=CAT_MAP){
   cat:validCats[x.cat]?x.cat:'other'
  }));
 }
-document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
-document.getElementById('importFile').addEventListener('change',async e=>{
- const file=e.target.files[0];e.target.value='';if(!file)return;
+async function applyParsedBackup(parsed){
  let imported,importedNotes,importedHistory,importedLimits,importedPins,importedQuick,importedCustomCats;
  try{
-  const parsed=JSON.parse(await file.text());
   importedCustomCats=sanitizeCustomCats(parsed);
   const validCats=importedCustomCats!==null
    ?Object.fromEntries([...BASE_EXPENSE_CATS,...importedCustomCats].map(c=>[c.id,c]))
@@ -3769,6 +3963,18 @@ document.getElementById('importFile').addEventListener('change',async e=>{
   if(importedQuick!==null){quickPresets=importedQuick;saveQuickPresets()}
   renderAll();toast('تم استيراد النسخة الاحتياطية ✅');
  }
+}
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').addEventListener('change',async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ let parsed;
+ try{parsed=JSON.parse(await file.text())}catch(err){toast('الملف غير صالح، لم تُستبدل بياناتك');return}
+ if(parsed&&parsed.encrypted===true&&parsed.ct&&parsed.salt&&parsed.iv){
+  if(!(window.crypto&&crypto.subtle)){toast('متصفحك لا يدعم فك التشفير المحلي');return}
+  openEncDlg('import',parsed);
+  return;
+ }
+ await applyParsedBackup(parsed);
 });
 const themeBtn=document.getElementById('themeBtn');
 const MOON_ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>';
@@ -4845,6 +5051,154 @@ document.getElementById('qattaForm').addEventListener('submit',e=>{
  save();renderAll();qattaDlg.close();
  toast('تمت إضافة '+res.othersCount+' مستحقات في القطّة 🤝');
 });
+function drawRRect(ctx,x,y,w,h,r){
+ ctx.beginPath();
+ ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+ ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+ ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+ ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
+}
+function buildQattaCardCanvas(title,qItems,qTotal,count,share,namesList,ib){
+ const W=1080;
+ const showItems=qItems.slice(0,10);
+ const extraItems=qItems.length-showItems.length;
+ const hasNames=namesList&&namesList.length>0;
+ const hasIban=Boolean(ib&&ib.iban);
+ const itemsH=showItems.length?(showItems.length*76+(extraItems>0?46:0)+28):0;
+ const namesH=hasNames?94:0;
+ const ibanH=hasIban?172:0;
+ const H=Math.max(880,580+itemsH+namesH+ibanH+110);
+ const cv=document.createElement('canvas');
+ cv.width=W;cv.height=H;
+ const ctx=cv.getContext('2d');
+ const fontFam='system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif';
+
+ // Deep emerald background gradient
+ const bg=ctx.createLinearGradient(0,0,W,H);
+ bg.addColorStop(0,'#065f46');bg.addColorStop(0.55,'#043d2e');bg.addColorStop(1,'#03241b');
+ ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+
+ // Subtle decorative golden & mint glow orbs
+ const g1=ctx.createRadialGradient(160,120,20,160,120,300);
+ g1.addColorStop(0,'rgba(251,191,36,0.22)');g1.addColorStop(1,'rgba(251,191,36,0)');
+ ctx.fillStyle=g1;ctx.fillRect(0,0,W,460);
+ const g2=ctx.createRadialGradient(W-140,H-180,20,W-140,H-180,320);
+ g2.addColorStop(0,'rgba(52,211,153,0.18)');g2.addColorStop(1,'rgba(52,211,153,0)');
+ ctx.fillStyle=g2;ctx.fillRect(0,H-500,W,500);
+
+ // Top brand header
+ ctx.direction='rtl';
+ ctx.textBaseline='middle';
+ ctx.fillStyle='rgba(255,255,255,0.14)';
+ drawRRect(ctx,64,54,W-128,74,37);ctx.fill();
+ ctx.fillStyle='#ffffff';ctx.font='900 34px '+fontFam;ctx.textAlign='right';
+ ctx.fillText('مِحساب  •  تفاصيل القطّة 🤝',W-96,91);
+ const now=new Date();
+ const dtStr=dateText(now)+(hijriShort(now)?' • '+hijriShort(now):'');
+ ctx.fillStyle='#d1fae5';ctx.font='700 22px '+fontFam;ctx.textAlign='left';
+ ctx.fillText(dtStr,96,91);
+
+ // Title + People pill
+ ctx.fillStyle='#ffffff';ctx.font='900 50px '+fontFam;ctx.textAlign='center';
+ ctx.fillText(title.slice(0,38),W/2,192);
+ ctx.fillStyle='rgba(251,191,36,0.22)';
+ drawRRect(ctx,W/2-150,236,300,52,26);ctx.fill();
+ ctx.strokeStyle='rgba(251,191,36,0.55)';ctx.lineWidth=2;ctx.stroke();
+ ctx.fillStyle='#fde68a';ctx.font='900 26px '+fontFam;
+ ctx.fillText('👥 عدد الأشخاص: '+count,W/2,263);
+
+ // Main White Elevated Card
+ const cardX=64,cardY=322,cardW=W-128,cardH=H-cardY-112;
+ ctx.fillStyle='#ffffff';
+ drawRRect(ctx,cardX,cardY,cardW,cardH,36);ctx.fill();
+
+ let y=cardY+42;
+ // Itemized rows
+ if(showItems.length){
+  showItems.forEach(it=>{
+   ctx.fillStyle='#f3f7f5';
+   drawRRect(ctx,cardX+34,y,cardW-68,62,18);ctx.fill();
+   ctx.fillStyle='#12312c';ctx.font='800 28px '+fontFam;ctx.textAlign='right';
+   ctx.fillText('• '+it.title.slice(0,34),cardX+cardW-60,y+32);
+   ctx.fillStyle='#065f46';ctx.font='900 28px '+fontFam;ctx.textAlign='left';
+   ctx.fillText(fmt(it.amount),cardX+60,y+32);
+   y+=76;
+  });
+  if(extraItems>0){
+   ctx.fillStyle='#47635c';ctx.font='700 23px '+fontFam;ctx.textAlign='center';
+   ctx.fillText('+ '+extraItems+' بنود أخرى',W/2,y+14);
+   y+=46;
+  }
+  y+=14;
+ }
+
+ // Hero Total & Per-Person Box
+ const totGrad=ctx.createLinearGradient(cardX+34,y,cardX+cardW-34,y+156);
+ totGrad.addColorStop(0,'#065f46');totGrad.addColorStop(1,'#043d2e');
+ ctx.fillStyle=totGrad;
+ drawRRect(ctx,cardX+34,y,cardW-68,156,26);ctx.fill();
+ ctx.fillStyle='#a7f3d0';ctx.font='800 24px '+fontFam;ctx.textAlign='right';
+ ctx.fillText('الإجمالي (÷ '+count+' أشخاص)',cardX+cardW-68,y+52);
+ ctx.fillStyle='#ffffff';ctx.font='900 42px '+fontFam;
+ ctx.fillText(fmt(qTotal),cardX+cardW-68,y+106);
+
+ ctx.fillStyle='#fde68a';ctx.font='800 24px '+fontFam;ctx.textAlign='left';
+ ctx.fillText('المطلوب من كل شخص',cardX+68,y+52);
+ ctx.fillStyle='#fef08a';ctx.font='900 54px '+fontFam;
+ ctx.fillText(fmt(share),cardX+68,y+108);
+ y+=186;
+
+ // Participants list
+ if(hasNames){
+  ctx.fillStyle='#ecfdf5';
+  drawRRect(ctx,cardX+34,y,cardW-68,66,18);ctx.fill();
+  ctx.fillStyle='#065f46';ctx.font='800 25px '+fontFam;ctx.textAlign='center';
+  const joined=namesList.slice(0,8).join('  •  ')+(namesList.length>8?' …':'');
+  ctx.fillText('الأشخاص: '+joined,W/2,y+34);
+  y+=90;
+ }
+
+ // Saved IBAN box
+ if(hasIban){
+  ctx.fillStyle='#f8fafc';
+  drawRRect(ctx,cardX+34,y,cardW-68,144,22);ctx.fill();
+  ctx.strokeStyle='#a7f3d0';ctx.lineWidth=3;ctx.setLineDash([10,8]);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#065f46';ctx.font='900 25px '+fontFam;ctx.textAlign='center';
+  const bankTitle='🏦 بيانات التحويل'+(ib.bank?' — '+ib.bank:'')+(ib.name?' ('+ib.name+')':'');
+  ctx.fillText(bankTitle.slice(0,50),W/2,y+44);
+  ctx.direction='ltr';
+  ctx.fillStyle='#0f172a';ctx.font='900 32px monospace';
+  ctx.fillText(ib.iban,W/2,y+102);
+  ctx.direction='rtl';
+ }
+
+ // Branded viral footer
+ ctx.fillStyle='#a7f3d0';ctx.font='800 24px '+fontFam;ctx.textAlign='center';
+ ctx.fillText('✨ صُمّمت عبر تطبيق مِحساب المجاني  •  kingshortstudio-ops.github.io/mihsab',W/2,H-54);
+ return cv;
+}
+document.getElementById('qattaImgBtn').onclick=async()=>{
+ const title=qtTitleEl.value.trim()||'قطّة الطلعة';
+ const qItems=parseQattaItems(qtItemsEl.value);
+ const qTotal=Math.round((+qtTotalEl.value||0)*100)/100;
+ const res=calcQattaShares(qTotal,qtCountEl.value,qtSelfEl.checked,qtNamesEl.value);
+ if(!res){toast('أدخل الإجمالي وعدد الأشخاص أولًا لتصميم البطاقة');return}
+ const names=res.shares.map(s=>s.person);
+ const cv=buildQattaCardCanvas(title,qItems,qTotal,res.count,res.share,names,ibanInfo);
+ const dataUrl=cv.toDataURL('image/png');
+ const fname='mihsab-qatta-'+dateIso(new Date())+'.png';
+ if(navigator.canShare){
+  try{
+   const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+   const file=new File([blob],fname,{type:'image/png'});
+   if(navigator.canShare({files:[file]})){
+    await navigator.share({title:'تفاصيل '+title,text:'تفاصيل '+title+' — المطلوب لكل شخص: '+fmt(res.share),files:[file]});
+    return;
+   }
+  }catch(e){if(e&&e.name==='AbortError')return}
+ }
+ showReceiptImage('بطاقة '+title,'المطلوب لكل شخص: '+fmt(res.share)+' • جاهزة للإرسال في القروب',dataUrl,fname);
+};
 /* 🏦 نافذة حفظ الآيبان محليًا للقطّة */
 const ibanDlg=document.getElementById('ibanDlg');
 const ibBankEl=document.getElementById('ib-bank');
