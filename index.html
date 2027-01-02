@@ -573,14 +573,28 @@ html[data-theme="dark"] .wel-hero h2{color:var(--text)}
 .debt-quick-row button{flex:1;min-height:36px;border:1px solid var(--border);border-radius:9px;background:var(--surface2);color:var(--brand);font-size:.76rem;font-weight:800;padding:4px 6px}
 .debt-quick-row button:hover{border-color:var(--brand)}
 .hijri-sm{color:var(--muted);font-size:.75rem;font-weight:600}
-/* v3.3: Today/Week Spend Pace Strip, Zakat Calculator & Comprehensive Dark Mode Polish */
-.tx-pace-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 4px}
-.tx-pace-pill{background:var(--surface);border:1px solid var(--border);border-inline-start:3px solid var(--brand);border-radius:13px;padding:8px 11px;min-width:0;box-shadow:var(--shadow)}
-.tx-pace-pill.week{border-inline-start-color:var(--gold)}
-.tx-pace-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:.72rem;font-weight:800;color:var(--muted)}
-.tx-pace-pill b{display:block;font-size:1rem;font-weight:900;margin-top:2px;color:var(--text);white-space:nowrap}
-.tx-pace-pill b.spent{color:var(--expense)}
+/* v3.3+: Today vs Yesterday Split Pace Card, 7-Day Bar, Zakat Calculator & Dark Mode Polish */
+.tx-pace-bar{display:flex;flex-direction:column;gap:6px;margin:8px 0 4px}
+.tx-pace-split{background:var(--surface);border:1px solid var(--border);border-inline-start:3px solid var(--brand);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.tx-pace-halves{display:grid;grid-template-columns:1fr 1fr}
+.tx-pace-half{padding:9px 11px;min-width:0}
+.tx-pace-half.yest{border-inline-start:1px dashed var(--border);background:rgba(6,95,70,.025)}
+html[data-theme="dark"] .tx-pace-half.yest{background:rgba(255,255,255,.02)}
+.tx-pace-top{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:.73rem;font-weight:800;color:var(--muted)}
+.tx-pace-half b{display:block;font-size:1.05rem;font-weight:900;margin-top:2px;color:var(--text);white-space:nowrap}
+.tx-pace-half b.spent{color:var(--expense)}
 .tx-pace-sub{display:block;font-size:.69rem;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx-pace-cmp{padding:6px 11px;border-top:1px dashed var(--border);font-size:.73rem;font-weight:800;color:var(--muted);background:var(--surface2);display:flex;align-items:center;justify-content:center;gap:5px;text-align:center}
+.tx-pace-cmp.better{color:#065f46;background:#ecfdf5}
+.tx-pace-cmp.higher{color:#9f1239;background:#fff1f2}
+html[data-theme="dark"] .tx-pace-cmp.better{color:#6ee7b7;background:#0e2f26}
+html[data-theme="dark"] .tx-pace-cmp.higher{color:#fda4af;background:#3a1720}
+.tx-pace-week{background:var(--surface);border:1px solid var(--border);border-inline-start:3px solid var(--gold);border-radius:12px;padding:7px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;box-shadow:var(--shadow)}
+.tx-pace-week .pw-l{font-size:.74rem;font-weight:800;color:var(--muted);display:inline-flex;align-items:center;gap:5px}
+.tx-pace-week .pw-r{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap}
+.tx-pace-week b{font-size:.9rem;font-weight:900;color:var(--text);white-space:nowrap}
+.tx-pace-week b.spent{color:var(--expense)}
+.tx-pace-week .tx-pace-sub{margin-top:0}
 .more-tool-btn{margin-top:10px;width:100%;border:1px solid #b7dfd2;background:linear-gradient(135deg,#f1fbf7,#ffffff);color:var(--text);border-radius:16px;padding:12px 13px;min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:11px;text-align:start;box-shadow:0 3px 10px rgba(6,95,70,.07);transition:border-color .15s,transform .1s,box-shadow .15s}
 .more-tool-btn:hover{border-color:var(--brand);box-shadow:0 5px 14px rgba(6,95,70,.12)}
 .more-tool-btn:active{transform:scale(.99)}
@@ -608,7 +622,9 @@ html[data-theme="dark"] .wel-hero h2{color:var(--text)}
 .zk-actions .zk-log-btn{grid-column:1 / -1;border:0;background:#065f46;color:#fff}
 .zk-actions .zk-log-btn:disabled{opacity:.45;cursor:not-allowed}
 .wa-submit-btn{background:#16a34a!important;color:#fff!important}
-html.privacy-mask .tx-pace-pill b,
+html.privacy-mask .tx-pace-half b,
+html.privacy-mask .tx-pace-week b,
+html.privacy-mask .tx-pace-cmp,
 html.privacy-mask .tx-pace-sub,
 html.privacy-mask .zk-big strong,
 html.privacy-mask .zk-res-row b{filter:blur(7px);user-select:none;transition:filter .15s}
@@ -2612,17 +2628,20 @@ function updateTxSearchResults(){
 function calcRecentSpend(){
  const now=new Date();
  const todayStr=dateIso(now);
+ const yestStr=dateIso(new Date(now.getFullYear(),now.getMonth(),now.getDate()-1));
  const weekStartStr=dateIso(new Date(now.getFullYear(),now.getMonth(),now.getDate()-6));
- let todaySum=0,todayCnt=0,weekSum=0,weekCnt=0;
+ let todaySum=0,todayCnt=0,yestSum=0,yestCnt=0,weekSum=0,weekCnt=0;
  const add=(d,amt)=>{
   if(!d||!(amt>0))return;
   if(d===todayStr){todaySum+=amt;todayCnt++}
+  if(d===yestStr){yestSum+=amt;yestCnt++}
   if(d>=weekStartStr&&d<=todayStr){weekSum+=amt;weekCnt++}
  };
  db.transactions.forEach(x=>{if(x.type==='expense')add(x.date,+x.amount||0)});
  SPEND_SECS.forEach(sec=>{(db[sec]||[]).forEach(x=>{if(x.paid&&!x.archived&&x.paidDate)add(x.paidDate,+x.amount||0)})});
  return {
   todaySum:Math.round(todaySum*100)/100,todayCnt,
+  yestSum:Math.round(yestSum*100)/100,yestCnt,
   weekSum:Math.round(weekSum*100)/100,weekCnt
  };
 }
@@ -2637,18 +2656,35 @@ function renderSection(key){
   const paidAll=SPEND_SECS.reduce((s,sec)=>s+sum((db[sec]||[]).filter(x=>x.paid&&!x.archived)),0);
   const totalSpent=exp+paidAll;
   const pace=calcRecentSpend();
-  const todaySub=pace.todayCnt?(pace.todayCnt===1?'عملية واحدة اليوم':(pace.todayCnt===2?'عمليتان اليوم':pace.todayCnt+' عمليات اليوم')):'يوم بدون صرف 👍';
+  const cntLbl=(n,emptyTxt)=>n?(n===1?'عملية واحدة':(n===2?'عمليتان':n+' عمليات')):emptyTxt;
+  const todaySub=cntLbl(pace.todayCnt,'بدون صرف 👍');
+  const yestSub=cntLbl(pace.yestCnt,'بدون صرف');
+  const diff=Math.round((pace.todaySum-pace.yestSum)*100)/100;
+  let cmpCls='',cmpTxt='';
+  if(pace.todaySum===0&&pace.yestSum===0){cmpCls='better';cmpTxt='✨ اليوم وأمس بدون صرف — توفير ممتاز 👍'}
+  else if(diff<0){cmpCls='better';cmpTxt='📉 أقل من أمس بـ '+fmt(Math.abs(diff))+' 👍'}
+  else if(diff>0){cmpCls='higher';cmpTxt=pace.yestSum===0?('📈 صرفت اليوم +'+fmt(diff)+' (أمس كان بدون صرف)'):('📈 أكثر من أمس بـ '+fmt(diff))}
+  else{cmpTxt='⚖️ نفس صرف أمس بالضبط'}
   const weekSub=pace.weekSum>0?('متوسط '+fmt(pace.weekSum/7)+' / يوم'):'لا مصاريف خلال 7 أيام';
-  const paceBar=`<div class="tx-pace-bar" aria-label="ملخص صرف اليوم والأسبوع">
-   <div class="tx-pace-pill">
-    <div class="tx-pace-top"><span>📅 صرفت اليوم</span></div>
-    <b class="${pace.todaySum>0?'spent':''}">${fmt(pace.todaySum)}</b>
-    <span class="tx-pace-sub">${todaySub}</span>
+  const paceBar=`<div class="tx-pace-bar" aria-label="مقارنة صرف اليوم وأمس والأسبوع">
+   <div class="tx-pace-split">
+    <div class="tx-pace-halves">
+     <div class="tx-pace-half">
+      <div class="tx-pace-top"><span>📅 صرفت اليوم</span></div>
+      <b class="${pace.todaySum>0?'spent':''}">${fmt(pace.todaySum)}</b>
+      <span class="tx-pace-sub">${todaySub}</span>
+     </div>
+     <div class="tx-pace-half yest">
+      <div class="tx-pace-top"><span>🕒 صرفت أمس</span></div>
+      <b class="${pace.yestSum>0?'spent':''}">${fmt(pace.yestSum)}</b>
+      <span class="tx-pace-sub">${yestSub}</span>
+     </div>
+    </div>
+    <div class="tx-pace-cmp ${cmpCls}">${cmpTxt}</div>
    </div>
-   <div class="tx-pace-pill week">
-    <div class="tx-pace-top"><span>📆 هذا الأسبوع (7 أيام)</span></div>
-    <b class="${pace.weekSum>0?'spent':''}">${fmt(pace.weekSum)}</b>
-    <span class="tx-pace-sub">${weekSub}</span>
+   <div class="tx-pace-week">
+    <span class="pw-l">📆 هذا الأسبوع (7 أيام)</span>
+    <span class="pw-r"><b class="${pace.weekSum>0?'spent':''}">${fmt(pace.weekSum)}</b><span class="tx-pace-sub">• ${weekSub}</span></span>
    </div>
   </div>`;
   const catChips=txFilter!=='income'?`<div class="cat-chips" role="group" aria-label="تصفية حسب الفئة">
