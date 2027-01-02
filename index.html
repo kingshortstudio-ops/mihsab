@@ -162,9 +162,12 @@ html[data-theme="dark"] .footer-wa-sm{background:#22c55e;color:#052e16}
 .note-item h3{margin:0;font-size:1rem;overflow-wrap:anywhere}
 .note-item p{margin:7px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .note-del{flex:none;border:1px solid var(--border);background:var(--surface);color:var(--danger);border-radius:10px;min-width:44px;min-height:44px;font-weight:800}
-.toast{position:fixed;bottom:148px;right:50%;transform:translateX(50%) translateY(20px);background:#12312c;color:#fff;border:1px solid #2b6a5c;border-radius:14px;padding:12px 18px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:92vw;text-align:center;box-shadow:0 8px 24px #0003}
+.toast{position:fixed;bottom:148px;right:50%;transform:translateX(50%) translateY(20px);background:#12312c;color:#fff;border:1px solid #2b6a5c;border-radius:14px;padding:11px 16px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:25;max-width:92vw;text-align:center;box-shadow:0 10px 28px #0004;display:inline-flex;align-items:center;justify-content:center;gap:10px}
 html[data-theme="dark"] .toast{background:#e7f2ee;color:#12312c;border-color:#d4af37}
 .toast.show{opacity:1;transform:translateX(50%) translateY(0)}
+.toast.show.has-act{pointer-events:auto}
+.toast-undo{border:0;border-radius:9px;background:#fbbf24;color:#1f1300;padding:5px 12px;font-size:.8rem;font-weight:900;cursor:pointer;white-space:nowrap;flex:none}
+.toast-undo:hover{filter:brightness(1.06)}
 .fab{position:fixed;bottom:calc(86px + env(safe-area-inset-bottom));inset-inline-end:max(14px,calc(50% - 366px));z-index:14;display:inline-flex;align-items:center;gap:7px;min-height:50px;padding:0 18px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:linear-gradient(135deg,#065f46,#047857);color:#fff;font-weight:900;font-size:.92rem;box-shadow:0 8px 22px rgba(6,78,59,.32);transition:transform .15s,box-shadow .15s}
 .fab:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(6,78,59,.38)}
 .fab:active{transform:scale(.97)}
@@ -783,6 +786,41 @@ html[data-theme="dark"] .tx-adv-chk input{accent-color:#34d399}
 .tx-adv-foot .tx-adv-done{background:#065f46;border-color:#065f46;color:#fff}
 html[data-theme="dark"] .tx-adv-foot .tx-adv-done{background:#10b981;border-color:#10b981;color:#04241a}
 .tx-meta-clr{border:1px solid var(--border);background:var(--surface);color:var(--danger);border-radius:999px;padding:2px 8px;min-height:26px;font-size:.71rem;font-weight:800}
+/* v55: Month-over-Month Comparison + Local Compressed Receipt Photos */
+.mom-box{margin:0 0 11px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--surface2)}
+.mom-halves{display:grid;grid-template-columns:1fr 1fr}
+.mom-half{padding:8px 10px;min-width:0}
+.mom-half.prev{border-inline-start:1px dashed var(--border)}
+.mom-half span{display:block;font-size:.71rem;font-weight:800;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mom-half b{display:block;font-size:.96rem;font-weight:900;color:var(--text);margin-top:2px;white-space:nowrap}
+.mom-foot{padding:6px 10px;border-top:1px dashed var(--border);font-size:.73rem;font-weight:800;color:var(--muted);text-align:center;display:flex;flex-direction:column;gap:2px}
+.mom-foot.better{color:#065f46;background:#ecfdf5}
+.mom-foot.higher{color:#9f1239;background:#fff1f2}
+html[data-theme="dark"] .mom-foot.better{color:#6ee7b7;background:#0e2f26}
+html[data-theme="dark"] .mom-foot.higher{color:#fda4af;background:#3a1720}
+.mom-top-prev{font-size:.69rem;font-weight:700;opacity:.88}
+html.privacy-mask .mom-half b,html.privacy-mask .mom-foot{filter:blur(7px);user-select:none}
+.rcpt-wrap{margin-top:11px}
+.rcpt-pick-btn{width:100%;min-height:44px;border:1.5px dashed var(--border);border-radius:12px;background:var(--surface2);color:var(--brand);font-size:.84rem;font-weight:800;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 12px}
+.rcpt-pick-btn:hover{border-color:var(--brand)}
+.rcpt-prev{display:none;align-items:center;gap:10px;margin-top:8px;padding:8px 10px;border:1px solid var(--border);border-radius:12px;background:var(--surface2)}
+.rcpt-prev.show{display:flex}
+.rcpt-thumb{width:48px;height:48px;border-radius:9px;object-fit:cover;border:1px solid var(--border);flex:none;cursor:pointer}
+.rcpt-meta{flex:1;min-width:0}
+.rcpt-meta b{display:block;font-size:.8rem;color:var(--text)}
+.rcpt-meta span{display:block;font-size:.7rem;color:var(--muted);margin-top:1px}
+.rcpt-del-btn{border:1px solid var(--border);background:var(--surface);color:var(--danger);border-radius:9px;padding:6px 10px;min-height:36px;font-size:.76rem;font-weight:800;flex:none}
+.actions button.rcpt-btn{border-color:#a7f3d0;background:#ecfdf5;color:#065f46}
+html[data-theme="dark"] .actions button.rcpt-btn{border-color:#1f5e4b;background:#103229;color:#6ee7b7}
+#receiptDlg{width:min(94vw,480px);max-height:90vh;border:1px solid var(--border);box-shadow:0 22px 54px rgba(0,0,0,.35);overflow:hidden}
+.rcpt-dlg-body{padding:16px;display:flex;flex-direction:column;gap:10px;max-height:88vh}
+.rcpt-dlg-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rcpt-dlg-head h3{margin:0;font-size:1rem}
+.rcpt-img-box{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:8px;display:flex;align-items:center;justify-content:center;max-height:58vh;overflow:auto}
+.rcpt-img-box img{max-width:100%;max-height:54vh;border-radius:10px;display:block;object-fit:contain}
+.rcpt-dlg-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rcpt-dlg-acts button{min-height:44px;border-radius:11px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-weight:800;font-size:.84rem}
+.rcpt-dlg-acts .rcpt-dl-btn{background:#065f46;border-color:#065f46;color:#fff}
 @media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -1009,8 +1047,31 @@ html[data-theme="dark"] .tx-adv-foot .tx-adv-done{background:#10b981;border-colo
 <div id="day-wrap"><label for="f-day">يوم الاستحقاق كل شهر</label><input id="f-day" type="number" min="1" max="31" step="1" placeholder="مثال: 25"></div>
 <div id="priority-wrap"><label for="f-priority">الأولوية</label><select id="f-priority"><option value="">بدون أولوية</option></select></div>
 <label for="f-note">ملاحظة (اختياري)</label><textarea id="f-note" rows="2" maxlength="300"></textarea>
+<div id="f-receipt-wrap" class="rcpt-wrap">
+ <input type="file" id="f-receipt-file" accept="image/*" hidden>
+ <button type="button" class="rcpt-pick-btn" id="f-receipt-btn">🧾 إرفاق صورة فاتورة / إيصال (تُحفظ بجهازك فقط)</button>
+ <div id="f-receipt-prev" class="rcpt-prev">
+  <img id="f-receipt-img" class="rcpt-thumb" alt="معاينة الإيصال">
+  <div class="rcpt-meta"><b>تم إرفاق الإيصال ✓</b><span id="f-receipt-size">محفوظ محليًا ومضغوط</span></div>
+  <button type="button" class="rcpt-del-btn" id="f-receipt-del">✕ إزالة</button>
+ </div>
+</div>
 <div class="form-actions"><button type="button" class="cancel" id="cancelBtn">إلغاء</button><button class="save" type="submit" value="save">حفظ</button></div>
 </form></dialog>
+
+<dialog id="receiptDlg" aria-labelledby="receiptDlgTitle">
+ <div class="rcpt-dlg-body">
+  <div class="rcpt-dlg-head">
+   <div><h3 id="receiptDlgTitle">🧾 صورة الإيصال</h3><div class="small" id="receiptDlgSub"></div></div>
+   <button type="button" class="more-close" id="receiptDlgX" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="rcpt-img-box" id="receiptImgBox"></div>
+  <div class="rcpt-dlg-acts">
+   <button type="button" class="rcpt-dl-btn" id="receiptDlBtn">⬇️ حفظ الصورة</button>
+   <button type="button" id="receiptCloseBtn">إغلاق</button>
+  </div>
+ </div>
+</dialog>
 
 <dialog id="depositDlg" aria-labelledby="depositTitle"><form id="depositForm" method="dialog" novalidate>
 <h3 id="depositTitle">إيداع في الهدف</h3>
@@ -1706,8 +1767,121 @@ function getSaudiDates(){
  return list.sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||a.date-b.date);
 }
 
-let toastTimer=null;
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+let toastTimer=null,toastExpireFn=null;
+function toast(msg,opts=null){
+ const t=document.getElementById('toast');if(!t)return;
+ clearTimeout(toastTimer);
+ if(toastExpireFn){const fn=toastExpireFn;toastExpireFn=null;try{fn()}catch(e){}}
+ t.innerHTML='';
+ const span=document.createElement('span');
+ span.textContent=msg;
+ t.appendChild(span);
+ if(opts&&typeof opts.onAction==='function'){
+  const btn=document.createElement('button');
+  btn.type='button';
+  btn.className='toast-undo';
+  btn.textContent=opts.actionLabel||'↩ تراجع';
+  btn.onclick=()=>{
+   clearTimeout(toastTimer);
+   toastExpireFn=null;
+   t.classList.remove('show','has-act');
+   opts.onAction();
+  };
+  t.appendChild(btn);
+  t.classList.add('has-act');
+  toastExpireFn=typeof opts.onExpire==='function'?opts.onExpire:null;
+ }else{
+  t.classList.remove('has-act');
+ }
+ t.classList.add('show');
+ const ms=opts&&opts.duration?opts.duration:(opts&&opts.onAction?6000:2600);
+ toastTimer=setTimeout(()=>{
+  t.classList.remove('show','has-act');
+  if(toastExpireFn){const fn=toastExpireFn;toastExpireFn=null;try{fn()}catch(e){}}
+ },ms);
+}
+/* 🧾 تخزين صور الإيصالات محليًا ومضغوطة داخل IndexedDB */
+const RCPT_DB='mihsab-receipts-v1',RCPT_STORE='receipts';
+let rcptDbProm=null;
+function openRcptDb(){
+ if(rcptDbProm)return rcptDbProm;
+ rcptDbProm=new Promise((res,rej)=>{
+  if(!('indexedDB' in window))return rej(new Error('no-idb'));
+  const req=indexedDB.open(RCPT_DB,1);
+  req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(RCPT_STORE))d.createObjectStore(RCPT_STORE,{keyPath:'id'})};
+  req.onsuccess=()=>res(req.result);
+  req.onerror=()=>rej(req.error||new Error('idb-err'));
+ }).catch(err=>{rcptDbProm=null;throw err});
+ return rcptDbProm;
+}
+async function putReceipt(id,dataUrl,sizeKb){
+ try{
+  const d=await openRcptDb();
+  return await new Promise((res,rej)=>{
+   const tx=d.transaction(RCPT_STORE,'readwrite');
+   tx.objectStore(RCPT_STORE).put({id:String(id),dataUrl,sizeKb:Math.max(1,Math.round(sizeKb||1)),updatedAt:Date.now()});
+   tx.oncomplete=()=>res(true);tx.onerror=()=>rej(tx.error);
+  });
+ }catch(e){return false}
+}
+async function getReceipt(id){
+ try{
+  const d=await openRcptDb();
+  return await new Promise((res,rej)=>{
+   const tx=d.transaction(RCPT_STORE,'readonly');
+   const r=tx.objectStore(RCPT_STORE).get(String(id));
+   r.onsuccess=()=>res(r.result||null);r.onerror=()=>rej(r.error);
+  });
+ }catch(e){return null}
+}
+async function deleteReceipt(id){
+ try{
+  const d=await openRcptDb();
+  return await new Promise((res,rej)=>{
+   const tx=d.transaction(RCPT_STORE,'readwrite');
+   tx.objectStore(RCPT_STORE).delete(String(id));
+   tx.oncomplete=()=>res(true);tx.onerror=()=>rej(tx.error);
+  });
+ }catch(e){return false}
+}
+async function clearReceipts(){
+ try{
+  const d=await openRcptDb();
+  return await new Promise((res,rej)=>{
+   const tx=d.transaction(RCPT_STORE,'readwrite');
+   tx.objectStore(RCPT_STORE).clear();
+   tx.oncomplete=()=>res(true);tx.onerror=()=>rej(tx.error);
+  });
+ }catch(e){return false}
+}
+function compressReceiptFile(file,maxDim=960,quality=0.72){
+ return new Promise((res,rej)=>{
+  const url=URL.createObjectURL(file);
+  const img=new Image();
+  img.onload=()=>{
+   try{
+    let w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;
+    if(!w||!h)throw new Error('empty-img');
+    if(Math.max(w,h)>maxDim){
+     const ratio=maxDim/Math.max(w,h);
+     w=Math.max(1,Math.round(w*ratio));h=Math.max(1,Math.round(h*ratio));
+    }
+    const cv=document.createElement('canvas');
+    cv.width=w;cv.height=h;
+    const ctx=cv.getContext('2d');
+    ctx.fillStyle='#ffffff';
+    ctx.fillRect(0,0,w,h);
+    ctx.drawImage(img,0,0,w,h);
+    const dataUrl=cv.toDataURL('image/jpeg',quality);
+    const sizeKb=Math.max(1,Math.round((dataUrl.length*3/4)/1024));
+    URL.revokeObjectURL(url);
+    res({dataUrl,sizeKb});
+   }catch(err){URL.revokeObjectURL(url);rej(err)}
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('img-load'))};
+  img.src=url;
+ });
+}
 let confirmResolve=null;
 function askConfirm(text,title='تأكيد'){
  document.getElementById('confirmTitle').textContent=title;
@@ -2435,11 +2609,58 @@ function checkCatLimitToast(catId){
  if(pct>=80){toast('⚠️ وصلت '+pct+'% من حد '+c.icon+' '+c.name+' الشهري');return true}
  return false;
 }
+function buildMonthCompareHtml(curCycleTotal){
+ if(spendPeriod!=='month')return '';
+ const now=new Date();
+ const curYm=dateIso(now).slice(0,7);
+ const prevDate=new Date(now.getFullYear(),now.getMonth()-1,1);
+ const prevYm=dateIso(prevDate).slice(0,7);
+ let prevLabel=prevYm;
+ try{prevLabel=new Intl.DateTimeFormat('ar-SA-u-ca-gregory',{month:'long',year:'numeric'}).format(prevDate)}catch(e){}
+ let prevSpent=0,prevTopCat=null,curSpent=Math.round((+curCycleTotal||0)*100)/100;
+ if(Array.isArray(historyList)&&historyList.length&&(+historyList[0].spent||0)>0){
+  const h=historyList[0];
+  prevLabel=h.label||prevLabel;
+  prevSpent=Math.round((+h.spent||0)*100)/100;
+  prevTopCat=h.topCat||null;
+ }else{
+  let curByDate=0;
+  const prevTotals={};
+  const scan=(d,amt,catId)=>{
+   if(!d||!(amt>0))return;
+   const ym=String(d).slice(0,7);
+   if(ym===curYm)curByDate+=amt;
+   else if(ym===prevYm){prevSpent+=amt;prevTotals[catId]=(prevTotals[catId]||0)+amt}
+  };
+  db.transactions.forEach(x=>{if(x.type==='expense')scan(x.date,+x.amount||0,getTxCat(x,'transactions').id)});
+  SPEND_SECS.forEach(sec=>{(db[sec]||[]).forEach(x=>{if(x.paid&&x.paidDate)scan(x.paidDate,+x.amount||0,getTxCat(x,sec).id)})});
+  prevSpent=Math.round(prevSpent*100)/100;
+  if(prevSpent<=0)return '';
+  curSpent=Math.round(curByDate*100)/100;
+  const topPair=Object.entries(prevTotals).sort((a,b)=>b[1]-a[1])[0];
+  if(topPair&&CAT_MAP[topPair[0]])prevTopCat={id:topPair[0],icon:CAT_MAP[topPair[0]].icon,name:CAT_MAP[topPair[0]].name,amt:Math.round(topPair[1]*100)/100};
+ }
+ if(prevSpent<=0)return '';
+ const diff=Math.round((curSpent-prevSpent)*100)/100;
+ const pct=Math.round((Math.abs(diff)/prevSpent)*100);
+ let cls='',msg='⚖️ صرفك هذا الشهر مساوٍ تمامًا للشهر الماضي';
+ if(diff<0){cls='better';msg=`📉 أقل من الشهر الماضي بـ ${pct}% (${fmt(Math.abs(diff))}) 👍`}
+ else if(diff>0){cls='higher';msg=`📈 أكثر من الشهر الماضي بـ ${pct}% (+${fmt(diff)})`}
+ const topHint=prevTopCat?`<span class="mom-top-prev">أكثر فئة الشهر الماضي: ${prevTopCat.icon} ${esc(prevTopCat.name)} (${fmt(prevTopCat.amt)})</span>`:'';
+ return `<div class="mom-box" aria-label="مقارنة صرف هذا الشهر مع الشهر الماضي">
+  <div class="mom-halves">
+   <div class="mom-half"><span>📅 هذا الشهر</span><b>${fmt(curSpent)}</b></div>
+   <div class="mom-half prev"><span>🗓️ ${esc(prevLabel)}</span><b>${fmt(prevSpent)}</b></div>
+  </div>
+  <div class="mom-foot ${cls}"><span>${msg}</span>${topHint}</div>
+ </div>`;
+}
 function renderSpendStats(){
  const el=document.getElementById('spendCard');if(!el)return;
  const entries=collectSpendEntries(spendPeriod);
  const total=entries.reduce((s,e)=>s+e.amt,0);
  const limCount=Object.values(catLimits).filter(v=>+v>0).length;
+ const momHtml=buildMonthCompareHtml(total);
  const header=`
   <div class="spend-head">
    <h3 id="spendHeading">📊 وين تروح فلوسك؟</h3>
@@ -2453,7 +2674,7 @@ function renderSpendStats(){
    </div>
   </div>`;
  if(!entries.length||total<=0){
-  el.innerHTML=header+`<div class="small" style="text-align:center;padding:12px 6px">لا توجد مصاريف أو بنود مسدّدة ${spendPeriod==='month'?'في الشهر الحالي':'بعد'}. لا يُحسب أي التزام أو مستلزم هنا إلا بعد الضغط على «✓ تم السداد / تم الأخذ» ووجود سعر له.</div>`;
+  el.innerHTML=header+momHtml+`<div class="small" style="text-align:center;padding:12px 6px">لا توجد مصاريف أو بنود مسدّدة ${spendPeriod==='month'?'في الشهر الحالي':'بعد'}. لا يُحسب أي التزام أو مستلزم هنا إلا بعد الضغط على «✓ تم السداد / تم الأخذ» ووجود سعر له.</div>`;
   return;
  }
  const totals={};
@@ -2475,6 +2696,7 @@ function renderSpendStats(){
  }
  el.innerHTML=header+`
   <div class="small" style="margin:-4px 0 8px">يحسب المصاريف اليومية وما تم تأكيد أخذه أو سداده (✓) فقط</div>
+  ${momHtml}
   ${alertHtml}
   <div class="spend-top">
    ${makeSpendDonut(rows)}
@@ -2590,7 +2812,8 @@ function renderTxCardHtml(x){
  const sign=x.type==='income'?'+ ':'− ',cls=x.type==='income'?'income':'expense';
  const catObj=x.type==='expense'?getTxCat(x,'transactions'):null;
  const catBadge=catObj?` <span class="cat-pill" style="border-color:${catObj.color}44">${catObj.icon} ${esc(catObj.name)}</span>`:'';
- return `<div class="item"><div class="item-main"><b>${x.type==='income'?'💵 ':'🧾 '}${esc(x.title)}</b>${catBadge}<br><span class="small">${x.date?dateText(new Date(x.date+'T00:00:00')):''}${x.note?' • '+esc(x.note):''}</span></div><div class="item-side"><div class="actions"><button type="button" onclick="openForm('transactions','${x.id}')">تعديل</button><button type="button" onclick="delItem('transactions','${x.id}')">حذف</button></div><div class="amount ${cls}">${sign}${fmt(x.amount)}</div></div></div>`;
+ const rcptBtn=x.hasReceipt?`<button type="button" class="rcpt-btn" onclick="openReceiptViewer('transactions','${x.id}')">🧾 إيصال</button>`:'';
+ return `<div class="item"><div class="item-main"><b>${x.type==='income'?'💵 ':'🧾 '}${esc(x.title)}</b>${catBadge}<br><span class="small">${x.date?dateText(new Date(x.date+'T00:00:00')):''}${x.note?' • '+esc(x.note):''}</span></div><div class="item-side"><div class="actions">${rcptBtn}<button type="button" onclick="openForm('transactions','${x.id}')">تعديل</button><button type="button" onclick="delItem('transactions','${x.id}')">حذف</button></div><div class="amount ${cls}">${sign}${fmt(x.amount)}</div></div></div>`;
 }
 function syncTxAdvBtnBadge(){
  const b=document.getElementById('txAdvBtn');if(!b)return;
@@ -2780,16 +3003,89 @@ function renderSection(key){
   const paidTag=x.paid?`<span class="badge paid-badge">${x.archived?'مسدّد (شهر سابق) ✓':doneBadge}</span>`:'';
   const waRem=key==='receivables'&&!x.paid?`<button type="button" class="wa-rem-btn" onclick="sendQattaReminder('${x.id}')">💬 تذكير</button>`:'';
   const debtPayBtn=key==='debts'&&!x.paid?`<button type="button" onclick="openDebtPay('${x.id}')">💳 دفعة</button>`:'';
+  const rcptBtn=x.hasReceipt?`<button type="button" class="rcpt-btn" onclick="openReceiptViewer('${key}','${x.id}')">🧾 إيصال</button>`:'';
   const debtProg=key==='debts'&&x.origAmount&&x.paidTotal>0
    ?(x.paid?`<br><span class="small">سُدِّد بالكامل من أصل ${fmt(x.origAmount)} ✓</span>`
     :`<br><span class="small">سُدِّد ${fmt(x.paidTotal)} من ${fmt(x.origAmount)} (${Math.min(99,Math.round((x.paidTotal/x.origAmount)*100))}%)</span><progress max="${x.origAmount}" value="${Math.min(x.paidTotal,x.origAmount)}"></progress>`)
    :'';
-  return `<div class="item${x.paid?' paid':''}"><div class="item-main"><b>${esc(x.title)}</b>${catBadge}${recBadge} ${x.priority?`<span class="badge">الأولوية ${x.priority}</span>`:''} ${paidTag}<br><span class="small">${x.date?dateText(new Date(x.date+'T00:00:00')):''}${x.day?'يوم '+x.day+' من كل شهر':''}${x.note?' • '+esc(x.note):''}</span>${key==='goals'?`<br><span class="small">ادخرت ${fmt(x.saved||0)} من ${fmt(x.amount)}</span><progress max="${x.amount||1}" value="${Math.min(x.saved||0,x.amount||0)}"></progress>`:''}${debtProg}</div><div class="item-side"><div class="actions">${waRem}${debtPayBtn}${cfg.paid?`<button type="button" onclick="togglePaid('${key}','${x.id}')">${x.paid?'↩ تراجع':doneBtn}</button>`:''}${key==='goals'?`<button type="button" onclick="openDeposit('${x.id}')">+ إيداع</button>`:''}<button type="button" onclick="openForm('${key}','${x.id}')">تعديل</button><button type="button" onclick="delItem('${key}','${x.id}')">حذف</button></div><div class="amount">${fmt(x.amount)}</div></div></div>`;
+  return `<div class="item${x.paid?' paid':''}"><div class="item-main"><b>${esc(x.title)}</b>${catBadge}${recBadge} ${x.priority?`<span class="badge">الأولوية ${x.priority}</span>`:''} ${paidTag}<br><span class="small">${x.date?dateText(new Date(x.date+'T00:00:00')):''}${x.day?'يوم '+x.day+' من كل شهر':''}${x.note?' • '+esc(x.note):''}</span>${key==='goals'?`<br><span class="small">ادخرت ${fmt(x.saved||0)} من ${fmt(x.amount)}</span><progress max="${x.amount||1}" value="${Math.min(x.saved||0,x.amount||0)}"></progress>`:''}${debtProg}</div><div class="item-side"><div class="actions">${waRem}${debtPayBtn}${rcptBtn}${cfg.paid?`<button type="button" onclick="togglePaid('${key}','${x.id}')">${x.paid?'↩ تراجع':doneBtn}</button>`:''}${key==='goals'?`<button type="button" onclick="openDeposit('${x.id}')">+ إيداع</button>`:''}<button type="button" onclick="openForm('${key}','${x.id}')">تعديل</button><button type="button" onclick="delItem('${key}','${x.id}')">حذف</button></div><div class="amount">${fmt(x.amount)}</div></div></div>`;
  }).join(''):'<div class="empty">لا شيء هنا بعد. اضغط زر الإضافة للبدء.</div>');
 }
 function renderAll(){renderHome();Object.keys(SECTIONS).forEach(renderSection)}
 let currentKey=null;
 let catTouched=false;
+let formReceipt={changed:false,removed:false,dataUrl:null,sizeKb:0,token:0};
+const fRcptFile=document.getElementById('f-receipt-file');
+const fRcptBtn=document.getElementById('f-receipt-btn');
+const fRcptPrev=document.getElementById('f-receipt-prev');
+const fRcptImg=document.getElementById('f-receipt-img');
+const fRcptSize=document.getElementById('f-receipt-size');
+function syncFormReceiptUi(){
+ const has=Boolean(formReceipt.dataUrl);
+ fRcptPrev.classList.toggle('show',has);
+ fRcptBtn.textContent=has?'🔄 تغيير صورة الإيصال / الفاتورة':'🧾 إرفاق صورة فاتورة / إيصال (تُحفظ بجهازك فقط)';
+ if(has){
+  fRcptImg.src=formReceipt.dataUrl;
+  fRcptSize.textContent='محفوظ محليًا ومضغوط (~'+formReceipt.sizeKb+' KB)';
+ }else{
+  fRcptImg.removeAttribute('src');
+ }
+}
+fRcptBtn.onclick=()=>fRcptFile.click();
+document.getElementById('f-receipt-del').onclick=()=>{
+ formReceipt={changed:true,removed:true,dataUrl:null,sizeKb:0,token:formReceipt.token+1};
+ fRcptFile.value='';
+ syncFormReceiptUi();
+};
+fRcptFile.addEventListener('change',async()=>{
+ const file=fRcptFile.files&&fRcptFile.files[0];
+ fRcptFile.value='';
+ if(!file)return;
+ if(!file.type||!file.type.startsWith('image/')){toast('اختر ملف صورة صالحًا (JPG / PNG / WebP)');return}
+ fRcptBtn.textContent='⏳ جاري ضغط الصورة محليًا...';
+ try{
+  const out=await compressReceiptFile(file);
+  formReceipt={changed:true,removed:false,dataUrl:out.dataUrl,sizeKb:out.sizeKb,token:formReceipt.token+1};
+  syncFormReceiptUi();
+  toast('🧾 تم ضغط الصورة (~'+out.sizeKb+' KB) — اضغط حفظ لتثبيتها');
+ }catch(e){
+  syncFormReceiptUi();
+  toast('تعذر قراءة الصورة، جرّب صورة أخرى');
+ }
+});
+const receiptDlg=document.getElementById('receiptDlg');
+let activeReceiptUrl=null,activeReceiptName='mihsab-receipt.jpg';
+function showReceiptImage(title,sub,dataUrl,filename){
+ activeReceiptUrl=dataUrl;
+ activeReceiptName=filename||'mihsab-receipt.jpg';
+ document.getElementById('receiptDlgTitle').textContent='🧾 '+title;
+ document.getElementById('receiptDlgSub').textContent=sub||'';
+ const box=document.getElementById('receiptImgBox');
+ const dlBtn=document.getElementById('receiptDlBtn');
+ if(dataUrl){
+  box.innerHTML=`<img src="${dataUrl}" alt="صورة الإيصال">`;
+  dlBtn.style.display='';
+ }else{
+  box.innerHTML='<div class="small" style="padding:18px;text-align:center">الصورة محفوظة في الجهاز الأصلي فقط للحفاظ على خفة النسخة الاحتياطية، أو لم يتم العثور عليها.</div>';
+  dlBtn.style.display='none';
+ }
+ if(!receiptDlg.open)receiptDlg.showModal();
+}
+fRcptImg.onclick=()=>{if(formReceipt.dataUrl)showReceiptImage(document.getElementById('f-title').value.trim()||'معاينة الإيصال','معاينة قبل الحفظ',formReceipt.dataUrl,'mihsab-receipt.jpg')};
+window.openReceiptViewer=async(key,id)=>{
+ const x=(db[key]||[]).find(i=>i.id===id);if(!x)return;
+ const rec=await getReceipt(id);
+ const sub=(fmt(x.amount))+(x.date?' • '+dateText(new Date(x.date+'T00:00:00')):'')+(rec&&rec.sizeKb?' • ~'+rec.sizeKb+' KB':'');
+ showReceiptImage(x.title||'إيصال',sub,rec?rec.dataUrl:null,'mihsab-receipt-'+(x.date||dateIso(new Date()))+'.jpg');
+};
+document.getElementById('receiptDlBtn').onclick=()=>{
+ if(!activeReceiptUrl)return;
+ const a=document.createElement('a');a.href=activeReceiptUrl;a.download=activeReceiptName;
+ document.body.appendChild(a);a.click();a.remove();
+};
+document.getElementById('receiptCloseBtn').onclick=()=>receiptDlg.close();
+document.getElementById('receiptDlgX').onclick=()=>receiptDlg.close();
+receiptDlg.addEventListener('click',e=>{if(e.target===receiptDlg)receiptDlg.close()});
 function isCatVisible(){
  const cfg=SECTIONS[currentKey];
  return Boolean(cfg&&cfg.cat&&(currentKey!=='transactions'||document.getElementById('f-type').value==='expense'));
@@ -2843,6 +3139,18 @@ window.openForm=(key,id,defaultType,defaultTitle='')=>{
  document.getElementById('day-wrap').style.display=cfg.day?'':'none';
  document.getElementById('saved-wrap').style.display=cfg.saved?'':'none';
  document.getElementById('priority-wrap').style.display=cfg.priority?'':'none';
+ document.getElementById('f-receipt-wrap').style.display=key==='goals'?'none':'';
+ const tok=formReceipt.token+1;
+ formReceipt={changed:false,removed:false,dataUrl:null,sizeKb:0,token:tok};
+ syncFormReceiptUi();
+ if(id&&x.hasReceipt&&key!=='goals'){
+  getReceipt(id).then(rec=>{
+   if(rec&&formReceipt.token===tok&&!formReceipt.changed){
+    formReceipt={changed:false,removed:false,dataUrl:rec.dataUrl,sizeKb:rec.sizeKb||1,token:tok};
+    syncFormReceiptUi();
+   }
+  });
+ }
  const sel=document.getElementById('f-priority');
  sel.innerHTML='<option value="">بدون أولوية</option>'+Array.from({length:db[key].length+1},(_,i)=>`<option value="${i+1}">الأولوية ${i+1}</option>`).join('');
  sel.value=x.priority||'';
@@ -2850,8 +3158,27 @@ window.openForm=(key,id,defaultType,defaultTitle='')=>{
  setTimeout(()=>document.getElementById('f-title').focus(),50);
 };
 window.delItem=async(key,id)=>{
- if(await askConfirm('حذف هذا البند نهائيًا؟','حذف بند')){
-  db[key]=db[key].filter(x=>x.id!==id);save();renderAll();toast('تم حذف البند');
+ const idx=(db[key]||[]).findIndex(x=>x.id===id);
+ if(idx<0)return;
+ const snap=JSON.parse(JSON.stringify(db[key][idx]));
+ if(await askConfirm('حذف «'+snap.title+'»؟ (يمكنك التراجع فورًا بعد الحذف)','حذف بند')){
+  db[key].splice(idx,1);
+  save();renderAll();
+  const shortTitle=snap.title.length>22?(snap.title.slice(0,22)+'…'):snap.title;
+  toast('🗑️ تم حذف «'+shortTitle+'»',{
+   actionLabel:'↩ تراجع',
+   duration:6000,
+   onAction:()=>{
+    if(!(db[key]||[]).some(x=>x.id===snap.id)){
+     db[key].splice(Math.min(idx,db[key].length),0,snap);
+     save();renderAll();
+     toast('↩ تم استرجاع «'+shortTitle+'» ✅');
+    }
+   },
+   onExpire:()=>{
+    if(snap.hasReceipt&&!(db[key]||[]).some(x=>x.id===snap.id))deleteReceipt(snap.id);
+   }
+  });
  }
 };
 window.togglePaid=(key,id)=>{
@@ -2951,7 +3278,7 @@ document.getElementById('debtPayForm').addEventListener('submit',e=>{
  toast(res.completed?'تم سداد الدين بالكامل 🎉':'تم تسجيل دفعة '+fmt(res.paid)+' — المتبقي '+fmt(res.remaining)+' 💳');
 });
 document.getElementById('cancelBtn').onclick=()=>document.getElementById('dlg').close();
-document.getElementById('form').addEventListener('submit',e=>{
+document.getElementById('form').addEventListener('submit',async e=>{
  e.preventDefault();const key=currentKey,cfg=SECTIONS[key],id=document.getElementById('f-id').value;
  const title=document.getElementById('f-title').value.trim();
  const amount=+document.getElementById('f-amount').value;
@@ -2986,10 +3313,20 @@ document.getElementById('form').addEventListener('submit',e=>{
  if(cfg.priority){const p=+document.getElementById('f-priority').value||null;
   if(p){db[key].filter(x=>x.id!==id&&x.priority>=p).forEach(x=>x.priority++)}
   item.priority=p;}
+ if(key!=='goals'){
+  if(formReceipt.changed&&formReceipt.dataUrl){
+   const ok=await putReceipt(item.id,formReceipt.dataUrl,formReceipt.sizeKb);
+   if(ok)item.hasReceipt=true;
+   else toast('تعذر حفظ صورة الإيصال في المتصفح (تم حفظ البيانات فقط)');
+  }else if(formReceipt.changed&&formReceipt.removed){
+   await deleteReceipt(item.id);
+  }
+ }
  if(id){
   const i=db[key].findIndex(x=>x.id===id);
   const merged={...db[key][i],...item};
   if(key==='transactions'&&item.type==='income')delete merged.cat;
+  if(formReceipt.changed&&formReceipt.removed)delete merged.hasReceipt;
   db[key][i]=merged;
  }else db[key].push(item);
  save();renderAll();document.getElementById('dlg').close();
@@ -3061,7 +3398,7 @@ document.querySelectorAll('.expand').forEach(b=>b.onclick=()=>{
 });
 document.getElementById('resetBtn').onclick=async()=>{
  if(await askConfirm('تصفير كل البيانات؟ سيُحذف كل ما سجلته في هذا الجهاز ولا يمكن التراجع.','تصفير البيانات')){
-  db=empty();save();notes=[];saveNotes();historyList=[];saveHistory();catLimits={};saveCatLimits();saudiPins={ids:[],customDay:null};saveSaudiPins();quickPresets=DEFAULT_QUICK.map(x=>({...x}));saveQuickPresets();ibanInfo={bank:'',name:'',iban:''};saveIbanInfo();customCats=[];saveCustomCats();rebuildCatRegistry();
+  db=empty();save();notes=[];saveNotes();historyList=[];saveHistory();catLimits={};saveCatLimits();saudiPins={ids:[],customDay:null};saveSaudiPins();quickPresets=DEFAULT_QUICK.map(x=>({...x}));saveQuickPresets();ibanInfo={bank:'',name:'',iban:''};saveIbanInfo();customCats=[];saveCustomCats();rebuildCatRegistry();await clearReceipts();
   try{localStorage.removeItem(BUDGET_KEY)}catch(e){}
   const bs=document.getElementById('budgetSalary');if(bs)bs.value='';
   renderNotes();renderAll();toast('تم تصفير كل البيانات ✅');
@@ -3247,6 +3584,7 @@ function sanitizeImported(raw,validCats=CAT_MAP){
     item.cat=x.cat;
    }
    if((k==='commitments'||k==='essentials')&&typeof x.recurring==='boolean')item.recurring=x.recurring;
+   if(x.hasReceipt===true)item.hasReceipt=true;
    if(x.date&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&!isNaN(new Date(x.date+'T00:00:00')))item.date=x.date;
    if(x.day&&Number.isInteger(+x.day)&&+x.day>=1&&+x.day<=31)item.day=+x.day;
    if(x.priority&&Number.isInteger(+x.priority)&&+x.priority>0)item.priority=+x.priority;
