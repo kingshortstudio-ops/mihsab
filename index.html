@@ -866,7 +866,6 @@ html[data-theme="dark"] .qatta-img-btn{background:linear-gradient(135deg,#10352b
 .uname-row input{flex:1;min-width:130px;margin:0;min-height:36px;padding:6px 10px;border-radius:9px;font-size:.82rem;background:var(--surface)}
 .uname-row button{min-height:36px;padding:6px 13px;border:0;border-radius:9px;background:#065f46;color:#fff;font-size:.78rem;font-weight:800;white-space:nowrap}
 html[data-theme="dark"] .uname-row button{background:#10b981;color:#04241a}
-.wallet-greet{font-size:.76rem;font-weight:800;color:#d1fae5;margin-bottom:3px;opacity:.92}
 @media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -2679,7 +2678,6 @@ function renderHome(){
  if(wc){
   wc.classList.toggle('deficit',cashLeft<0);
   wc.innerHTML=`
-   ${userDisplayName?`<div class="wallet-greet">👋 أهلاً ${esc(userDisplayName)}</div>`:''}
    <div class="wallet-top">
     <span class="wallet-lbl">💰 كم باقي معك الآن؟</span>
     <div class="wallet-btns">
@@ -5923,7 +5921,7 @@ function renderSimpleHome(inc,spentTotal,cashLeft,SAUDI,mine){
   :'<div class="empty" style="padding:18px 8px">لا توجد حركات بعد — اضغط «+ تسجيل دخل» أو «− تسجيل مصروف» للبدء.</div>';
  el.innerHTML=`
   <div class="sh-hero${cashLeft<0?' deficit':''}">
-   <div class="sh-lbl">${userDisplayName?`👋 أهلاً ${esc(userDisplayName)} • المتبقي معك الآن`:'💰 المتبقي معك الآن'}</div>
+   <div class="sh-lbl">💰 المتبقي معك الآن</div>
    <div class="sh-bal">${fmt(cashLeft)}</div>
    <div class="sh-minis">
     <div class="sh-mini"><span>إجمالي الدخل</span><b>+ ${fmt(inc)}</b></div>
