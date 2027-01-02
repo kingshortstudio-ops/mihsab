@@ -544,6 +544,7 @@ html[data-theme="dark"] .icon-btn.active{background:#10b981;border-color:#10b981
 .wallet-daily .wd-tag{background:rgba(251,191,36,.22);color:#fef08a;border-radius:999px;padding:2px 8px;font-size:.69rem;font-weight:900;white-space:nowrap}
 .wallet-daily.warn{background:rgba(251,191,36,.22);border-color:rgba(251,191,36,.4)}
 .wallet-daily.over{background:rgba(225,29,72,.26);border-color:rgba(253,164,175,.42);color:#ffe4e6}
+.wallet-daily.over b{color:#fecdd3}
 .wallet-daily.over .wallet-daily-foot{color:#ffe4e6}
 .wallet-daily.over .wd-tag{background:rgba(253,164,175,.25);color:#ffe4e6}
 .iban-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface);border:1px dashed var(--border);border-radius:12px;padding:8px 11px;margin:8px 0;font-size:.78rem}
@@ -3145,22 +3146,26 @@ function renderHome(){
     }else{
      const isOver=todayLeft<0;
      const pctUsed=todayBudget>0?Math.min(100,Math.round((todaySpend/todayBudget)*100)):100;
+     const headLbl=isOver
+      ?`⚠️ زيادة عن مسموح اليوم (${esc(lblTxt)} • ${dTxt})`
+      :`📆 المتبقي لك اليوم (${esc(lblTxt)} • ${dTxt})`;
+     const headVal=isOver?('− '+fmt(Math.abs(todayLeft))):fmt(todayLeft);
      let footTxt='',footTag='';
      if(isOver){
-      footTxt='⚠️ زيادة عن المسموح بـ '+fmt(Math.abs(todayLeft))+' (صرفت '+fmt(todaySpend)+')';
+      footTxt='صرفت اليوم '+fmt(todaySpend)+' من أصل '+fmt(todayBudget);
       footTag=days>1?('غدًا '+fmt(tomorrowPerDay)+'/يوم'):'انتبه';
      }else if(todaySpend===0){
-      footTxt='✨ باقي لك اليوم: '+fmt(todayBudget)+' (لم تصرف بعد)';
+      footTxt='✨ لم تصرف بعد (مسموحك اليوم '+fmt(todayBudget)+')';
       footTag=noSpend>=2?('🔥 '+arDays(noSpend)+' بدون صرف'):(days>1?('يرتفع غدًا '+fmt(tomorrowPerDay)):'كفو 💪');
      }else if(todayLeft===0){
-      footTxt='✅ استهلكت مسموح اليوم بالكامل (باقي 0 ر.س)';
+      footTxt='✅ صرفت مسموح اليوم بالكامل ('+fmt(todayBudget)+')';
       footTag=inBud>=2?('🔥 '+arDays(inBud)+' انضباط'):'مضبوط 👍';
      }else{
-      footTxt='✅ باقي لك اليوم: '+fmt(todayLeft)+' (صرفت '+fmt(todaySpend)+')';
+      footTxt='✅ صرفت '+fmt(todaySpend)+' من أصل '+fmt(todayBudget);
       footTag=days>1?('يرتفع غدًا '+fmt(tomorrowPerDay)):(inBud>=2?('🔥 '+arDays(inBud)+' انضباط'):'ممتاز 👍');
      }
      dailyHtml=`<div class="wallet-daily${isOver?' over':''}">
-      <div class="wallet-daily-head"><span>📆 المسموح اليوم (${esc(lblTxt)} • ${dTxt})</span><b>${fmt(todayBudget)}</b></div>
+      <div class="wallet-daily-head"><span>${headLbl}</span><b>${headVal}</b></div>
       <div class="wallet-daily-prog" aria-hidden="true"><span style="width:${pctUsed}%"></span></div>
       <div class="wallet-daily-foot"><span>${footTxt}</span><span class="wd-tag">${footTag}</span></div>
      </div>`;
