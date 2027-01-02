@@ -967,6 +967,42 @@ html[data-theme="dark"] .hl-pill.bad{background:#471922;color:#fda4af}
 .fx-dir-row button{flex:1;min-height:38px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:.77rem;font-weight:800}
 .fx-dir-row button.active{background:#065f46;border-color:#065f46;color:#fff}
 html[data-theme="dark"] .fx-dir-row button.active{background:#10b981;border-color:#10b981;color:#04241a}
+/* v66: 2-Column Smart Tools Grid in More Drawer, Buy Check & Fuel Calculator */
+.more-sec-lbl{font-size:.76rem;font-weight:900;color:var(--muted);margin:12px 2px 7px;display:flex;align-items:center;gap:5px}
+.more-tools-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.more-tool-card{border:1px solid #c6e3d8;background:linear-gradient(155deg,#f4fcf9,#ffffff);color:var(--text);border-radius:14px;padding:10px 10px 9px;text-align:start;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 8px rgba(6,95,70,.05);transition:border-color .15s,transform .1s}
+.more-tool-card:hover{border-color:var(--brand)}
+.more-tool-card:active{transform:scale(.98)}
+.more-tc-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.more-tc-ico{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#e6f4f1,#fef3c7);border:1px solid #c6e6da;color:#065f46;display:flex;align-items:center;justify-content:center;flex:none}
+.more-tc-ico svg{width:18px;height:18px;display:block}
+.more-tc-badge{font-size:.66rem;font-weight:900;padding:3px 7px;border-radius:999px;background:#065f46;color:#fff;white-space:nowrap;max-width:96px;overflow:hidden;text-overflow:ellipsis}
+.more-tc-title{font-size:.82rem;font-weight:900;color:var(--text);line-height:1.25}
+.more-tc-sub{font-size:.69rem;color:var(--muted);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-theme="dark"] .more-tool-card{background:linear-gradient(155deg,#152822,#11201b);border-color:#26463b}
+html[data-theme="dark"] .more-tc-ico{background:linear-gradient(135deg,#16382d,#362e14);border-color:#285546;color:#6ee7b7}
+html[data-theme="dark"] .more-tc-badge{background:#10b981;color:#04241a}
+#buyDlg,#fuelDlg{width:min(94vw,500px);max-height:90vh;border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.28);overflow:hidden}
+.buy-verdict{border-radius:14px;padding:12px 13px;margin:10px 0;text-align:center;border:1px solid transparent}
+.buy-verdict.ok{background:#dcfce7;color:#14532d;border-color:#86efac}
+.buy-verdict.warn{background:#fef3c7;color:#92400e;border-color:#fcd34d}
+.buy-verdict.bad{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+html[data-theme="dark"] .buy-verdict.ok{background:#103828;color:#86efac;border-color:#1f5e43}
+html[data-theme="dark"] .buy-verdict.warn{background:#423110;color:#fde68a;border-color:#785a1c}
+html[data-theme="dark"] .buy-verdict.bad{background:#471922;color:#fda4af;border-color:#7f2b3a}
+.buy-verdict b{display:block;font-size:1.02rem;font-weight:900;margin-bottom:3px}
+.buy-verdict span{font-size:.78rem;font-weight:700;line-height:1.45}
+.buy-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.buy-stat{background:var(--surface2);border:1px solid var(--border);border-radius:11px;padding:8px 10px}
+.buy-stat span{display:block;font-size:.69rem;color:var(--muted);font-weight:700}
+.buy-stat b{display:block;font-size:.88rem;font-weight:900;color:var(--text);margin-top:2px}
+.buy-stat b.neg{color:var(--expense)}
+.buy-stat b.pos{color:var(--income)}
+.fl-types{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.fl-types button{min-height:42px;padding:5px 4px;border:1.5px solid var(--border);border-radius:11px;background:var(--surface2);color:var(--text);font-size:.74rem;font-weight:900;line-height:1.25}
+.fl-types button small{display:block;font-size:.64rem;font-weight:700;opacity:.82}
+.fl-types button.active{background:#065f46;border-color:#065f46;color:#fff}
+html[data-theme="dark"] .fl-types button.active{background:#10b981;border-color:#10b981;color:#04241a}
 @media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -1141,69 +1177,82 @@ html[data-theme="dark"] .fx-dir-row button.active{background:#10b981;border-colo
     <span class="more-count" id="moreCount-receivables"></span>
    </button>
   </div>
-  <button type="button" class="more-tool-btn" id="openZakatBtn">
-   <span class="more-tool-main">
-    <span class="more-tool-ico" aria-hidden="true">
-     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7Z"/><path d="M17.5 4.5v3M16 6h3" stroke-width="1.9"/></svg>
-    </span>
-    <span class="more-tool-txt"><b>حاسبة الزكاة</b><span>احسب زكاة مالك ومدخراتك فورًا</span></span>
-   </span>
-   <span class="more-tool-badge">2.5% ◂</span>
-  </button>
-  <button type="button" class="more-tool-btn" id="openInstBtn">
-   <span class="more-tool-main">
-    <span class="more-tool-ico" aria-hidden="true">
-     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4M15 15h2"/></svg>
-    </span>
-    <span class="more-tool-txt"><b>حاسبة الأقساط وتابي / تمارا</b><span>اعرف القسط وهل يناسب راتبك قبل الشراء</span></span>
-   </span>
-   <span class="more-tool-badge">4 دفعات+ ◂</span>
-  </button>
-  <button type="button" class="more-tool-btn" id="openSubsBtn">
-   <span class="more-tool-main">
-    <span class="more-tool-ico" aria-hidden="true">
-     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
-    </span>
-    <span class="more-tool-txt"><b>متتبّع الاشتراكات</b><span>اعرف كم تدفع شهريًا وسنويًا على اشتراكاتك</span></span>
-   </span>
-   <span class="more-tool-badge" id="moreSubsBadge">جديد ◂</span>
-  </button>
-  <button type="button" class="more-tool-btn" id="openTrendsBtn">
-   <span class="more-tool-main">
-    <span class="more-tool-ico" aria-hidden="true">
-     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="12" y="6" width="3" height="11" rx="1"/><rect x="17" y="13" width="3" height="4" rx="1"/></svg>
-    </span>
-    <span class="more-tool-txt"><b>مقارنة الشهور بالرسم البياني</b><span>قارن دخلك وصرفك وادخارك عبر الشهور</span></span>
-   </span>
-   <span class="more-tool-badge" id="moreTrendsBadge">الأرشيف ◂</span>
-  </button>
-  <button type="button" class="more-tool-btn" id="openChallengeBtn">
-   <span class="more-tool-main">
-    <span class="more-tool-ico" aria-hidden="true">
-     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-    </span>
-    <span class="more-tool-txt"><b>تحدّي التوفير التفاعلي (30 مربع)</b><span>اشطب مربعات صغيرة ووفّر 1,000 إلى 10,000 ر.س</span></span>
-   </span>
-   <span class="more-tool-badge" id="moreChallengeBadge">ابدأ ◂</span>
-  </button>
-  <button type="button" class="more-tool-btn" id="openHealthBtn">
+  <div class="more-sec-lbl">🛠️ أدوات مِحساب الذكية</div>
+  <button type="button" class="more-tool-btn" id="openHealthBtn" style="margin-top:0">
    <span class="more-tool-main">
     <span class="more-tool-ico" aria-hidden="true">
      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l1.5-3 2 6 1.5-3h6.28"/></svg>
     </span>
-    <span class="more-tool-txt"><b>مقياس صحة محفظتك المالية</b><span>تقييمك من 100 مع 3 نصائح مخصّصة لأرقامك</span></span>
+    <span class="more-tool-txt"><b>صحة محفظتك المالية</b><span>تقييمك من 100 مع نصائح مخصّصة لأرقامك</span></span>
    </span>
-   <span class="more-tool-badge" id="moreHealthBadge">100 / ? ◂</span>
+   <span class="more-tool-badge" id="moreHealthBadge">افحصها ◂</span>
   </button>
-  <button type="button" class="more-tool-btn" id="openFxBtn">
-   <span class="more-tool-main">
-    <span class="more-tool-ico" aria-hidden="true">
-     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/></svg>
+  <div class="more-tools-grid">
+   <button type="button" class="more-tool-card" id="openSubsBtn">
+    <span class="more-tc-top">
+     <span class="more-tc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></span>
+     <span class="more-tc-badge" id="moreSubsBadge">ابدأ ◂</span>
     </span>
-    <span class="more-tool-txt"><b>محوّل العملات السريع (للسفر وأونلاين)</b><span>حوّل للريال فورًا وسجّله كمصروف بضغطة</span></span>
-   </span>
-   <span class="more-tool-badge">SAR ⇄ ◂</span>
-  </button>
+    <span class="more-tc-title">متتبّع الاشتراكات</span>
+    <span class="more-tc-sub">التكلفة الشهرية والسنوية</span>
+   </button>
+   <button type="button" class="more-tool-card" id="openChallengeBtn">
+    <span class="more-tc-top">
+     <span class="more-tc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
+     <span class="more-tc-badge" id="moreChallengeBadge">ابدأ ◂</span>
+    </span>
+    <span class="more-tc-title">تحدّي التوفير</span>
+    <span class="more-tc-sub">30 مربع (1,000–10,000)</span>
+   </button>
+   <button type="button" class="more-tool-card" id="openBuyBtn">
+    <span class="more-tc-top">
+     <span class="more-tc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4"/><circle cx="12" cy="17.5" r=".7" fill="currentColor"/></svg></span>
+     <span class="more-tc-badge">قبل الشراء</span>
+    </span>
+    <span class="more-tc-title">هل أقدر أشتريه؟</span>
+    <span class="more-tc-sub">فحص الأثر على ميزانيتك</span>
+   </button>
+   <button type="button" class="more-tool-card" id="openFuelBtn">
+    <span class="more-tc-top">
+     <span class="more-tc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v17"/><path d="M3 10h12"/><path d="M15 11h2a2 2 0 0 1 2 2v3a2 2 0 0 0 2 2 1 1 0 0 0 1-1V9.5L19 6"/><path d="M2 22h14"/></svg></span>
+     <span class="more-tc-badge">91 / 95</span>
+    </span>
+    <span class="more-tc-title">حاسبة البنزين</span>
+    <span class="more-tc-sub">المشوار والسفر والدوام</span>
+   </button>
+   <button type="button" class="more-tool-card" id="openInstBtn">
+    <span class="more-tc-top">
+     <span class="more-tc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4M15 15h2"/></svg></span>
+     <span class="more-tc-badge">4 دفعات+</span>
+    </span>
+    <span class="more-tc-title">الأقساط وتابي</span>
+    <span class="more-tc-sub">القسط وتأثيره على راتبك</span>
+   </button>
+   <button type="button" class="more-tool-card" id="openTrendsBtn">
+    <span class="more-tc-top">
+     <span class="more-tc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="12" y="6" width="3" height="11" rx="1"/><rect x="17" y="13" width="3" height="4" rx="1"/></svg></span>
+     <span class="more-tc-badge" id="moreTrendsBadge">رسم بياني</span>
+    </span>
+    <span class="more-tc-title">مقارنة الشهور</span>
+    <span class="more-tc-sub">الدخل والصرف بالأعمدة</span>
+   </button>
+   <button type="button" class="more-tool-card" id="openFxBtn">
+    <span class="more-tc-top">
+     <span class="more-tc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/></svg></span>
+     <span class="more-tc-badge">SAR ⇄</span>
+    </span>
+    <span class="more-tc-title">محوّل العملات</span>
+    <span class="more-tc-sub">للسفر والشراء أونلاين</span>
+   </button>
+   <button type="button" class="more-tool-card" id="openZakatBtn">
+    <span class="more-tc-top">
+     <span class="more-tc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7Z"/><path d="M17.5 4.5v3M16 6h3" stroke-width="1.9"/></svg></span>
+     <span class="more-tc-badge">2.5%</span>
+    </span>
+    <span class="more-tc-title">حاسبة الزكاة</span>
+    <span class="more-tc-sub">زكاة المال والمدخرات</span>
+   </button>
+  </div>
  </div>
 </div>
 
@@ -1917,6 +1966,89 @@ html[data-theme="dark"] .fx-dir-row button.active{background:#10b981;border-colo
    <button type="button" class="zk-log-btn" id="fxLogBtn">🧾 تسجيله كمصروف بالريال</button>
    <button type="button" id="fxRefreshBtn">🔄 تحديث الأسعار</button>
    <button type="button" id="fxCloseBtn">إغلاق</button>
+  </div>
+ </div>
+</dialog>
+<dialog id="buyDlg" aria-labelledby="buyTitle">
+ <div class="dialog-box">
+  <h2 id="buyTitle">🤔 هل أقدر أشتريه؟</h2>
+  <p class="small">افحص أثر أي عملية شراء على رصيدك المتبقي والتزاماتك والمسموح اليومي قبل ما تدفع.</p>
+  <label for="buy-name">وش الغرض اللي ناوي تشتريه؟ (اختياري)</label>
+  <input id="buy-name" maxlength="80" placeholder="مثال: جوال، ساعة، سماعة، عطر">
+  <div class="subs-presets" id="buyPresets" aria-label="أسعار سريعة">
+   <button type="button" data-bp="200">200 ر.س</button>
+   <button type="button" data-bp="500">500 ر.س</button>
+   <button type="button" data-bp="1000">1,000 ر.س</button>
+   <button type="button" data-bp="2500">2,500 ر.س</button>
+   <button type="button" data-bp="5000">5,000 ر.س</button>
+  </div>
+  <div class="zk-grid2">
+   <div>
+    <label for="buy-price">سعر الغرض (ر.س)</label>
+    <input id="buy-price" type="number" min="1" max="10000000" step="1" inputmode="decimal" placeholder="مثال: 850">
+   </div>
+   <div>
+    <label for="buy-salary">راتبك الشهري (لحساب أيام التعب)</label>
+    <input id="buy-salary" type="number" min="0" max="10000000" step="100" inputmode="decimal" placeholder="تلقائي من دخلك">
+   </div>
+  </div>
+  <div id="buyResultBox" aria-live="polite"></div>
+  <div class="zk-actions">
+   <button type="button" class="zk-log-btn" id="buyGoalBtn" disabled>🎯 أضفه كهدف ادخار</button>
+   <button type="button" id="buyLogBtn" disabled>🧾 اشتريته (تسجيل مصروف)</button>
+   <button type="button" id="buyCloseBtn">إغلاق</button>
+  </div>
+ </div>
+</dialog>
+<dialog id="fuelDlg" aria-labelledby="fuelTitle">
+ <div class="dialog-box">
+  <h2 id="fuelTitle">🚗 حاسبة البنزين والمشاوير</h2>
+  <p class="small">احسب تكلفة مشوارك أو السفر أو دوامك الشهري بالريال السعودي (بنزين 91 / 95 / ديزل).</p>
+  <div class="fl-types" id="flTypes" role="group" aria-label="نوع الوقود">
+   <button type="button" data-ft="91" class="active">⛽ بنزين 91<small id="flLbl91">2.18 ر.س/لتر</small></button>
+   <button type="button" data-ft="95">⛽ بنزين 95<small id="flLbl95">2.33 ر.س/لتر</small></button>
+   <button type="button" data-ft="diesel">🛢️ ديزل<small id="flLblDiesel">1.66 ر.س/لتر</small></button>
+  </div>
+  <div class="subs-presets" id="flDistPresets" aria-label="مسافات شائعة">
+   <button type="button" data-fd="25">25 كم (دوام)</button>
+   <button type="button" data-fd="60">60 كم</button>
+   <button type="button" data-fd="400">400 كم (الرياض–الدمام)</button>
+   <button type="button" data-fd="950">950 كم (الرياض–جدة)</button>
+  </div>
+  <div class="zk-grid2">
+   <div>
+    <label for="fl-dist">المسافة (كم)</label>
+    <input id="fl-dist" type="number" min="1" max="50000" step="1" inputmode="decimal" value="50">
+   </div>
+   <div>
+    <label for="fl-price">سعر اللتر (ر.س)</label>
+    <input id="fl-price" type="number" min="0.1" max="50" step="0.01" inputmode="decimal" value="2.18">
+   </div>
+  </div>
+  <div class="subs-presets" id="flCarPresets" aria-label="نوع السيارة وصرفيتها">
+   <button type="button" data-fk="16">🚗 اقتصادية (16 كم/لتر)</button>
+   <button type="button" data-fk="12">🚙 سيدان (12 كم/لتر)</button>
+   <button type="button" data-fk="8.5">🛻 جيب/عائلية (8.5 كم/لتر)</button>
+  </div>
+  <div class="zk-grid2">
+   <div>
+    <label for="fl-kml">صرفية السيارة (كم / لتر)</label>
+    <input id="fl-kml" type="number" min="1" max="60" step="0.5" inputmode="decimal" value="12">
+   </div>
+   <div>
+    <label for="fl-people">عدد الأشخاص (للقطّة)</label>
+    <input id="fl-people" type="number" min="1" max="20" step="1" inputmode="numeric" value="1">
+   </div>
+  </div>
+  <label class="m-check" style="margin-top:8px">
+   <input type="checkbox" id="fl-round">
+   <span>ذهاب وعودة (×2)<small>يضاعف المسافة والتكلفة تلقائيًا لرحلة الذهاب والإياب.</small></span>
+  </label>
+  <div id="flResultBox" class="fx-box" aria-live="polite"></div>
+  <div class="zk-actions">
+   <button type="button" class="zk-log-btn" id="flLogBtn">⛽ تسجيله كمصروف بنزين</button>
+   <button type="button" id="flQattaBtn" style="display:none">🤝 قسّمه في القطّة</button>
+   <button type="button" id="flCloseBtn">إغلاق</button>
   </div>
  </div>
 </dialog>
@@ -6679,6 +6811,243 @@ document.getElementById('fxRefreshBtn').onclick=async()=>{
 };
 document.getElementById('fxCloseBtn').onclick=()=>fxDlg.close();
 fxDlg.addEventListener('click',e=>{if(e.target===fxDlg)fxDlg.close()});
+/* 🤔 أداة «هل أقدر أشتريه؟» (فحص قبل الشراء مقابل الرصيد والالتزامات وأيام التعب) */
+const buyDlg=document.getElementById('buyDlg');
+const buyNameEl=document.getElementById('buy-name');
+const buyPriceEl=document.getElementById('buy-price');
+const buySalaryEl=document.getElementById('buy-salary');
+const buyResultBox=document.getElementById('buyResultBox');
+const buyGoalBtn=document.getElementById('buyGoalBtn');
+const buyLogBtn=document.getElementById('buyLogBtn');
+function calcBuyCheck(){
+ const price=+buyPriceEl.value||0;
+ const inc=sum(db.transactions.filter(x=>x.type==='income'));
+ const exp=sum(db.transactions.filter(x=>x.type==='expense'));
+ const paidAll=SPEND_SECS.reduce((s,sec)=>s+sum((db[sec]||[]).filter(x=>x.paid&&!x.archived)),0);
+ const unpaidCE=sum(db.commitments.filter(x=>!x.paid))+sum(db.essentials.filter(x=>!x.paid));
+ const cashLeft=Math.round((inc-(exp+paidAll))*100)/100;
+ const afterCommit=Math.round((cashLeft-unpaidCE)*100)/100;
+ const savedBud=+(document.getElementById('budgetSalary')&&document.getElementById('budgetSalary').value)||0;
+ const salary=(+buySalaryEl.value||0)||inc||savedBud;
+ if(!(price>0)||price>MAX_AMOUNT){
+  buyGoalBtn.disabled=true;buyLogBtn.disabled=true;
+  buyResultBox.innerHTML='<div class="empty" style="padding:14px">أدخل سعر الغرض بالأعلى لنفحص أثره فورًا على رصيدك المتبقي والتزاماتك.</div>';
+  return;
+ }
+ buyGoalBtn.disabled=false;buyLogBtn.disabled=false;
+ const newCash=Math.round((cashLeft-price)*100)/100;
+ const newAfterCommit=Math.round((afterCommit-price)*100)/100;
+ const da=calcDailyAllowance(afterCommit,getSaudiDates(),db.transactions);
+ const oldPerDay=da&&!da.today&&da.days>0?da.perDay:0;
+ const newPerDay=da&&!da.today&&da.days>0?Math.round((Math.max(0,newAfterCommit)/da.days)*100)/100:0;
+ let workTxt='أدخل راتبك لحسابها';
+ if(salary>0){
+  const perWorkDay=salary/22;
+  const daysWork=price/perWorkDay;
+  if(daysWork<1){
+   const hrs=Math.max(1,Math.round(daysWork*8));
+   workTxt=hrs===1?'ساعة عمل واحدة':(hrs===2?'ساعتا عمل':(hrs<=10?hrs+' ساعات عمل':hrs+' ساعة عمل'));
+  }else{
+   const dRound=Math.round(daysWork*10)/10;
+   workTxt=dRound===1?'يوم عمل واحد':(dRound===2?'يومان عمل':(dRound<=10?dRound+' أيام عمل':dRound+' يوم عمل'));
+  }
+ }
+ let vCls='warn',vTitle='⚠️ فكّر فيه 24 ساعة قبل الشراء',vDesc='سجّل دخلك الشهري في «الحركات» لتقييم أدق، أو أضفه كهدف ادخار ووفّر له بهدوء.';
+ if(inc>0){
+  if(newAfterCommit>=0&&price<=afterCommit*0.35){
+   vCls='ok';
+   vTitle='✅ آمن للشراء ومريح لميزانيتك';
+   vDesc='ما يضغط التزاماتك المتبقية ويبقى معك '+fmt(newAfterCommit)+' لباقي الشهر.';
+  }else if(newAfterCommit>=0){
+   vCls='warn';
+   vTitle='⚠️ تقدر تشتريه، لكن أجّل القرار 24 ساعة';
+   vDesc='بياخذ '+Math.round((price/Math.max(1,afterCommit))*100)+'% من فائضك بعد الالتزامات — تأكد إنك فعلاً تحتاجه.';
+  }else if(newCash>=0){
+   vCls='bad';
+   vTitle='🚫 بيضغط التزاماتك المتبقية!';
+   vDesc='رصيدك الحالي يكفي، لكن بعد الشراء بيصير عندك عجز '+fmt(Math.abs(newAfterCommit))+' أمام الالتزامات والمستلزمات غير المسددة.';
+  }else{
+   vCls='bad';
+   vTitle='🚫 لا يُنصح بالشراء الآن';
+   vDesc='السعر يتجاوز المتبقي معك حاليًا بـ '+fmt(Math.abs(newCash))+' — الأفضل تضيفه كهدف ادخار وتجمّع له بدون ضغط!';
+  }
+ }
+ const dayStatHtml=da&&!da.today&&da.days>0&&inc>0
+  ?`<div class="buy-stat"><span>المسموح اليومي</span><b class="${newPerDay<oldPerDay*0.5?'neg':''}">${fmt(oldPerDay)} ← ${fmt(newPerDay)}</b></div>`
+  :`<div class="buy-stat"><span>الرصيد الفوري بعد الشراء</span><b class="${newCash<0?'neg':'pos'}">${inc>0?fmt(newCash):'سجّل دخلك'}</b></div>`;
+ buyResultBox.innerHTML=`
+  <div class="buy-verdict ${vCls}">
+   <b>${vTitle}</b>
+   <span>${vDesc}</span>
+  </div>
+  <div class="buy-grid">
+   <div class="buy-stat"><span>المتبقي بعد الالتزامات</span><b class="${newAfterCommit<0?'neg':'pos'}">${inc>0?fmt(newAfterCommit):'سجّل دخلك'}</b></div>
+   ${dayStatHtml}
+   <div class="buy-stat"><span>يعادل من تعبك</span><b>⏱️ ${workTxt}</b></div>
+   <div class="buy-stat"><span>نسبة من دخلك</span><b>${salary>0?(Math.round((price/salary)*1000)/10+'%'):'—'}</b></div>
+  </div>`;
+}
+window.openBuyModal=()=>{
+ closeMore();
+ const inc=sum(db.transactions.filter(x=>x.type==='income'));
+ if(!buySalaryEl.value&&inc>0)buySalaryEl.placeholder='تلقائي: '+fmt(inc);
+ calcBuyCheck();
+ if(!buyDlg.open)buyDlg.showModal();
+ setTimeout(()=>buyPriceEl.focus(),50);
+};
+const openBuyBtn=document.getElementById('openBuyBtn');
+if(openBuyBtn)openBuyBtn.onclick=openBuyModal;
+document.getElementById('buyPresets').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-bp]');if(!b)return;
+ buyPriceEl.value=b.dataset.bp;
+ calcBuyCheck();
+});
+[buyNameEl,buyPriceEl,buySalaryEl].forEach(el=>el&&el.addEventListener('input',calcBuyCheck));
+buyGoalBtn.onclick=()=>{
+ const price=Math.round((+buyPriceEl.value||0)*100)/100;
+ if(!(price>0))return;
+ const title=(buyNameEl.value.trim()||'شراء مستقبلي').slice(0,120);
+ db.goals.push({
+  id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+  title,amount:price,saved:0,note:'أُضيف من أداة «هل أقدر أشتريه؟»'
+ });
+ save();renderAll();buyDlg.close();
+ buyNameEl.value='';buyPriceEl.value='';
+ toast('تمت إضافة «'+title+'» كهدف ادخار 🎯✅');
+};
+buyLogBtn.onclick=()=>{
+ const price=Math.round((+buyPriceEl.value||0)*100)/100;
+ if(!(price>0))return;
+ const title=(buyNameEl.value.trim()||'مشتريات').slice(0,120);
+ db.transactions.push({
+  id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+  type:'expense',title,amount:price,
+  cat:guessCategory(title,'','transactions'),
+  date:dateIso(new Date()),note:''
+ });
+ save();renderAll();buyDlg.close();
+ buyNameEl.value='';buyPriceEl.value='';
+ toast('تم تسجيل «'+title+'» ('+fmt(price)+') في الحركات 🧾✅');
+};
+document.getElementById('buyCloseBtn').onclick=()=>buyDlg.close();
+buyDlg.addEventListener('click',e=>{if(e.target===buyDlg)buyDlg.close()});
+/* 🚗 حاسبة البنزين والمشاوير (بنزين 91 / 95 / ديزل + الدوام والقطّة) */
+const FUEL_PRICES_KEY='mihsab-fuel-v1';
+let fuelPrices={'91':2.18,'95':2.33,diesel:1.66};
+try{
+ const sf=JSON.parse(localStorage.getItem(FUEL_PRICES_KEY));
+ if(sf&&typeof sf==='object'){
+  ['91','95','diesel'].forEach(k=>{const v=+sf[k];if(isFinite(v)&&v>0&&v<50)fuelPrices[k]=v});
+ }
+}catch(e){}
+const saveFuelPrices=()=>{try{localStorage.setItem(FUEL_PRICES_KEY,JSON.stringify(fuelPrices))}catch(e){}};
+const fuelDlg=document.getElementById('fuelDlg');
+const flDistEl=document.getElementById('fl-dist');
+const flPriceEl=document.getElementById('fl-price');
+const flKmlEl=document.getElementById('fl-kml');
+const flPeopleEl=document.getElementById('fl-people');
+const flRoundEl=document.getElementById('fl-round');
+const flResultBox=document.getElementById('flResultBox');
+const flQattaBtn=document.getElementById('flQattaBtn');
+let fuelType='91',lastFuelState={cost:0,liters:0,dist:0,people:1};
+function paintFuelTypeLabels(){
+ const l91=document.getElementById('flLbl91'),l95=document.getElementById('flLbl95'),ld=document.getElementById('flLblDiesel');
+ if(l91)l91.textContent=fuelPrices['91'].toFixed(2)+' ر.س/لتر';
+ if(l95)l95.textContent=fuelPrices['95'].toFixed(2)+' ر.س/لتر';
+ if(ld)ld.textContent=fuelPrices.diesel.toFixed(2)+' ر.س/لتر';
+}
+function renderFuelCalc(){
+ paintFuelTypeLabels();
+ const baseDist=+flDistEl.value||0;
+ const dist=flRoundEl.checked?baseDist*2:baseDist;
+ const price=+flPriceEl.value||0;
+ const kml=+flKmlEl.value||0;
+ const people=Math.max(1,Math.min(20,Math.floor(+flPeopleEl.value||1)));
+ if(!(dist>0)||!(price>0)||!(kml>0)){
+  lastFuelState={cost:0,liters:0,dist:0,people:1};
+  flQattaBtn.style.display='none';
+  flResultBox.innerHTML='<div class="fx-box-lbl">تكلفة المشوار</div><div class="fx-box-val">0 ر.س</div><div class="fx-box-rate">أدخل المسافة وصرفية السيارة</div>';
+  return;
+ }
+ const liters=Math.round((dist/kml)*10)/10;
+ const cost=Math.round((dist/kml)*price*100)/100;
+ lastFuelState={cost,liters,dist,people};
+ const typeLbl=fuelType==='91'?'بنزين 91':(fuelType==='95'?'بنزين 95':'ديزل');
+ const extras=[];
+ if(people>=2){
+  const perP=Math.round((cost/people)*100)/100;
+  extras.push('🤝 نصيب كل شخص ('+people+'): <b>'+fmt(perP)+'</b>');
+  flQattaBtn.style.display='';
+ }else{
+  flQattaBtn.style.display='none';
+ }
+ if(baseDist<=150){
+  const monthCommute=Math.round(cost*22*100)/100;
+  extras.push('📆 لو دوام يومي (22 يوم): <b>'+fmt(monthCommute)+'/شهر</b>');
+ }
+ flResultBox.innerHTML=`
+  <div class="fx-box-lbl">تكلفة ${flRoundEl.checked?'الذهاب والعودة':'المشوار'} (${dist.toLocaleString('en-US')} كم • ${typeLbl})</div>
+  <div class="fx-box-val">${fmt(cost)}</div>
+  <div class="fx-box-rate">الاستهلاك: ~${liters} لتر${extras.length?'<br>'+extras.join(' • '):''}</div>`;
+}
+window.openFuelModal=()=>{
+ closeMore();
+ flPriceEl.value=String(fuelPrices[fuelType]);
+ renderFuelCalc();
+ if(!fuelDlg.open)fuelDlg.showModal();
+};
+const openFuelBtn=document.getElementById('openFuelBtn');
+if(openFuelBtn)openFuelBtn.onclick=openFuelModal;
+document.getElementById('flTypes').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-ft]');if(!b)return;
+ fuelType=b.dataset.ft;
+ document.querySelectorAll('#flTypes button').forEach(x=>x.classList.toggle('active',x===b));
+ flPriceEl.value=String(fuelPrices[fuelType]);
+ renderFuelCalc();
+});
+document.getElementById('flDistPresets').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-fd]');if(!b)return;
+ flDistEl.value=b.dataset.fd;
+ renderFuelCalc();
+});
+document.getElementById('flCarPresets').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-fk]');if(!b)return;
+ flKmlEl.value=b.dataset.fk;
+ renderFuelCalc();
+});
+flPriceEl.addEventListener('input',()=>{
+ const p=+flPriceEl.value;
+ if(isFinite(p)&&p>0&&p<50){fuelPrices[fuelType]=p;saveFuelPrices()}
+ renderFuelCalc();
+});
+[flDistEl,flKmlEl,flPeopleEl].forEach(el=>el&&el.addEventListener('input',renderFuelCalc));
+flRoundEl.addEventListener('change',renderFuelCalc);
+document.getElementById('flLogBtn').onclick=()=>{
+ if(!(lastFuelState.cost>0)){toast('أدخل المسافة أولًا');return}
+ const typeLbl=fuelType==='91'?'بنزين 91':(fuelType==='95'?'بنزين 95':'ديزل');
+ db.transactions.push({
+  id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+  type:'expense',
+  title:typeLbl+' — مشوار '+lastFuelState.dist+' كم',
+  amount:lastFuelState.cost,
+  cat:'fuel',
+  date:dateIso(new Date()),
+  note:'~'+lastFuelState.liters+' لتر'+(flRoundEl.checked?' (ذهاب وعودة)':'')
+ });
+ save();renderAll();fuelDlg.close();
+ toast('تم تسجيل '+fmt(lastFuelState.cost)+' كمصروف بنزين ⛽✅');
+};
+flQattaBtn.onclick=()=>{
+ if(!(lastFuelState.cost>0)||lastFuelState.people<2)return;
+ fuelDlg.close();
+ openQattaModal();
+ qtTitleEl.value='قطّة بنزين المشوار ('+lastFuelState.dist+' كم)';
+ qtTotalEl.value=String(lastFuelState.cost);
+ qtCountEl.value=String(lastFuelState.people);
+ renderQattaPreview();
+};
+document.getElementById('flCloseBtn').onclick=()=>fuelDlg.close();
+fuelDlg.addEventListener('click',e=>{if(e.target===fuelDlg)fuelDlg.close()});
 /* 🛡️ تذكير لطيف بالنسخ الاحتياطي الشهري (كل 30 يومًا) */
 const FIRST_SEEN_KEY='mihsab-first-seen-v1';
 const LAST_BACKUP_KEY='mihsab-last-backup-v1';
