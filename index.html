@@ -580,9 +580,13 @@ html[data-theme="dark"] .wel-hero h2{color:var(--text)}
 .tx-pace-bar{display:flex;flex-direction:column;gap:6px;margin:8px 0 4px}
 .tx-pace-split{background:var(--surface);border:1px solid var(--border);border-inline-start:3px solid var(--brand);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
 .tx-pace-halves{display:grid;grid-template-columns:1fr 1fr}
-.tx-pace-half{padding:9px 11px;min-width:0}
+.tx-pace-half{padding:9px 11px;min-width:0;cursor:pointer;transition:background .15s,box-shadow .15s;border:0;background:transparent;text-align:start;font:inherit;width:100%}
+.tx-pace-half:hover{background:rgba(6,95,70,.05)}
 .tx-pace-half.yest{border-inline-start:1px dashed var(--border);background:rgba(6,95,70,.025)}
+.tx-pace-half.yest:hover{background:rgba(6,95,70,.06)}
 html[data-theme="dark"] .tx-pace-half.yest{background:rgba(255,255,255,.02)}
+.tx-pace-half.on{background:rgba(6,95,70,.1);box-shadow:inset 0 0 0 1.5px var(--brand)}
+html[data-theme="dark"] .tx-pace-half.on{background:rgba(52,211,153,.12)}
 .tx-pace-top{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:.73rem;font-weight:800;color:var(--muted)}
 .tx-pace-half b{display:block;font-size:1.05rem;font-weight:900;margin-top:2px;color:var(--text);white-space:nowrap}
 .tx-pace-half b.spent{color:var(--expense)}
@@ -592,12 +596,16 @@ html[data-theme="dark"] .tx-pace-half.yest{background:rgba(255,255,255,.02)}
 .tx-pace-cmp.higher{color:#9f1239;background:#fff1f2}
 html[data-theme="dark"] .tx-pace-cmp.better{color:#6ee7b7;background:#0e2f26}
 html[data-theme="dark"] .tx-pace-cmp.higher{color:#fda4af;background:#3a1720}
-.tx-pace-week{background:var(--surface);border:1px solid var(--border);border-inline-start:3px solid var(--gold);border-radius:12px;padding:7px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;box-shadow:var(--shadow)}
+.tx-pace-week{width:100%;background:var(--surface);border:1px solid var(--border);border-inline-start:3px solid var(--gold);border-radius:12px;padding:7px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;box-shadow:var(--shadow);cursor:pointer;font:inherit;text-align:start;transition:border-color .15s,background .15s}
+.tx-pace-week.on{border-color:var(--brand);background:rgba(6,95,70,.08)}
+html[data-theme="dark"] .tx-pace-week.on{background:rgba(52,211,153,.1)}
 .tx-pace-week .pw-l{font-size:.74rem;font-weight:800;color:var(--muted);display:inline-flex;align-items:center;gap:5px}
 .tx-pace-week .pw-r{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap}
 .tx-pace-week b{font-size:.9rem;font-weight:900;color:var(--text);white-space:nowrap}
 .tx-pace-week b.spent{color:var(--expense)}
 .tx-pace-week .tx-pace-sub{margin-top:0}
+.src-pill{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:999px;font-size:.69rem;font-weight:800;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;vertical-align:middle;margin-inline-start:4px}
+html[data-theme="dark"] .src-pill{background:#0e2f26;color:#6ee7b7;border-color:#1f5c4a}
 .more-tool-btn{margin-top:10px;width:100%;border:1px solid #b7dfd2;background:linear-gradient(135deg,#f1fbf7,#ffffff);color:var(--text);border-radius:16px;padding:12px 13px;min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:11px;text-align:start;box-shadow:0 3px 10px rgba(6,95,70,.07);transition:border-color .15s,transform .1s,box-shadow .15s}
 .more-tool-btn:hover{border-color:var(--brand);box-shadow:0 5px 14px rgba(6,95,70,.12)}
 .more-tool-btn:active{transform:scale(.99)}
@@ -2970,9 +2978,19 @@ function countTxAdvActive(){
  if(txAdv.sort!=='newest')n++;
  return n;
 }
+const PAID_SEC_META={
+ commitments:{ico:'📌',lbl:'التزام مسدّد'},
+ essentials:{ico:'🛒',lbl:'مستلزم تم أخذه'},
+ debts:{ico:'💳',lbl:'دين مسدّد'},
+ violations:{ico:'🚗',lbl:'مخالفة مسدّدة'}
+};
 function getTxDateBounds(){
  const now=new Date(),today=dateIso(now);
  if(txAdv.datePreset==='today')return {from:today,to:today,lbl:'اليوم'};
+ if(txAdv.datePreset==='yesterday'){
+  const y=dateIso(new Date(now.getFullYear(),now.getMonth(),now.getDate()-1));
+  return {from:y,to:y,lbl:'أمس'};
+ }
  if(txAdv.datePreset==='week'){
   const w=dateIso(new Date(now.getFullYear(),now.getMonth(),now.getDate()-6));
   return {from:w,to:today,lbl:'آخر 7 أيام'};
@@ -2993,28 +3011,45 @@ function filterTxList(){
  const bounds=getTxDateBounds();
  const minA=txAdv.minAmt!==''?+txAdv.minAmt:null;
  const maxA=txAdv.maxAmt!==''?+txAdv.maxAmt:null;
- let list=newestTx(db.transactions).filter(x=>{
+ const allRows=[...newestTx(db.transactions).map(x=>({...x,_sec:'transactions',_paidItem:false,_date:String(x.date||''),_dispDate:String(x.date||'')}))];
+ if(txFilter!=='income'){
+  SPEND_SECS.forEach(sec=>{
+   [...(db[sec]||[])].reverse().forEach(x=>{
+    if(x.paid&&!x.archived&&(+x.amount||0)>0){
+     allRows.push({...x,type:'expense',_sec:sec,_paidItem:true,_date:String(x.paidDate||''),_dispDate:String(x.paidDate||x.date||'')});
+    }
+   });
+  });
+ }
+ let list=allRows.filter(x=>{
   if(txFilter!=='all'&&x.type!==txFilter)return false;
-  if(activeCat!=='all'&&(x.type!=='expense'||getTxCat(x,'transactions').id!==activeCat))return false;
-  const d=String(x.date||'');
+  if(activeCat!=='all'&&(x.type!=='expense'||getTxCat(x,x._sec).id!==activeCat))return false;
+  const d=x._date;
   if(bounds.from&&(!d||d<bounds.from))return false;
   if(bounds.to&&(!d||d>bounds.to))return false;
   const amt=+x.amount||0;
   if(minA!==null&&isFinite(minA)&&amt<minA)return false;
   if(maxA!==null&&isFinite(maxA)&&amt>maxA)return false;
   if(!q)return true;
-  const catName=x.type==='expense'?getTxCat(x,'transactions').name:'دخل';
-  const hay=(String(x.title||'')+' '+String(x.note||'')+' '+d+' '+catName).toLowerCase();
+  const catName=x.type==='expense'?getTxCat(x,x._sec).name:'دخل';
+  const secLbl=x._paidItem&&PAID_SEC_META[x._sec]?PAID_SEC_META[x._sec].lbl:'';
+  const hay=(String(x.title||'')+' '+String(x.note||'')+' '+x._dispDate+' '+catName+' '+secLbl).toLowerCase();
   return hay.includes(q);
  });
- if(txAdv.sort==='oldest')list=[...list].sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')));
+ if(txAdv.sort==='oldest')list=[...list].sort((a,b)=>String(a._dispDate||'').localeCompare(String(b._dispDate||'')));
  else if(txAdv.sort==='high')list=[...list].sort((a,b)=>(+b.amount||0)-(+a.amount||0));
- else if(txAdv.sort==='low')list=[...list].sort((a,b)=>(+a.amount||0)-(+a.amount||0));
+ else if(txAdv.sort==='low')list=[...list].sort((a,b)=>(+a.amount||0)-(+b.amount||0));
+ else list=[...list].sort((a,b)=>String(b._dispDate||'').localeCompare(String(a._dispDate||'')));
  return list;
 }
 window.setTxDatePreset=p=>{
  txAdv.datePreset=p;
  if(p!=='custom'){txAdv.dateFrom='';txAdv.dateTo=''}
+ renderSection('transactions');
+};
+window.toggleTxPacePreset=p=>{
+ txAdv.datePreset=(txAdv.datePreset===p?'all':p);
+ txAdv.dateFrom='';txAdv.dateTo='';
  renderSection('transactions');
 };
 window.clearTxAdv=()=>{
@@ -3030,6 +3065,14 @@ window.toggleTxAdv=()=>{
  if(b){b.classList.toggle('open',txAdv.open);b.setAttribute('aria-expanded',txAdv.open?'true':'false')}
 };
 function renderTxCardHtml(x){
+ if(x._paidItem){
+  const pm=PAID_SEC_META[x._sec]||{ico:'✅',lbl:'مسدّد'};
+  const catObj=getTxCat(x,x._sec);
+  const catBadge=catObj?` <span class="cat-pill" style="border-color:${catObj.color}44">${catObj.icon} ${esc(catObj.name)}</span>`:'';
+  const rcptBtn=x.hasReceipt?`<button type="button" class="rcpt-btn" onclick="openReceiptViewer('${x._sec}','${x.id}')">🧾 إيصال</button>`:'';
+  const dtTxt=x._dispDate?dateText(new Date(x._dispDate+'T00:00:00')):'تم السداد';
+  return `<div class="item"><div class="item-main"><b>${pm.ico} ${esc(x.title)}</b> <span class="src-pill">${pm.lbl}</span>${catBadge}<br><span class="small">${dtTxt}${x.note?' • '+esc(x.note):''}</span></div><div class="item-side"><div class="actions">${rcptBtn}<button type="button" onclick="openForm('${x._sec}','${x.id}')">تعديل</button><button type="button" onclick="switchTab('${x._sec}')">القسم ◂</button></div><div class="amount expense">− ${fmt(x.amount)}</div></div></div>`;
+ }
  const sign=x.type==='income'?'+ ':'− ',cls=x.type==='income'?'income':'expense';
  const catObj=x.type==='expense'?getTxCat(x,'transactions'):null;
  const catBadge=catObj?` <span class="cat-pill" style="border-color:${catObj.color}44">${catObj.icon} ${esc(catObj.name)}</span>`:'';
@@ -3100,7 +3143,7 @@ function renderSection(key){
   const paidAll=SPEND_SECS.reduce((s,sec)=>s+sum((db[sec]||[]).filter(x=>x.paid&&!x.archived)),0);
   const totalSpent=exp+paidAll;
   const pace=calcRecentSpend();
-  const cntLbl=(n,emptyTxt)=>n?(n===1?'عملية واحدة':(n===2?'عمليتان':n+' عمليات')):emptyTxt;
+  const cntLbl=(n,emptyTxt)=>n?(n===1?'عملية واحدة':(n===2?'عمليتان':(n<=10?n+' عمليات':n+' عملية'))):emptyTxt;
   const todaySub=cntLbl(pace.todayCnt,'بدون صرف 👍');
   const yestSub=cntLbl(pace.yestCnt,'بدون صرف');
   const diff=Math.round((pace.todaySum-pace.yestSum)*100)/100;
@@ -3113,23 +3156,23 @@ function renderSection(key){
   const paceBar=`<div class="tx-pace-bar" aria-label="مقارنة صرف اليوم وأمس والأسبوع">
    <div class="tx-pace-split">
     <div class="tx-pace-halves">
-     <div class="tx-pace-half">
+     <button type="button" class="tx-pace-half${txAdv.datePreset==='today'?' on':''}" onclick="toggleTxPacePreset('today')" aria-pressed="${txAdv.datePreset==='today'}" title="عرض عمليات اليوم">
       <div class="tx-pace-top"><span>📅 صرفت اليوم</span></div>
       <b class="${pace.todaySum>0?'spent':''}">${fmt(pace.todaySum)}</b>
       <span class="tx-pace-sub">${todaySub}</span>
-     </div>
-     <div class="tx-pace-half yest">
+     </button>
+     <button type="button" class="tx-pace-half yest${txAdv.datePreset==='yesterday'?' on':''}" onclick="toggleTxPacePreset('yesterday')" aria-pressed="${txAdv.datePreset==='yesterday'}" title="عرض عمليات أمس">
       <div class="tx-pace-top"><span>🕒 صرفت أمس</span></div>
       <b class="${pace.yestSum>0?'spent':''}">${fmt(pace.yestSum)}</b>
       <span class="tx-pace-sub">${yestSub}</span>
-     </div>
+     </button>
     </div>
     <div class="tx-pace-cmp ${cmpCls}">${cmpTxt}</div>
    </div>
-   <div class="tx-pace-week">
+   <button type="button" class="tx-pace-week${txAdv.datePreset==='week'?' on':''}" onclick="toggleTxPacePreset('week')" aria-pressed="${txAdv.datePreset==='week'}" title="عرض عمليات آخر 7 أيام">
     <span class="pw-l">📆 هذا الأسبوع (7 أيام)</span>
     <span class="pw-r"><b class="${pace.weekSum>0?'spent':''}">${fmt(pace.weekSum)}</b><span class="tx-pace-sub">• ${weekSub}</span></span>
-   </div>
+   </button>
   </div>`;
   const catChips=txFilter!=='income'?`<div class="cat-chips" role="group" aria-label="تصفية حسب الفئة">
    <button type="button" class="${activeCat==='all'?'active':''}" onclick="setSecCatFilter('transactions','all')">كل الفئات</button>
@@ -3148,7 +3191,7 @@ function renderSection(key){
   <div id="txAdvPanel" class="tx-adv-panel${txAdv.open?' open':''}" role="region" aria-label="خيارات التصفية المتقدمة">
    <span class="tx-adv-lbl">📅 التاريخ / الفترة</span>
    <div class="tx-adv-pills">
-    ${[['all','الكل'],['today','اليوم'],['week','آخر 7 أيام'],['month','هذا الشهر'],['custom','تاريخ محدد']].map(([v,t])=>`<button type="button" class="${txAdv.datePreset===v?'active':''}" onclick="setTxDatePreset('${v}')">${t}</button>`).join('')}
+    ${[['all','الكل'],['today','اليوم'],['yesterday','أمس'],['week','آخر 7 أيام'],['month','هذا الشهر'],['custom','تاريخ محدد']].map(([v,t])=>`<button type="button" class="${txAdv.datePreset===v?'active':''}" onclick="setTxDatePreset('${v}')">${t}</button>`).join('')}
    </div>
    <div class="tx-adv-grid2" id="txCustomDateRow" style="${showCustomDates?'':'display:none'}">
     <div><label for="txDateFrom">من تاريخ</label><input id="txDateFrom" type="date" value="${esc(txAdv.dateFrom)}"></div>
@@ -4303,7 +4346,7 @@ function renderSmsPreview(){
   return;
  }
  smsSaveBtn.disabled=false;
- smsSaveBtn.textContent=smsParsed.length===1?'✅ حفظ العملية في الحركات':'✅ حفظ '+smsParsed.length+' عمليات في الحركات';
+ smsSaveBtn.textContent=smsParsed.length===1?'✅ حفظ العملية في الحركات':(smsParsed.length===2?'✅ حفظ عمليتين في الحركات':'✅ حفظ '+smsParsed.length+(smsParsed.length<=10?' عمليات':' عملية')+' في الحركات');
  smsPreview.innerHTML=smsParsed.map((tx,i)=>{
   const cObj=tx.type==='expense'?getTxCat(tx):null;
   return `
