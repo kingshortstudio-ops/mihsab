@@ -533,9 +533,19 @@ html[data-theme="dark"] .share-app-btn{background:#123c30;border-color:#34d399;c
 /* v3.1: Daily Allowance, Privacy Mask, IBAN & WhatsApp Qatta Reminder */
 .icon-btn.active{background:#065f46;border-color:#065f46;color:#fff}
 html[data-theme="dark"] .icon-btn.active{background:#10b981;border-color:#10b981;color:#04241a}
-.wallet-daily{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:6px 10px;margin:0 0 8px;font-size:.74rem;font-weight:700;color:#ecfdf5}
-.wallet-daily b{font-size:.84rem;font-weight:900;color:#fef08a;white-space:nowrap}
+.wallet-daily{display:flex;flex-direction:column;gap:5px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:8px 11px;margin:0 0 8px;font-size:.75rem;font-weight:700;color:#ecfdf5}
+.wallet-daily.row-only{flex-direction:row;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.wallet-daily-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.wallet-daily b{font-size:.86rem;font-weight:900;color:#fef08a;white-space:nowrap}
+.wallet-daily-prog{height:5px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
+.wallet-daily-prog span{display:block;height:100%;border-radius:999px;background:#fde047;transition:width .25s ease}
+.wallet-daily.over .wallet-daily-prog span{background:#fda4af}
+.wallet-daily-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:.73rem;font-weight:800;color:#ecfdf5}
+.wallet-daily .wd-tag{background:rgba(251,191,36,.22);color:#fef08a;border-radius:999px;padding:2px 8px;font-size:.69rem;font-weight:900;white-space:nowrap}
 .wallet-daily.warn{background:rgba(251,191,36,.22);border-color:rgba(251,191,36,.4)}
+.wallet-daily.over{background:rgba(225,29,72,.26);border-color:rgba(253,164,175,.42);color:#ffe4e6}
+.wallet-daily.over .wallet-daily-foot{color:#ffe4e6}
+.wallet-daily.over .wd-tag{background:rgba(253,164,175,.25);color:#ffe4e6}
 .iban-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface);border:1px dashed var(--border);border-radius:12px;padding:8px 11px;margin:8px 0;font-size:.78rem}
 .iban-bar-txt{min-width:0;overflow-wrap:anywhere;color:var(--muted);font-weight:700}
 .iban-bar-txt b{color:var(--text);direction:ltr;unicode-bidi:embed}
@@ -546,6 +556,7 @@ html[data-theme="dark"] .actions .wa-rem-btn{background:#123c26;border-color:#22
 html.privacy-mask .wallet-main,
 html.privacy-mask .wallet-sub,
 html.privacy-mask .wallet-daily b,
+html.privacy-mask .wallet-daily-foot,
 html.privacy-mask .wallet-pill b,
 html.privacy-mask .stat b,
 html.privacy-mask .amount,
@@ -3082,20 +3093,7 @@ function renderHome(){
   else if(diffPct>=2)cmpHtml=`<div class="wallet-cmp bad">📈 صرفت أكثر بـ ${diffPct}% عن ${esc(prevM.label)}</div>`;
   else cmpHtml=`<div class="wallet-cmp">⚖️ صرفك مطابق تقريبًا لشهر ${esc(prevM.label)}</div>`;
  }
- let dailyHtml='';
- const da=calcDailyAllowance(afterCommit,SAUDI,db.transactions);
- if(da){
-  if(da.today){
-   dailyHtml=`<div class="wallet-daily"><span>🎉 اليوم موعد نزول ${esc(da.label)}</span><button type="button" class="wallet-inc-btn" style="min-height:26px;padding:2px 9px;font-size:.7rem" onclick="openForm('transactions',null,'income','${esc(da.label)}')">+ سجّل نزوله</button></div>`;
-  }else if(inc>0){
-   const dTxt=da.days===1?'يوم واحد':(da.days===2?'يومين':(da.days<=10?da.days+' أيام':da.days+' يومًا'));
-   const lblTxt=da.nextCycle?(da.label+' القادم'):da.label;
-   dailyHtml=afterCommit>0
-    ?`<div class="wallet-daily"><span>📆 المسموح يوميًا لحد ${esc(lblTxt)} (${dTxt})</span><b>${fmt(da.perDay)} / يوم</b></div>`
-    :`<div class="wallet-daily warn"><span>⚠️ المتبقي بعد الالتزامات نفد (باقي ${dTxt} على ${esc(lblTxt)})</span><b>0 ر.س / يوم</b></div>`;
-  }
- }
- let streakHtml='';
+ let dailyHtml='',streakHtml='';
  {
   const nowD=new Date();
   const todayStr=dateIso(nowD);
@@ -3112,34 +3110,65 @@ function renderHome(){
     byDay[x.paidDate]=(byDay[x.paidDate]||0)+(+x.amount);
    }
   })});
+  const todaySpend=Math.round((byDay[todayStr]||0)*100)/100;
+  const da=calcDailyAllowance(afterCommit,SAUDI,db.transactions);
+  let noSpend=0,inBud=0;
   if(earliestStr){
    const d0=new Date(earliestStr+'T00:00:00'),dNow=new Date(todayStr+'T00:00:00');
    const spanDays=Math.min(30,Math.max(1,Math.round((dNow-d0)/86400000)+1));
-   const perDay=da&&!da.today&&inc>0&&afterCommit>0?da.perDay:0;
-   const todaySpend=Math.round((byDay[todayStr]||0)*100)/100;
-   let noSpend=0,inBud=0;
    for(let off=0;off<spanDays;off++){
     const k=dateIso(new Date(nowD.getFullYear(),nowD.getMonth(),nowD.getDate()-off));
     if((byDay[k]||0)===0)noSpend++;else break;
    }
-   if(perDay>0){
+   const refPerDay=da&&!da.today&&inc>0?Math.max(0,(afterCommit+todaySpend)/Math.max(1,da.days)):0;
+   if(refPerDay>0){
     for(let off=0;off<spanDays;off++){
      const k=dateIso(new Date(nowD.getFullYear(),nowD.getMonth(),nowD.getDate()-off));
-     if((byDay[k]||0)<=perDay)inBud++;else break;
+     if((byDay[k]||0)<=refPerDay)inBud++;else break;
     }
    }
-   const arDays=n=>n===2?'يومان':(n<=10?n+' أيام':n+' يومًا');
-   if(noSpend>=2){
-    streakHtml=`<div class="wallet-streak"><span>🔥 ${arDays(noSpend)} متتالية بدون صرف</span><span class="st-badge">كفو 💪</span></div>`;
-   }else if(todaySpend===0&&(inc>0||Object.keys(byDay).length>0)){
-    streakHtml=`<div class="wallet-streak"><span>✨ يوم بدون صرف حتى الآن — استمر!</span><span class="st-badge">🔥 1 يوم</span></div>`;
-   }else if(perDay>0&&inBud>=2){
-    streakHtml=`<div class="wallet-streak"><span>🔥 ${arDays(inBud)} متتالية ضمن الميزانية اليومية</span><span class="st-badge">انضباط 👍</span></div>`;
-   }else if(perDay>0&&todaySpend<=perDay){
-    streakHtml=`<div class="wallet-streak"><span>✅ صرف اليوم (${fmt(todaySpend)}) ضمن المسموح اليومي</span><span class="st-badge">ممتاز 👍</span></div>`;
-   }else if(perDay>0&&todaySpend>perDay){
-    streakHtml=`<div class="wallet-streak over"><span>⚠️ صرف اليوم تجاوز المسموح بـ ${fmt(todaySpend-perDay)}</span><span class="st-badge">انتبه</span></div>`;
+  }
+  const arDays=n=>n===2?'يومان':(n<=10?n+' أيام':n+' يومًا');
+  if(da){
+   if(da.today){
+    dailyHtml=`<div class="wallet-daily row-only"><span>🎉 اليوم موعد نزول ${esc(da.label)}</span><button type="button" class="wallet-inc-btn" style="min-height:26px;padding:2px 9px;font-size:.7rem" onclick="openForm('transactions',null,'income','${esc(da.label)}')">+ سجّل نزوله</button></div>`;
+   }else if(inc>0){
+    const days=Math.max(1,da.days);
+    const dTxt=days===1?'يوم واحد':(days===2?'يومين':(days<=10?days+' أيام':days+' يومًا'));
+    const lblTxt=da.nextCycle?(da.label+' القادم'):da.label;
+    const startOfDayAvail=Math.round((afterCommit+todaySpend)*100)/100;
+    const todayBudget=Math.max(0,Math.round((startOfDayAvail/days)*100)/100);
+    const todayLeft=Math.round((todayBudget-todaySpend)*100)/100;
+    const tomorrowPerDay=days>1?Math.max(0,Math.round((afterCommit/(days-1))*100)/100):Math.max(0,Math.round(afterCommit*100)/100);
+    if(todayBudget<=0&&todaySpend===0){
+     dailyHtml=`<div class="wallet-daily warn row-only"><span>⚠️ المتبقي بعد الالتزامات نفد (باقي ${dTxt} على ${esc(lblTxt)})</span><b>0 ر.س / يوم</b></div>`;
+    }else{
+     const isOver=todayLeft<0;
+     const pctUsed=todayBudget>0?Math.min(100,Math.round((todaySpend/todayBudget)*100)):100;
+     let footTxt='',footTag='';
+     if(isOver){
+      footTxt='⚠️ زيادة عن المسموح بـ '+fmt(Math.abs(todayLeft))+' (صرفت '+fmt(todaySpend)+')';
+      footTag=days>1?('غدًا '+fmt(tomorrowPerDay)+'/يوم'):'انتبه';
+     }else if(todaySpend===0){
+      footTxt='✨ باقي لك اليوم: '+fmt(todayBudget)+' (لم تصرف بعد)';
+      footTag=noSpend>=2?('🔥 '+arDays(noSpend)+' بدون صرف'):(days>1?('يرتفع غدًا '+fmt(tomorrowPerDay)):'كفو 💪');
+     }else if(todayLeft===0){
+      footTxt='✅ استهلكت مسموح اليوم بالكامل (باقي 0 ر.س)';
+      footTag=inBud>=2?('🔥 '+arDays(inBud)+' انضباط'):'مضبوط 👍';
+     }else{
+      footTxt='✅ باقي لك اليوم: '+fmt(todayLeft)+' (صرفت '+fmt(todaySpend)+')';
+      footTag=days>1?('يرتفع غدًا '+fmt(tomorrowPerDay)):(inBud>=2?('🔥 '+arDays(inBud)+' انضباط'):'ممتاز 👍');
+     }
+     dailyHtml=`<div class="wallet-daily${isOver?' over':''}">
+      <div class="wallet-daily-head"><span>📆 المسموح اليوم (${esc(lblTxt)} • ${dTxt})</span><b>${fmt(todayBudget)}</b></div>
+      <div class="wallet-daily-prog" aria-hidden="true"><span style="width:${pctUsed}%"></span></div>
+      <div class="wallet-daily-foot"><span>${footTxt}</span><span class="wd-tag">${footTag}</span></div>
+     </div>`;
+    }
    }
+  }
+  if(!dailyHtml&&earliestStr&&noSpend>=2){
+   streakHtml=`<div class="wallet-streak"><span>🔥 ${arDays(noSpend)} متتالية بدون صرف</span><span class="st-badge">كفو 💪</span></div>`;
   }
  }
  const wc=document.getElementById('walletCard');
