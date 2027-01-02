@@ -4996,7 +4996,7 @@ function calcQattaShares(total,count,includeSelf,namesRaw){
  for(let i=0;i<othersCount;i++){
   shares.push({person:parsedNames[i]||('شخص '+(i+1)),amount:share});
  }
- return {share,othersCount,owedTotal:Math.round(share*othersCount*100)/100,shares};
+ return {count:c,share,othersCount,owedTotal:Math.round(share*othersCount*100)/100,shares};
 }
 function renderQattaPreview(){
  const qItems=parseQattaItems(qtItemsEl.value);
@@ -5058,123 +5058,233 @@ function drawRRect(ctx,x,y,w,h,r){
  ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);
  ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
 }
+function drawMihsabMiniLogo(ctx,x,y,size){
+ ctx.save();
+ const lg=ctx.createLinearGradient(x,y,x+size,y+size);
+ lg.addColorStop(0,'#ffffff');lg.addColorStop(1,'#ecfdf5');
+ ctx.fillStyle=lg;
+ drawRRect(ctx,x,y,size,size,size*0.26);ctx.fill();
+ const s=size/64;
+ ctx.translate(x,y);ctx.scale(s,s);
+ ctx.fillStyle='#065f46';
+ ctx.beginPath();
+ ctx.arc(32,26,12,0,Math.PI*2);
+ ctx.fill();
+ ctx.beginPath();
+ ctx.moveTo(27.5,35);ctx.lineTo(21,49);ctx.lineTo(28.5,49);ctx.lineTo(35,36.5);ctx.closePath();
+ ctx.fill();
+ ctx.fillStyle='#ecfdf5';
+ ctx.beginPath();ctx.arc(32,26,5.2,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#f59e0b';
+ ctx.beginPath();ctx.arc(32,26,3.3,0,Math.PI*2);ctx.fill();
+ ctx.restore();
+}
+function arPeopleCount(n){
+ const c=Math.max(2,Math.round(+n||2));
+ if(c===2)return 'شخصين';
+ if(c<=10)return c+' أشخاص';
+ return c+' شخصًا';
+}
 function buildQattaCardCanvas(title,qItems,qTotal,count,share,namesList,ib){
  const W=1080;
+ const cNum=Math.max(2,Math.round(+count||2));
+ const pplWord=arPeopleCount(cNum);
  const showItems=qItems.slice(0,10);
  const extraItems=qItems.length-showItems.length;
- const hasNames=namesList&&namesList.length>0;
+ const cleanNames=(namesList||[]).filter(Boolean);
+ const hasNames=cleanNames.length>0;
  const hasIban=Boolean(ib&&ib.iban);
- const itemsH=showItems.length?(showItems.length*76+(extraItems>0?46:0)+28):0;
- const namesH=hasNames?94:0;
- const ibanH=hasIban?172:0;
- const H=Math.max(880,580+itemsH+namesH+ibanH+110);
+
+ // Exact symmetric vertical layout calculation (zero wasted blank space)
+ const cardX=58,cardY=326,cardW=W-116;
+ const padTop=38,padBot=38;
+ const itemsBlockH=showItems.length?(48+showItems.length*76+(extraItems>0?40:0)+18):0;
+ const notchGap=showItems.length?52:0;
+ const heroBoxH=172;
+ const namesBlockH=hasNames?88:0;
+ const ibanBlockH=hasIban?166:0;
+ const cardH=padTop+itemsBlockH+notchGap+heroBoxH+namesBlockH+ibanBlockH+padBot;
+ const H=cardY+cardH+128;
+
  const cv=document.createElement('canvas');
  cv.width=W;cv.height=H;
  const ctx=cv.getContext('2d');
  const fontFam='system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif';
 
- // Deep emerald background gradient
+ // Deep emerald luxury gradient background
  const bg=ctx.createLinearGradient(0,0,W,H);
- bg.addColorStop(0,'#065f46');bg.addColorStop(0.55,'#043d2e');bg.addColorStop(1,'#03241b');
+ bg.addColorStop(0,'#065f46');bg.addColorStop(0.5,'#04392b');bg.addColorStop(1,'#021d16');
  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
 
- // Subtle decorative golden & mint glow orbs
- const g1=ctx.createRadialGradient(160,120,20,160,120,300);
- g1.addColorStop(0,'rgba(251,191,36,0.22)');g1.addColorStop(1,'rgba(251,191,36,0)');
+ // Subtle decorative dot grid
+ ctx.fillStyle='rgba(255,255,255,0.035)';
+ for(let gx=36;gx<W;gx+=38){
+  for(let gy=36;gy<H;gy+=38){
+   ctx.beginPath();ctx.arc(gx,gy,1.6,0,Math.PI*2);ctx.fill();
+  }
+ }
+ // Soft golden & emerald ambient glows
+ const g1=ctx.createRadialGradient(140,120,10,140,120,310);
+ g1.addColorStop(0,'rgba(251,191,36,0.20)');g1.addColorStop(1,'rgba(251,191,36,0)');
  ctx.fillStyle=g1;ctx.fillRect(0,0,W,460);
- const g2=ctx.createRadialGradient(W-140,H-180,20,W-140,H-180,320);
+ const g2=ctx.createRadialGradient(W-130,H-160,10,W-130,H-160,340);
  g2.addColorStop(0,'rgba(52,211,153,0.18)');g2.addColorStop(1,'rgba(52,211,153,0)');
  ctx.fillStyle=g2;ctx.fillRect(0,H-500,W,500);
 
- // Top brand header
+ // Top glass header bar with real Mihsab geometric logo
  ctx.direction='rtl';
  ctx.textBaseline='middle';
- ctx.fillStyle='rgba(255,255,255,0.14)';
- drawRRect(ctx,64,54,W-128,74,37);ctx.fill();
- ctx.fillStyle='#ffffff';ctx.font='900 34px '+fontFam;ctx.textAlign='right';
- ctx.fillText('مِحساب  •  تفاصيل القطّة 🤝',W-96,91);
+ ctx.fillStyle='rgba(255,255,255,0.11)';
+ drawRRect(ctx,58,46,W-116,78,24);ctx.fill();
+ ctx.strokeStyle='rgba(255,255,255,0.18)';ctx.lineWidth=1.5;ctx.stroke();
+
+ drawMihsabMiniLogo(ctx,W-128,60,50);
+ ctx.fillStyle='#ffffff';ctx.font='900 32px '+fontFam;ctx.textAlign='right';
+ ctx.fillText('مِحساب',W-144,86);
+ ctx.fillStyle='#a7f3d0';ctx.font='700 22px '+fontFam;
+ ctx.fillText('•  فاتورة قطّة',W-255,86);
+
  const now=new Date();
- const dtStr=dateText(now)+(hijriShort(now)?' • '+hijriShort(now):'');
- ctx.fillStyle='#d1fae5';ctx.font='700 22px '+fontFam;ctx.textAlign='left';
- ctx.fillText(dtStr,96,91);
+ const dtStr=dateText(now)+(hijriShort(now)?'  •  '+hijriShort(now):'');
+ ctx.fillStyle='#d1fae5';ctx.font='700 21px '+fontFam;ctx.textAlign='left';
+ ctx.fillText(dtStr,84,86);
 
- // Title + People pill
- ctx.fillStyle='#ffffff';ctx.font='900 50px '+fontFam;ctx.textAlign='center';
- ctx.fillText(title.slice(0,38),W/2,192);
- ctx.fillStyle='rgba(251,191,36,0.22)';
- drawRRect(ctx,W/2-150,236,300,52,26);ctx.fill();
- ctx.strokeStyle='rgba(251,191,36,0.55)';ctx.lineWidth=2;ctx.stroke();
- ctx.fillStyle='#fde68a';ctx.font='900 26px '+fontFam;
- ctx.fillText('👥 عدد الأشخاص: '+count,W/2,263);
+ // Hero Title + Auto-sized golden people pill
+ ctx.fillStyle='#ffffff';ctx.font='900 52px '+fontFam;ctx.textAlign='center';
+ ctx.fillText(title.slice(0,36),W/2,190);
 
- // Main White Elevated Card
- const cardX=64,cardY=322,cardW=W-128,cardH=H-cardY-112;
+ const pillTxt='👥 المقسّمة على '+pplWord;
+ ctx.font='800 25px '+fontFam;
+ const pillW=Math.max(250,Math.min(W-180,Math.ceil(ctx.measureText(pillTxt).width)+68));
+ ctx.fillStyle='rgba(251,191,36,0.18)';
+ drawRRect(ctx,W/2-pillW/2,238,pillW,52,26);ctx.fill();
+ ctx.strokeStyle='rgba(251,191,36,0.52)';ctx.lineWidth=2;ctx.stroke();
+ ctx.fillStyle='#fde68a';
+ ctx.fillText(pillTxt,W/2,265);
+
+ // Main White Elevated Receipt Card with shadow
+ ctx.save();
+ ctx.shadowColor='rgba(0,0,0,0.34)';ctx.shadowBlur=44;ctx.shadowOffsetY=18;
  ctx.fillStyle='#ffffff';
- drawRRect(ctx,cardX,cardY,cardW,cardH,36);ctx.fill();
+ drawRRect(ctx,cardX,cardY,cardW,cardH,34);ctx.fill();
+ ctx.restore();
 
- let y=cardY+42;
- // Itemized rows
+ let y=cardY+padTop;
+
+ // Itemized rows with numbered emerald badges
  if(showItems.length){
-  showItems.forEach(it=>{
-   ctx.fillStyle='#f3f7f5';
-   drawRRect(ctx,cardX+34,y,cardW-68,62,18);ctx.fill();
-   ctx.fillStyle='#12312c';ctx.font='800 28px '+fontFam;ctx.textAlign='right';
-   ctx.fillText('• '+it.title.slice(0,34),cardX+cardW-60,y+32);
+  ctx.fillStyle='#065f46';ctx.font='900 24px '+fontFam;ctx.textAlign='right';
+  ctx.fillText('📋 تفاصيل البنود',cardX+cardW-38,y+16);
+  const cntBadge=qItems.length+(qItems.length===1?' بند':(qItems.length===2?' بندان':(qItems.length<=10?' بنود':' بندًا')));
+  ctx.fillStyle='#e6f4f1';
+  drawRRect(ctx,cardX+38,y-2,132,36,18);ctx.fill();
+  ctx.fillStyle='#065f46';ctx.font='800 20px '+fontFam;ctx.textAlign='center';
+  ctx.fillText(cntBadge,cardX+104,y+16);
+  y+=48;
+
+  showItems.forEach((it,idx)=>{
+   ctx.fillStyle=idx%2===0?'#f5faf8':'#ffffff';
+   drawRRect(ctx,cardX+34,y,cardW-68,64,18);ctx.fill();
+   ctx.strokeStyle='#e2eeea';ctx.lineWidth=1.5;ctx.stroke();
+   // Number circle on right
+   ctx.fillStyle='#e6f4f1';
+   ctx.beginPath();ctx.arc(cardX+cardW-66,y+32,18,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle='#065f46';ctx.font='900 20px '+fontFam;ctx.textAlign='center';
+   ctx.fillText(String(idx+1),cardX+cardW-66,y+33);
+   // Item title
+   ctx.fillStyle='#12312c';ctx.font='800 27px '+fontFam;ctx.textAlign='right';
+   ctx.fillText(it.title.slice(0,32),cardX+cardW-98,y+33);
+   // Item amount
    ctx.fillStyle='#065f46';ctx.font='900 28px '+fontFam;ctx.textAlign='left';
-   ctx.fillText(fmt(it.amount),cardX+60,y+32);
+   ctx.fillText(fmt(it.amount),cardX+58,y+33);
    y+=76;
   });
   if(extraItems>0){
-   ctx.fillStyle='#47635c';ctx.font='700 23px '+fontFam;ctx.textAlign='center';
-   ctx.fillText('+ '+extraItems+' بنود أخرى',W/2,y+14);
-   y+=46;
+   ctx.fillStyle='#47635c';ctx.font='700 22px '+fontFam;ctx.textAlign='center';
+   ctx.fillText('+ '+extraItems+' بنود أخرى',W/2,y+12);
+   y+=40;
   }
-  y+=14;
+  y+=18;
+
+  // Ticket perforation divider + scalloped side notches
+  const notchY=y+24;
+  ctx.strokeStyle='#cbd9d4';ctx.lineWidth=2.5;ctx.setLineDash([10,9]);
+  ctx.beginPath();ctx.moveTo(cardX+28,notchY);ctx.lineTo(cardX+cardW-28,notchY);ctx.stroke();
+  ctx.setLineDash([]);
+  // Side cutouts matching background
+  ctx.fillStyle='#043528';
+  ctx.beginPath();ctx.arc(cardX,notchY,18,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(cardX+cardW,notchY,18,0,Math.PI*2);ctx.fill();
+  y+=notchGap;
  }
 
- // Hero Total & Per-Person Box
- const totGrad=ctx.createLinearGradient(cardX+34,y,cardX+cardW-34,y+156);
- totGrad.addColorStop(0,'#065f46');totGrad.addColorStop(1,'#043d2e');
+ // Hero Two-Column Total & Per-Person Box
+ const totGrad=ctx.createLinearGradient(cardX+34,y,cardX+cardW-34,y+heroBoxH);
+ totGrad.addColorStop(0,'#065f46');totGrad.addColorStop(1,'#04392b');
  ctx.fillStyle=totGrad;
- drawRRect(ctx,cardX+34,y,cardW-68,156,26);ctx.fill();
- ctx.fillStyle='#a7f3d0';ctx.font='800 24px '+fontFam;ctx.textAlign='right';
- ctx.fillText('الإجمالي (÷ '+count+' أشخاص)',cardX+cardW-68,y+52);
+ drawRRect(ctx,cardX+34,y,cardW-68,heroBoxH,26);ctx.fill();
+ ctx.strokeStyle='rgba(251,191,36,0.40)';ctx.lineWidth=2;ctx.stroke();
+
+ // Subtle vertical center divider
+ ctx.strokeStyle='rgba(255,255,255,0.18)';ctx.lineWidth=2;ctx.setLineDash([7,7]);
+ ctx.beginPath();ctx.moveTo(W/2,y+26);ctx.lineTo(W/2,y+heroBoxH-26);ctx.stroke();
+ ctx.setLineDash([]);
+
+ // Right Half: Grand Total
+ const rightCenter=W/2+(cardW-68)/4;
+ const leftCenter=W/2-(cardW-68)/4;
+ ctx.textAlign='center';
+ ctx.fillStyle='#a7f3d0';ctx.font='800 23px '+fontFam;
+ ctx.fillText('الإجمالي الكلّي',rightCenter,y+44);
  ctx.fillStyle='#ffffff';ctx.font='900 42px '+fontFam;
- ctx.fillText(fmt(qTotal),cardX+cardW-68,y+106);
+ ctx.fillText(fmt(qTotal),rightCenter,y+96);
+ ctx.fillStyle='#d1fae5';ctx.font='700 20px '+fontFam;
+ ctx.fillText('مقسّم على '+pplWord,rightCenter,y+138);
 
- ctx.fillStyle='#fde68a';ctx.font='800 24px '+fontFam;ctx.textAlign='left';
- ctx.fillText('المطلوب من كل شخص',cardX+68,y+52);
- ctx.fillStyle='#fef08a';ctx.font='900 54px '+fontFam;
- ctx.fillText(fmt(share),cardX+68,y+108);
- y+=186;
+ // Left Half: Per Person Share (Gold Spotlight)
+ ctx.fillStyle='#fde68a';ctx.font='800 23px '+fontFam;
+ ctx.fillText('المطلوب من كل شخص',leftCenter,y+44);
+ ctx.fillStyle='#fef08a';ctx.font='900 50px '+fontFam;
+ ctx.fillText(fmt(share),leftCenter,y+102);
+ ctx.fillStyle='#a7f3d0';ctx.font='700 19px '+fontFam;
+ ctx.fillText('نصيب الفرد الواحد ✓',leftCenter,y+142);
+ y+=heroBoxH;
 
- // Participants list
+ // Participants Pills Bar
  if(hasNames){
+  y+=22;
   ctx.fillStyle='#ecfdf5';
   drawRRect(ctx,cardX+34,y,cardW-68,66,18);ctx.fill();
-  ctx.fillStyle='#065f46';ctx.font='800 25px '+fontFam;ctx.textAlign='center';
-  const joined=namesList.slice(0,8).join('  •  ')+(namesList.length>8?' …':'');
-  ctx.fillText('الأشخاص: '+joined,W/2,y+34);
-  y+=90;
+  ctx.strokeStyle='#b7e4d6';ctx.lineWidth=1.5;ctx.stroke();
+  ctx.fillStyle='#065f46';ctx.font='800 24px '+fontFam;ctx.textAlign='center';
+  const joined=cleanNames.slice(0,7).join('  •  ')+(cleanNames.length>7?' …':'');
+  ctx.fillText('المشاركون:  '+joined,W/2,y+34);
+  y+=66;
  }
 
- // Saved IBAN box
+ // Saved IBAN Card
  if(hasIban){
+  y+=22;
   ctx.fillStyle='#f8fafc';
   drawRRect(ctx,cardX+34,y,cardW-68,144,22);ctx.fill();
-  ctx.strokeStyle='#a7f3d0';ctx.lineWidth=3;ctx.setLineDash([10,8]);ctx.stroke();ctx.setLineDash([]);
-  ctx.fillStyle='#065f46';ctx.font='900 25px '+fontFam;ctx.textAlign='center';
+  ctx.strokeStyle='#86efac';ctx.lineWidth=2.5;ctx.setLineDash([10,8]);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#065f46';ctx.font='900 24px '+fontFam;ctx.textAlign='center';
   const bankTitle='🏦 بيانات التحويل'+(ib.bank?' — '+ib.bank:'')+(ib.name?' ('+ib.name+')':'');
-  ctx.fillText(bankTitle.slice(0,50),W/2,y+44);
+  ctx.fillText(bankTitle.slice(0,48),W/2,y+44);
   ctx.direction='ltr';
-  ctx.fillStyle='#0f172a';ctx.font='900 32px monospace';
+  ctx.fillStyle='#0f172a';ctx.font='900 31px monospace';
   ctx.fillText(ib.iban,W/2,y+102);
   ctx.direction='rtl';
+  y+=144;
  }
 
- // Branded viral footer
- ctx.fillStyle='#a7f3d0';ctx.font='800 24px '+fontFam;ctx.textAlign='center';
- ctx.fillText('✨ صُمّمت عبر تطبيق مِحساب المجاني  •  kingshortstudio-ops.github.io/mihsab',W/2,H-54);
+ // Clean 2-Line Branded Footer (no BiDi collision)
+ ctx.textAlign='center';
+ ctx.fillStyle='#d1fae5';ctx.font='800 23px '+fontFam;
+ ctx.fillText('تم تصميم الفاتورة عبر تطبيق مِحساب المجاني',W/2,H-78);
+ ctx.direction='ltr';
+ ctx.fillStyle='#fde68a';ctx.font='700 21px '+fontFam;
+ ctx.fillText('kingshortstudio-ops.github.io/mihsab',W/2,H-40);
  return cv;
 }
 document.getElementById('qattaImgBtn').onclick=async()=>{
@@ -5183,7 +5293,7 @@ document.getElementById('qattaImgBtn').onclick=async()=>{
  const qTotal=Math.round((+qtTotalEl.value||0)*100)/100;
  const res=calcQattaShares(qTotal,qtCountEl.value,qtSelfEl.checked,qtNamesEl.value);
  if(!res){toast('أدخل الإجمالي وعدد الأشخاص أولًا لتصميم البطاقة');return}
- const names=res.shares.map(s=>s.person);
+ const names=qtSelfEl.checked?['أنا',...res.shares.map(s=>s.person)]:res.shares.map(s=>s.person);
  const cv=buildQattaCardCanvas(title,qItems,qTotal,res.count,res.share,names,ibanInfo);
  const dataUrl=cv.toDataURL('image/png');
  const fname='mihsab-qatta-'+dateIso(new Date())+'.png';
