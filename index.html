@@ -1968,6 +1968,11 @@ html[data-theme="dark"] .fl-types button.active{background:#10b981;border-color:
    <button type="button" data-cht="5000">5,000 ر.س</button>
    <button type="button" data-cht="10000">10,000 ر.س</button>
   </div>
+  <div class="uname-row" style="margin:0 0 8px">
+   <label for="chCustomInput">💰 مبلغك الخاص:</label>
+   <input id="chCustomInput" type="number" min="30" max="1000000" step="50" inputmode="numeric" placeholder="مثلاً: 500 أو 2500 أو 7000">
+   <button type="button" id="chCustomApplyBtn">تطبيق</button>
+  </div>
   <div id="chHeroBox" class="ch-hero"></div>
   <div id="chGrid" class="ch-grid" aria-label="شبكة مربعات تحدي التوفير"></div>
   <div class="zk-actions">
@@ -2965,9 +2970,10 @@ try{subsList=sanitizeSubsArr(JSON.parse(localStorage.getItem(SUBS_KEY)))}catch(e
 const saveSubs=()=>{try{localStorage.setItem(SUBS_KEY,JSON.stringify(subsList))}catch(e){}};
 const CHALLENGE_KEY='mihsab-challenge-v1';
 const CHALLENGE_BASE_TILES=[10,15,20,20,20,25,25,25,30,30,30,30,30,35,35,35,35,35,35,40,40,40,40,40,45,45,45,45,50,50];
-const CHALLENGE_TARGETS=[1000,3000,5000,10000];
+const CHALLENGE_MIN=30,CHALLENGE_MAX=1000000;
 function sanitizeChallengeObj(raw){
- const target=raw&&CHALLENGE_TARGETS.includes(+raw.target)?+raw.target:1000;
+ const rawT=Math.round(+(raw&&raw.target));
+ const target=isFinite(rawT)&&rawT>=CHALLENGE_MIN&&rawT<=CHALLENGE_MAX?rawT:1000;
  const done=raw&&Array.isArray(raw.done)?[...new Set(raw.done.map(Number).filter(n=>Number.isInteger(n)&&n>=0&&n<30))]:[];
  return {target,done};
 }
@@ -2975,8 +2981,21 @@ let challengeState={target:1000,done:[]};
 try{challengeState=sanitizeChallengeObj(JSON.parse(localStorage.getItem(CHALLENGE_KEY)))}catch(e){}
 const saveChallenge=()=>{try{localStorage.setItem(CHALLENGE_KEY,JSON.stringify(challengeState))}catch(e){}};
 function getChallengeTiles(target=challengeState.target){
- const mult=target/1000;
- return CHALLENGE_BASE_TILES.map(v=>Math.round(v*mult));
+ const t=Math.max(CHALLENGE_MIN,Math.min(CHALLENGE_MAX,Math.round(+target||1000)));
+ const step=(t>=300&&t%5===0)?5:1;
+ const tiles=CHALLENGE_BASE_TILES.map(v=>Math.max(step,Math.round((v*t/1000)/step)*step));
+ let diff=t-tiles.reduce((a,b)=>a+b,0);
+ let guard=0;
+ while(diff!==0&&guard<2000){
+  const dir=diff>0?step:-step;
+  for(let i=tiles.length-1;i>=0&&diff!==0;i--){
+   if(dir<0&&tiles[i]+dir<step)continue;
+   tiles[i]+=dir;
+   diff-=dir;
+  }
+  guard++;
+ }
+ return tiles.sort((a,b)=>a-b);
 }
 function calcChallengeProgress(){
  const tiles=getChallengeTiles(challengeState.target);
@@ -6566,10 +6585,13 @@ debtPlanDlg.addEventListener('click',e=>{if(e.target===debtPlanDlg)debtPlanDlg.c
 const challengeDlg=document.getElementById('challengeDlg');
 const chHeroBox=document.getElementById('chHeroBox');
 const chGridEl=document.getElementById('chGrid');
+const chCustomInput=document.getElementById('chCustomInput');
+const chCustomApplyBtn=document.getElementById('chCustomApplyBtn');
 function renderChallengeModal(){
  const cp=calcChallengeProgress();
  const rem=Math.max(0,cp.target-cp.saved);
  document.querySelectorAll('#chTargets button').forEach(b=>b.classList.toggle('active',+b.dataset.cht===cp.target));
+ if(chCustomInput&&document.activeElement!==chCustomInput)chCustomInput.value=String(cp.target);
  chHeroBox.innerHTML=`
   <div class="ch-hero-top"><span>وفّرت حتى الآن (${cp.doneCount} / 30 مربع)</span><span>${cp.pct}%</span></div>
   <div class="ch-hero-amt">${fmt(cp.saved)} <span style="font-size:.82rem;font-weight:700;color:#d1fae5">من ${fmt(cp.target)}</span></div>
@@ -6579,10 +6601,21 @@ function renderChallengeModal(){
  chGridEl.innerHTML=cp.tiles.map((val,idx)=>{
   const isDone=doneSet.has(idx);
   return `<button type="button" class="ch-tile${isDone?' done':''}" data-ch-idx="${idx}" aria-pressed="${isDone}">
-   <span>${isDone?'✓ ':''}${val}</span>
+   <span>${isDone?'✓ ':''}${val.toLocaleString('en-US')}</span>
    <small>ر.س</small>
   </button>`;
  }).join('');
+}
+function setChallengeTarget(val,announce=false){
+ const next=Math.round(+val);
+ if(!isFinite(next)||next<CHALLENGE_MIN||next>CHALLENGE_MAX){
+  toast('أدخل مبلغًا بين '+CHALLENGE_MIN+' و '+CHALLENGE_MAX.toLocaleString('en-US')+' ر.س');
+  if(chCustomInput)chCustomInput.focus();
+  return;
+ }
+ challengeState.target=next;
+ saveChallenge();updateMoreCounts();renderChallengeModal();
+ if(announce)toast('تم ضبط تحدّي التوفير على '+fmt(next)+' 🏆');
 }
 window.openChallengeModal=()=>{
  closeMore();
@@ -6593,11 +6626,16 @@ const openChallengeBtn=document.getElementById('openChallengeBtn');
 if(openChallengeBtn)openChallengeBtn.onclick=openChallengeModal;
 document.getElementById('chTargets').addEventListener('click',e=>{
  const b=e.target.closest('button[data-cht]');if(!b)return;
- const next=+b.dataset.cht;
- if(!CHALLENGE_TARGETS.includes(next))return;
- challengeState.target=next;
- saveChallenge();updateMoreCounts();renderChallengeModal();
+ setChallengeTarget(+b.dataset.cht,false);
 });
+if(chCustomApplyBtn){
+ chCustomApplyBtn.onclick=()=>setChallengeTarget(chCustomInput.value,true);
+}
+if(chCustomInput){
+ chCustomInput.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){e.preventDefault();setChallengeTarget(chCustomInput.value,true)}
+ });
+}
 chGridEl.addEventListener('click',e=>{
  const tile=e.target.closest('button[data-ch-idx]');if(!tile)return;
  const idx=+tile.dataset.chIdx;
