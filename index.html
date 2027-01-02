@@ -866,6 +866,56 @@ html[data-theme="dark"] .qatta-img-btn{background:linear-gradient(135deg,#10352b
 .uname-row input{flex:1;min-width:130px;margin:0;min-height:36px;padding:6px 10px;border-radius:9px;font-size:.82rem;background:var(--surface)}
 .uname-row button{min-height:36px;padding:6px 13px;border:0;border-radius:9px;background:#065f46;color:#fff;font-size:.78rem;font-weight:800;white-space:nowrap}
 html[data-theme="dark"] .uname-row button{background:#10b981;color:#04241a}
+/* v64: Subscriptions Tracker, Monthly Comparison KPIs & Smart Debt Payoff Planner */
+#subsDlg,#debtPlanDlg{width:min(94vw,510px);max-height:90vh;border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.28);overflow:hidden}
+.subs-hero{background:linear-gradient(135deg,#065f46,#0f766e);color:#fff;border-radius:15px;padding:13px 14px;margin:8px 0 10px;text-align:center}
+.subs-hero-lbl{font-size:.75rem;color:#d1fae5;font-weight:800}
+.subs-hero-yr{font-size:1.45rem;font-weight:900;color:#fef08a;margin:2px 0 6px}
+.subs-hero-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.subs-hero-pill{background:rgba(255,255,255,.13);border-radius:10px;padding:6px 8px}
+.subs-hero-pill span{display:block;font-size:.7rem;color:#d1fae5}
+.subs-hero-pill b{font-size:.9rem;font-weight:900;color:#fff}
+.subs-alert{margin:0 0 8px;padding:7px 10px;border-radius:10px;background:#fff7e6;border:1px solid #f3d38a;color:#92400e;font-size:.76rem;font-weight:800}
+html[data-theme="dark"] .subs-alert{background:#33270f;border-color:#8a6d2f;color:#fde68a}
+.subs-presets{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 8px}
+.subs-presets button{min-height:32px;padding:4px 9px;border:1px solid var(--border);border-radius:999px;background:var(--surface2);color:var(--text);font-size:.73rem;font-weight:800}
+.subs-presets button:hover{border-color:var(--brand)}
+.subs-form{background:var(--surface2);border:1px solid var(--border);border-radius:13px;padding:10px;margin-bottom:10px}
+.subs-form-grid{display:grid;grid-template-columns:1fr 96px;gap:7px}
+.subs-form-grid3{display:grid;grid-template-columns:1fr 1fr 84px;gap:7px;margin-top:6px}
+.subs-list{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.subs-card{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:10px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.subs-card.paused{opacity:.62;border-style:dashed}
+.subs-card-main{min-width:0;flex:1}
+.subs-card-main b{font-size:.86rem;color:var(--text)}
+.subs-card-meta{font-size:.72rem;color:var(--muted);margin-top:2px;line-height:1.45}
+.subs-card-acts{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.subs-card-acts button{min-height:32px;padding:4px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface2);color:var(--text);font-size:.72rem;font-weight:800}
+.subs-card-acts button.del{color:var(--danger)}
+.subs-due-tag{display:inline-block;padding:1px 7px;border-radius:999px;font-size:.67rem;font-weight:800;background:#ecfdf5;color:#065f46;margin-inline-start:4px}
+.subs-due-tag.soon{background:#fef3c7;color:#92400e}
+html[data-theme="dark"] .subs-due-tag{background:#0e2f26;color:#6ee7b7}
+html[data-theme="dark"] .subs-due-tag.soon{background:#423110;color:#fde68a}
+.trend-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.trend-kpi{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:7px 8px;text-align:center}
+.trend-kpi span{display:block;font-size:.67rem;color:var(--muted);font-weight:700}
+.trend-kpi b{display:block;font-size:.8rem;font-weight:900;color:var(--text);margin-top:2px}
+.trend-kpi small{display:block;font-size:.66rem;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trend-kpi.good b{color:var(--income)}
+.trend-kpi.warn b{color:var(--expense)}
+.dp-hero{background:linear-gradient(135deg,#064e3b,#065f46);color:#fff;border-radius:15px;padding:13px 14px;margin:10px 0;text-align:center}
+.dp-hero-lbl{font-size:.76rem;color:#d1fae5;font-weight:800}
+.dp-hero-big{font-size:1.35rem;font-weight:900;color:#fef08a;margin:3px 0}
+.dp-hero-sub{font-size:.78rem;color:#ecfdf5;font-weight:700}
+.dp-strats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.dp-strats button{min-height:38px;padding:5px 6px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:.73rem;font-weight:800}
+.dp-strats button.active{background:#065f46;border-color:#065f46;color:#fff}
+html[data-theme="dark"] .dp-strats button.active{background:#10b981;border-color:#10b981;color:#04241a}
+.dp-step{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:9px 11px;margin-bottom:7px}
+.dp-step-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.84rem}
+.dp-step-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#065f46;color:#fff;font-size:.72rem;font-weight:900;margin-inline-end:6px;flex:none}
+.dp-step-bar{height:7px;border-radius:999px;background:var(--surface2);overflow:hidden;margin-top:6px;position:relative}
+.dp-step-fill{position:absolute;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,#059669,#34d399)}
 @media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -1057,6 +1107,24 @@ html[data-theme="dark"] .uname-row button{background:#10b981;color:#04241a}
     <span class="more-tool-txt"><b>حاسبة الأقساط وتابي / تمارا</b><span>اعرف القسط وهل يناسب راتبك قبل الشراء</span></span>
    </span>
    <span class="more-tool-badge">4 دفعات+ ◂</span>
+  </button>
+  <button type="button" class="more-tool-btn" id="openSubsBtn">
+   <span class="more-tool-main">
+    <span class="more-tool-ico" aria-hidden="true">
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+    </span>
+    <span class="more-tool-txt"><b>متتبّع الاشتراكات</b><span>اعرف كم تدفع شهريًا وسنويًا على اشتراكاتك</span></span>
+   </span>
+   <span class="more-tool-badge" id="moreSubsBadge">جديد ◂</span>
+  </button>
+  <button type="button" class="more-tool-btn" id="openTrendsBtn">
+   <span class="more-tool-main">
+    <span class="more-tool-ico" aria-hidden="true">
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="12" y="6" width="3" height="11" rx="1"/><rect x="17" y="13" width="3" height="4" rx="1"/></svg>
+    </span>
+    <span class="more-tool-txt"><b>مقارنة الشهور بالرسم البياني</b><span>قارن دخلك وصرفك وادخارك عبر الشهور</span></span>
+   </span>
+   <span class="more-tool-badge" id="moreTrendsBadge">الأرشيف ◂</span>
   </button>
  </div>
 </div>
@@ -1631,6 +1699,80 @@ html[data-theme="dark"] .uname-row button{background:#10b981;color:#04241a}
    <button type="button" class="zk-log-btn" id="instAddCommBtn" disabled>+ إضافة القسط إلى الالتزامات الشهرية</button>
    <button type="button" id="instCopyBtn">📋 نسخ الحسبة</button>
    <button type="button" id="instCloseBtn">إغلاق</button>
+  </div>
+ </div>
+</dialog>
+<dialog id="subsDlg" aria-labelledby="subsTitle">
+ <div class="dialog-box">
+  <h2 id="subsTitle">🔁 متتبّع الاشتراكات</h2>
+  <p class="small">سجّل اشتراكاتك الشهرية والسنوية لتعرف فورًا كم تكلفك في السنة وتلغي اللي ما تحتاجه.</p>
+  <div id="subsHeroBox" class="subs-hero"></div>
+  <div id="subsAlertBox" class="subs-alert" style="display:none"></div>
+  <div class="subs-presets" id="subsPresets" aria-label="اشتراكات شائعة">
+   <button type="button" data-sn="شاهد" data-si="🎬" data-sa="39" data-sc="monthly">🎬 شاهد</button>
+   <button type="button" data-sn="نتفليكس" data-si="📺" data-sa="49" data-sc="monthly">📺 نتفليكس</button>
+   <button type="button" data-sn="يوتيوب بريميوم" data-si="▶️" data-sa="26" data-sc="monthly">▶️ يوتيوب</button>
+   <button type="button" data-sn="iCloud+" data-si="☁️" data-sa="12" data-sc="monthly">☁️ iCloud</button>
+   <button type="button" data-sn="ChatGPT Plus" data-si="🤖" data-sa="75" data-sc="monthly">🤖 ChatGPT</button>
+   <button type="button" data-sn="النادي الرياضي" data-si="🏋️" data-sa="250" data-sc="monthly">🏋️ نادي</button>
+   <button type="button" data-sn="باقة الجوال" data-si="📱" data-sa="150" data-sc="monthly">📱 باقة جوال</button>
+   <button type="button" data-sn="أمازون برايم" data-si="📦" data-sa="16" data-sc="monthly">📦 أمازون</button>
+  </div>
+  <form id="subsForm" class="subs-form" novalidate>
+   <div class="subs-form-grid">
+    <div>
+     <label for="sub-name" style="margin-top:0">اسم الاشتراك</label>
+     <input id="sub-name" required maxlength="60" placeholder="مثال: شاهد، iCloud، النادي">
+    </div>
+    <div>
+     <label for="sub-amt" style="margin-top:0">المبلغ (ر.س)</label>
+     <input id="sub-amt" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" required placeholder="49">
+    </div>
+   </div>
+   <div class="subs-form-grid3">
+    <div>
+     <label for="sub-cycle" style="margin-top:2px">الدورة</label>
+     <select id="sub-cycle">
+      <option value="monthly">شهري</option>
+      <option value="yearly">سنوي</option>
+     </select>
+    </div>
+    <div>
+     <label for="sub-day" style="margin-top:2px">يوم التجديد</label>
+     <input id="sub-day" type="number" min="1" max="31" step="1" inputmode="numeric" placeholder="اختياري">
+    </div>
+    <div style="display:flex;align-items:flex-end">
+     <button type="submit" class="save" style="width:100%;min-height:42px;border:0;border-radius:10px;background:#065f46;color:#fff;font-weight:800;font-size:.82rem">+ إضافة</button>
+    </div>
+   </div>
+   <input type="hidden" id="sub-icon" value="🔁">
+  </form>
+  <div id="subsList" class="subs-list"></div>
+  <button type="button" class="rep-close" id="subsCloseBtn">إغلاق</button>
+ </div>
+</dialog>
+<dialog id="debtPlanDlg" aria-labelledby="debtPlanTitle">
+ <div class="dialog-box">
+  <h2 id="debtPlanTitle">📊 خطة سداد الديون الذكية</h2>
+  <p class="small">حدد المبلغ الشهري الذي تقدر تخصّصه للسداد، وسنرتب لك ديونك ونحسب متى تتخلص منها بالكامل.</p>
+  <div class="subs-presets" id="dpPresets" aria-label="مبالغ شهرية مقترحة">
+   <button type="button" data-dpm="500">500 ر.س</button>
+   <button type="button" data-dpm="1000">1,000 ر.س</button>
+   <button type="button" data-dpm="1500">1,500 ر.س</button>
+   <button type="button" data-dpm="2000">2,000 ر.س</button>
+   <button type="button" data-dpm="3000">3,000 ر.س</button>
+  </div>
+  <label for="dp-monthly" style="margin-top:4px">المبلغ الشهري المخصّص لسداد الديون (ر.س)</label>
+  <input id="dp-monthly" type="number" min="1" max="10000000" step="50" inputmode="decimal" placeholder="مثال: 1500">
+  <div class="dp-strats" id="dpStrats" role="group" aria-label="طريقة ترتيب الديون">
+   <button type="button" data-dps="snowball" class="active">❄️ الأصغر أولاً</button>
+   <button type="button" data-dps="avalanche">🏔️ الأكبر أولاً</button>
+   <button type="button" data-dps="priority">🎯 حسب أولويتك</button>
+  </div>
+  <div id="dpResultBox" aria-live="polite"></div>
+  <div class="zk-actions">
+   <button type="button" id="dpCopyBtn">📋 نسخ الخطة</button>
+   <button type="button" id="dpCloseBtn">إغلاق</button>
   </div>
  </div>
 </dialog>
@@ -2471,6 +2613,35 @@ const USER_NAME_KEY='mihsab-username-v1';
 let userDisplayName='';
 try{userDisplayName=String(localStorage.getItem(USER_NAME_KEY)||'').trim().slice(0,40)}catch(e){}
 const saveUserName=()=>{try{if(userDisplayName)localStorage.setItem(USER_NAME_KEY,userDisplayName);else localStorage.removeItem(USER_NAME_KEY)}catch(e){}};
+const SUBS_KEY='mihsab-subs-v1';
+let subsList=[];
+function sanitizeSubsArr(arr){
+ if(!Array.isArray(arr))return [];
+ return arr.filter(x=>x&&typeof x==='object'&&String(x.name||'').trim()&&+x.amount>0&&+x.amount<=MAX_AMOUNT).slice(0,60).map(x=>{
+  const d=+x.day;
+  return {
+   id:String(x.id||Date.now().toString(36)+Math.random().toString(36).slice(2,5)),
+   name:String(x.name).trim().slice(0,60),
+   icon:String(x.icon||'🔁').trim().slice(0,4)||'🔁',
+   amount:Math.round((+x.amount)*100)/100,
+   cycle:x.cycle==='yearly'?'yearly':'monthly',
+   day:Number.isInteger(d)&&d>=1&&d<=31?d:null,
+   active:x.active!==false
+  };
+ });
+}
+try{subsList=sanitizeSubsArr(JSON.parse(localStorage.getItem(SUBS_KEY)))}catch(e){}
+const saveSubs=()=>{try{localStorage.setItem(SUBS_KEY,JSON.stringify(subsList))}catch(e){}};
+function calcSubsTotals(){
+ let monthly=0,yearly=0,activeCnt=0;
+ subsList.forEach(s=>{
+  if(!s.active)return;
+  activeCnt++;
+  if(s.cycle==='yearly'){yearly+=s.amount;monthly+=s.amount/12}
+  else{monthly+=s.amount;yearly+=s.amount*12}
+ });
+ return {monthly:Math.round(monthly*100)/100,yearly:Math.round(yearly*100)/100,activeCnt};
+}
 function getMyQattaName(){
  const u=userDisplayName.trim();
  if(u)return u;
@@ -3253,9 +3424,11 @@ function renderSection(key){
  }
  const addBar=key==='receivables'
   ?`<div class="tx-add-row"><button class="add" type="button" onclick="openForm('receivables')">${cfg.add}</button><button class="sms-quick-btn" type="button" onclick="openQattaModal()">🧮 تقسيم قطّة</button></div><div class="iban-bar"><span class="iban-bar-txt">${ibanInfo.iban?`🏦 الآيبان المحفوظ: <b>${esc(formatIbanShort(ibanInfo.iban))}</b>${ibanInfo.bank?' ('+esc(ibanInfo.bank)+')':''}`:'🏦 احفظ رقم الآيبان محليًا ليُضاف تلقائيًا في تذكير واتساب'}</span><button type="button" class="iban-bar-btn" id="ibanOpenBtn" onclick="openIbanModal()">${ibanInfo.iban?'تعديل الآيبان':'+ حفظ الآيبان'}</button></div>`
-  :(['essentials','commitments','debts'].includes(key)
-   ?`<div class="tx-add-row"><button class="add" type="button" onclick="openForm('${key}')">${cfg.add}</button><button class="sms-quick-btn" type="button" onclick="openBulkModal('${key}')">📋 لصق قائمة</button></div>`
-   :`<button class="add" type="button" onclick="openForm('${key}')">${cfg.add}</button>`);
+  :(key==='debts'
+   ?`<div class="tx-add-row"><button class="add" type="button" onclick="openForm('debts')">${cfg.add}</button><button class="sms-quick-btn" type="button" onclick="openBulkModal('debts')">📋 لصق قائمة</button></div><div class="iban-bar"><span class="iban-bar-txt">📊 <b>خطة سداد الديون الذكية:</b> اعرف متى تصفّر كل ديونك</span><button type="button" class="iban-bar-btn" id="openDebtPlanBtn" onclick="openDebtPlanModal()">احسب الخطة ◂</button></div>`
+   :(['essentials','commitments'].includes(key)
+    ?`<div class="tx-add-row"><button class="add" type="button" onclick="openForm('${key}')">${cfg.add}</button><button class="sms-quick-btn" type="button" onclick="openBulkModal('${key}')">📋 لصق قائمة</button></div>`
+    :`<button class="add" type="button" onclick="openForm('${key}')">${cfg.add}</button>`));
  const doneBadge=key==='essentials'?'تم الأخذ ✓':(key==='receivables'?'تم الاستلام ✓':'تم السداد ✓');
  const doneBtn=key==='essentials'?'✓ تم الأخذ':(key==='receivables'?'✓ تم الاستلام':'✓ تم السداد');
  el.innerHTML=`<h2>${cfg.title}</h2>${header}${addBar}`+
@@ -3644,6 +3817,16 @@ function updateMoreCounts(){
   const suffix=k==='receivables'?' مستحق':(k==='essentials'?' متبقي':' غير مسدد');
   el.textContent=openCount?(openCount+suffix):'فارغ';
  });
+ const sb=document.getElementById('moreSubsBadge');
+ if(sb){
+  const st=calcSubsTotals();
+  sb.textContent=st.yearly>0?(Math.round(st.yearly).toLocaleString('en-US')+' ر.س/سنة ◂'):'ابدأ ◂';
+ }
+ const tb=document.getElementById('moreTrendsBadge');
+ if(tb){
+  const hc=(historyList||[]).length;
+  tb.textContent=hc?(hc+(hc===1?' شهر':(hc===2?' شهران':(hc<=10?' أشهر':' شهر')))+' ◂'):'رسم بياني ◂';
+ }
 }
 function closeMore(){
  moreBackdrop.classList.remove('open');
@@ -3692,13 +3875,13 @@ document.querySelectorAll('.expand').forEach(b=>b.onclick=()=>{
 });
 document.getElementById('resetBtn').onclick=async()=>{
  if(await askConfirm('تصفير كل البيانات؟ سيُحذف كل ما سجلته في هذا الجهاز ولا يمكن التراجع.','تصفير البيانات')){
-  db=empty();save();notes=[];saveNotes();historyList=[];saveHistory();catLimits={};saveCatLimits();saudiPins={ids:[],customDay:null};saveSaudiPins();quickPresets=DEFAULT_QUICK.map(x=>({...x}));saveQuickPresets();ibanInfo={bank:'',name:'',iban:''};saveIbanInfo();userDisplayName='';saveUserName();syncUserNameInput();customCats=[];saveCustomCats();rebuildCatRegistry();await clearReceipts();
+  db=empty();save();notes=[];saveNotes();historyList=[];saveHistory();catLimits={};saveCatLimits();saudiPins={ids:[],customDay:null};saveSaudiPins();quickPresets=DEFAULT_QUICK.map(x=>({...x}));saveQuickPresets();ibanInfo={bank:'',name:'',iban:''};saveIbanInfo();userDisplayName='';saveUserName();syncUserNameInput();subsList=[];saveSubs();customCats=[];saveCustomCats();rebuildCatRegistry();await clearReceipts();
   try{localStorage.removeItem(BUDGET_KEY)}catch(e){}
   const bs=document.getElementById('budgetSalary');if(bs)bs.value='';
   renderNotes();renderAll();toast('تم تصفير كل البيانات ✅');
  }};
 function buildBackupPayload(){
- return {app:'mihsab',version:5,exportedAt:new Date().toISOString(),userName:userDisplayName,data:db,notes:notes,history:historyList,catLimits:catLimits,saudiPins:saudiPins,quickPresets:quickPresets,customCats:customCats.map(({id,icon,name,color})=>({id,icon,name,color}))};
+ return {app:'mihsab',version:5,exportedAt:new Date().toISOString(),userName:userDisplayName,subs:subsList,data:db,notes:notes,history:historyList,catLimits:catLimits,saudiPins:saudiPins,quickPresets:quickPresets,customCats:customCats.map(({id,icon,name,color})=>({id,icon,name,color}))};
 }
 function bytesToB64(u8){let s='';for(let i=0;i<u8.length;i++)s+=String.fromCharCode(u8[i]);return btoa(s)}
 function b64ToBytes(b64){const bin=atob(b64);const u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);return u8}
@@ -4080,6 +4263,7 @@ async function applyParsedBackup(parsed){
   if(importedPins!==null){saudiPins=importedPins;saveSaudiPins()}
   if(importedQuick!==null){quickPresets=importedQuick;saveQuickPresets()}
   if(parsed&&typeof parsed.userName==='string'){userDisplayName=parsed.userName.trim().slice(0,40);saveUserName();syncUserNameInput()}
+  if(parsed&&Array.isArray(parsed.subs)){subsList=sanitizeSubsArr(parsed.subs);saveSubs()}
   renderAll();toast('تم استيراد النسخة الاحتياطية ✅');
  }
 }
@@ -4655,18 +4839,23 @@ function renderMonthTrendSvg(){
  const cur=getCurrentMonthSnap();
  const histSlice=historyList.slice(0,5).reverse().map(h=>({
   lbl:String(h.label||'').split(/\s+/)[0].slice(0,8)||'شهر',
-  inc:+h.inc||0,spent:+h.spent||0,cur:false
+  fullLbl:String(h.label||'شهر'),
+  inc:+h.inc||0,spent:+h.spent||0,left:Math.round(((+h.inc||0)-(+h.spent||0))*100)/100,cur:false
  }));
  const series=[...histSlice];
  if(cur.inc>0||cur.spent>0){
-  series.push({lbl:'الحالي',inc:cur.inc,spent:cur.spent,cur:true});
+  series.push({lbl:'الحالي',fullLbl:'الشهر الحالي',inc:cur.inc,spent:cur.spent,left:cur.left,cur:true});
  }
  if(!series.length)return '';
  const maxV=Math.max(100,...series.flatMap(s=>[s.inc,s.spent]));
- const W=360,H=132,padT=20,padB=26,chartH=H-padT-padB;
+ const W=360,H=146,padT=22,padB=28,chartH=H-padT-padB;
  const step=W/series.length;
- const barW=Math.min(18,Math.max(9,Math.floor(step*0.26)));
+ const barW=Math.min(20,Math.max(10,Math.floor(step*0.26)));
  const gap=4;
+ const grids=[0.25,0.5,0.75].map(f=>{
+  const gy=(padT+chartH*(1-f)).toFixed(1);
+  return `<line x1="6" y1="${gy}" x2="${W-6}" y2="${gy}" stroke="currentColor" opacity=".09" stroke-dasharray="3 3" stroke-width="1"/>`;
+ }).join('');
  const bars=series.map((s,i)=>{
   const cx=step*i+step/2;
   const hInc=Math.max(s.inc>0?3:0,(s.inc/maxV)*chartH);
@@ -4676,31 +4865,46 @@ function renderMonthTrendSvg(){
   const xInc=cx-barW-gap/2;
   const xSp=cx+gap/2;
   return `<g>
-   <rect x="${xInc.toFixed(1)}" y="${yInc.toFixed(1)}" width="${barW}" height="${hInc.toFixed(1)}" rx="3" fill="#059669"/>
-   <rect x="${xSp.toFixed(1)}" y="${ySp.toFixed(1)}" width="${barW}" height="${hSp.toFixed(1)}" rx="3" fill="#e11d48"/>
-   ${s.inc>0?`<text x="${(xInc+barW/2).toFixed(1)}" y="${(yInc-4).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="currentColor" opacity=".82">${shortNum(s.inc)}</text>`:''}
-   ${s.spent>0?`<text x="${(xSp+barW/2).toFixed(1)}" y="${(ySp-4).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="currentColor" opacity=".82">${shortNum(s.spent)}</text>`:''}
-   <text x="${cx.toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="10" font-weight="${s.cur?'900':'700'}" fill="currentColor" opacity="${s.cur?'1':'.78'}">${esc(s.lbl)}</text>
+   <rect x="${xInc.toFixed(1)}" y="${yInc.toFixed(1)}" width="${barW}" height="${hInc.toFixed(1)}" rx="4" fill="#059669"/>
+   <rect x="${xSp.toFixed(1)}" y="${ySp.toFixed(1)}" width="${barW}" height="${hSp.toFixed(1)}" rx="4" fill="#e11d48"/>
+   ${s.inc>0?`<text x="${(xInc+barW/2).toFixed(1)}" y="${(yInc-5).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="800" fill="currentColor" opacity=".84">${shortNum(s.inc)}</text>`:''}
+   ${s.spent>0?`<text x="${(xSp+barW/2).toFixed(1)}" y="${(ySp-5).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="800" fill="currentColor" opacity=".84">${shortNum(s.spent)}</text>`:''}
+   <text x="${cx.toFixed(1)}" y="${H-9}" text-anchor="middle" font-size="10" font-weight="${s.cur?'900':'700'}" fill="currentColor" opacity="${s.cur?'1':'.78'}">${esc(s.lbl)}</text>
   </g>`;
  }).join('');
+ const bestSave=[...series].sort((a,b)=>b.left-a.left)[0];
+ const maxSpend=[...series].sort((a,b)=>b.spent-a.spent)[0];
+ const avgSpend=Math.round((series.reduce((acc,s)=>acc+s.spent,0)/series.length)*100)/100;
+ const totInc=series.reduce((acc,s)=>acc+s.inc,0);
+ const totLeft=series.reduce((acc,s)=>acc+s.left,0);
+ const saveRate=totInc>0?Math.round((totLeft/totInc)*100):0;
+ const kpisHtml=`<div class="trend-kpis">
+  <div class="trend-kpi good"><span>🏆 أكثر شهر توفيرًا</span><b>${fmt(bestSave.left)}</b><small>${esc(bestSave.fullLbl)}</small></div>
+  <div class="trend-kpi warn"><span>🔥 أعلى شهر صرفًا</span><b>${fmt(maxSpend.spent)}</b><small>${esc(maxSpend.fullLbl)}</small></div>
+  <div class="trend-kpi"><span>⚖️ متوسط الصرف</span><b>${fmt(avgSpend)}</b><small>${totInc>0?('معدل التوفير '+saveRate+'%'):('على '+series.length+' شهور')}</small></div>
+ </div>`;
+ const mCountLbl=series.length===1?'الشهر الحالي':(series.length===2?'آخر شهرين':('آخر '+series.length+' أشهر'));
  return `<div class="trend-box">
   <div class="trend-head">
-   <b>📈 تطور الدخل والصرف (آخر ${series.length} ${series.length===1?'شهر':(series.length===2?'شهرين':'أشهر')})</b>
+   <b>📈 مقارنة الدخل والصرف (${mCountLbl})</b>
    <span class="trend-legend"><span><i class="trend-dot" style="background:#059669"></i>الدخل</span><span><i class="trend-dot" style="background:#e11d48"></i>الصرف</span></span>
   </div>
-  <svg class="trend-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="رسم بياني لتطور الدخل والصرف">
-   <line x1="6" y1="${padT+chartH}" x2="${W-6}" y2="${padT+chartH}" stroke="currentColor" opacity=".18" stroke-width="1"/>
+  <svg class="trend-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="رسم بياني لمقارنة الدخل والصرف عبر الشهور">
+   ${grids}
+   <line x1="6" y1="${padT+chartH}" x2="${W-6}" y2="${padT+chartH}" stroke="currentColor" opacity=".2" stroke-width="1"/>
    ${bars}
   </svg>
+  ${kpisHtml}
  </div>`;
 }
 function renderMonthArchive(){
  monthArchiveTab.textContent='🗓️ الأرشيف'+(historyList.length?' ('+historyList.length+')':'');
+ const trendHtml=renderMonthTrendSvg();
  if(!historyList.length){
-  monthArchiveList.innerHTML='<div class="empty">لا توجد شهور مؤرشفة بعد. عند بدء شهر جديد سيُحفظ ملخص الشهر المنتهي هنا للمقارنة.</div>';
+  monthArchiveList.innerHTML=trendHtml+'<div class="empty">لا توجد شهور سابقة مؤرشفة بعد. عند إغلاق كل شهر من تبويب «إغلاق الشهر» سيُضاف عمود جديد للمقارنة هنا تلقائيًا.</div>';
   return;
  }
- monthArchiveList.innerHTML=renderMonthTrendSvg()+historyList.map(h=>`
+ monthArchiveList.innerHTML=trendHtml+historyList.map(h=>`
   <div class="hist-card">
    <div class="hist-top">
     <b>🗓️ ${esc(h.label)}</b>
@@ -4961,7 +5165,7 @@ document.addEventListener('keydown',e=>{
 lockNowBtn.onclick=()=>{try{sessionStorage.removeItem(PIN_SS)}catch(e){}showPinLock()};
 document.getElementById('pinForgotBtn').onclick=async()=>{
  if(await askConfirm('لأن مِحساب محلي 100% بدون خادم، لا يمكن استعادة الرمز السري عند نسيانه إلا بإزالة القفل وتصفير البيانات المحفوظة على هذا الجهاز. هل تريد المتابعة؟','نسيت الرمز السري؟')){
-  db=empty();save();notes=[];saveNotes();historyList=[];saveHistory();catLimits={};saveCatLimits();saudiPins={ids:[],customDay:null};saveSaudiPins();quickPresets=DEFAULT_QUICK.map(x=>({...x}));saveQuickPresets();ibanInfo={bank:'',name:'',iban:''};saveIbanInfo();userDisplayName='';saveUserName();syncUserNameInput();
+  db=empty();save();notes=[];saveNotes();historyList=[];saveHistory();catLimits={};saveCatLimits();saudiPins={ids:[],customDay:null};saveSaudiPins();quickPresets=DEFAULT_QUICK.map(x=>({...x}));saveQuickPresets();ibanInfo={bank:'',name:'',iban:''};saveIbanInfo();userDisplayName='';saveUserName();syncUserNameInput();subsList=[];saveSubs();
   setSavedPinHash('');hidePinLock();syncPinUi();renderNotes();renderAll();
   toast('تمت إزالة القفل وتصفير البيانات');
  }
@@ -5688,6 +5892,266 @@ document.getElementById('instCopyBtn').onclick=async()=>{
 };
 document.getElementById('instCloseBtn').onclick=()=>instDlg.close();
 instDlg.addEventListener('click',e=>{if(e.target===instDlg)instDlg.close()});
+/* 🔁 متتبّع الاشتراكات الشهرية والسنوية + 📈 اختصار مقارنة الشهور */
+const subsDlg=document.getElementById('subsDlg');
+const subsHeroBox=document.getElementById('subsHeroBox');
+const subsAlertBox=document.getElementById('subsAlertBox');
+const subsListEl=document.getElementById('subsList');
+const subNameEl=document.getElementById('sub-name');
+const subAmtEl=document.getElementById('sub-amt');
+const subCycleEl=document.getElementById('sub-cycle');
+const subDayEl=document.getElementById('sub-day');
+const subIconEl=document.getElementById('sub-icon');
+function nextSubRenewalDays(day){
+ const d=+day;if(!Number.isInteger(d)||d<1||d>31)return null;
+ const now=today();
+ const y=now.getFullYear(),m=now.getMonth();
+ const lastThis=new Date(y,m+1,0).getDate();
+ let target=new Date(y,m,Math.min(d,lastThis));
+ if(target<now){
+  const lastNext=new Date(y,m+2,0).getDate();
+  target=new Date(y,m+1,Math.min(d,lastNext));
+ }
+ return Math.round((target-now)/86400000);
+}
+function arSubsCount(n){
+ if(!n)return 'لا اشتراكات نشطة';
+ if(n===1)return 'اشتراك واحد';
+ if(n===2)return 'اشتراكان';
+ return n+(n<=10?' اشتراكات':' اشتراكًا');
+}
+function renderSubsModal(){
+ const st=calcSubsTotals();
+ subsHeroBox.innerHTML=`
+  <div class="subs-hero-lbl">إجمالي اشتراكاتك النشطة في السنة</div>
+  <div class="subs-hero-yr">${fmt(st.yearly)} <span style="font-size:.82rem;font-weight:700;color:#fef9c3">/ سنة</span></div>
+  <div class="subs-hero-row">
+   <div class="subs-hero-pill"><span>المعدل الشهري</span><b>${fmt(st.monthly)}</b></div>
+   <div class="subs-hero-pill"><span>الاشتراكات النشطة</span><b>${arSubsCount(st.activeCnt)}</b></div>
+  </div>`;
+ const soonList=subsList.filter(s=>s.active&&s.day).map(s=>({s,days:nextSubRenewalDays(s.day)})).filter(x=>x.days!==null&&x.days<=3).sort((a,b)=>a.days-b.days);
+ if(soonList.length){
+  subsAlertBox.style.display='';
+  subsAlertBox.textContent='⏰ تجديد قريب: '+soonList.map(x=>x.s.icon+' '+x.s.name+' ('+dayWord(x.days)+')').join(' • ');
+ }else{
+  subsAlertBox.style.display='none';
+ }
+ if(!subsList.length){
+  subsListEl.innerHTML='<div class="empty" style="padding:14px">لا توجد اشتراكات مضافة بعد — اختر من الاشتراكات الشائعة بالأعلى أو أضف اشتراكك يدويًا.</div>';
+  return;
+ }
+ const ordered=[...subsList].sort((a,b)=>(a.active===b.active?0:(a.active?-1:1))||((b.cycle==='yearly'?b.amount:b.amount*12)-(a.cycle==='yearly'?a.amount:a.amount*12)));
+ subsListEl.innerHTML=ordered.map(s=>{
+  const yr=s.cycle==='yearly'?s.amount:Math.round(s.amount*12*100)/100;
+  const mo=s.cycle==='yearly'?Math.round((s.amount/12)*100)/100:s.amount;
+  const dLeft=s.active&&s.day?nextSubRenewalDays(s.day):null;
+  const dueBadge=dLeft!==null?`<span class="subs-due-tag${dLeft<=3?' soon':''}">يتجدد ${dayWord(dLeft)}</span>`:'';
+  const pausedTag=!s.active?' <span class="badge">متوقف</span>':'';
+  return `<div class="subs-card${s.active?'':' paused'}">
+   <div class="subs-card-main">
+    <b>${esc(s.icon)} ${esc(s.name)}</b>${pausedTag}${dueBadge}
+    <div class="subs-card-meta">${fmt(mo)} شهريًا • <b>${fmt(yr)}</b> سنويًا${s.day?' • يوم '+s.day:''}</div>
+   </div>
+   <div class="subs-card-acts">
+    <button type="button" data-sub-toggle="${esc(s.id)}">${s.active?'⏸ إيقاف':'▶ تفعيل'}</button>
+    <button type="button" data-sub-comm="${esc(s.id)}" title="إضافة إلى الالتزامات الشهرية">📌 للالتزامات</button>
+    <button type="button" class="del" data-sub-del="${esc(s.id)}">حذف</button>
+   </div>
+  </div>`;
+ }).join('');
+}
+window.openSubsModal=()=>{
+ closeMore();
+ renderSubsModal();
+ if(!subsDlg.open)subsDlg.showModal();
+};
+const openSubsBtn=document.getElementById('openSubsBtn');
+if(openSubsBtn)openSubsBtn.onclick=openSubsModal;
+const openTrendsBtn=document.getElementById('openTrendsBtn');
+if(openTrendsBtn)openTrendsBtn.onclick=()=>{closeMore();openMonthModal('archive')};
+document.getElementById('subsPresets').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-sn]');if(!b)return;
+ subNameEl.value=b.dataset.sn;
+ subIconEl.value=b.dataset.si||'🔁';
+ subAmtEl.value=b.dataset.sa||'';
+ subCycleEl.value=b.dataset.sc||'monthly';
+ subAmtEl.focus();
+});
+document.getElementById('subsForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=subNameEl.value.trim().slice(0,60);
+ const amount=+subAmtEl.value;
+ const cycle=subCycleEl.value==='yearly'?'yearly':'monthly';
+ const rawDay=subDayEl.value.trim();
+ const day=rawDay!==''?+rawDay:null;
+ if(!name){toast('اكتب اسم الاشتراك');subNameEl.focus();return}
+ if(!isFinite(amount)||amount<=0||amount>MAX_AMOUNT){toast('أدخل مبلغًا صحيحًا أكبر من صفر');subAmtEl.focus();return}
+ if(day!==null&&(!Number.isInteger(day)||day<1||day>31)){toast('يوم التجديد يجب أن يكون بين 1 و31');subDayEl.focus();return}
+ if(subsList.length>=60){toast('الحد الأقصى 60 اشتراكًا');return}
+ subsList.push({
+  id:'sub'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),
+  name,icon:(subIconEl.value||'🔁').slice(0,4),
+  amount:Math.round(amount*100)/100,cycle,day,active:true
+ });
+ saveSubs();updateMoreCounts();renderSubsModal();
+ subNameEl.value='';subAmtEl.value='';subDayEl.value='';subIconEl.value='🔁';subCycleEl.value='monthly';
+ toast('تمت إضافة اشتراك «'+name+'» 🔁✅');
+});
+subsListEl.addEventListener('click',e=>{
+ const tog=e.target.closest('[data-sub-toggle]');
+ if(tog){
+  const s=subsList.find(x=>x.id===tog.dataset.subToggle);if(!s)return;
+  s.active=!s.active;saveSubs();updateMoreCounts();renderSubsModal();
+  const yr=s.cycle==='yearly'?s.amount:Math.round(s.amount*12*100)/100;
+  toast(s.active?('تم تفعيل «'+s.name+'»'):('أوقفت «'+s.name+'» — توفّر '+fmt(yr)+' في السنة! 💰'));
+  return;
+ }
+ const comm=e.target.closest('[data-sub-comm]');
+ if(comm){
+  const s=subsList.find(x=>x.id===comm.dataset.subComm);if(!s)return;
+  const mo=s.cycle==='yearly'?Math.round((s.amount/12)*100)/100:s.amount;
+  const exists=db.commitments.some(c=>c.title.trim()===s.name.trim()&&Math.abs((+c.amount||0)-mo)<0.02);
+  if(exists){toast('موجود مسبقًا في الالتزامات الشهرية 📌');return}
+  db.commitments.push({
+   id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+   title:s.name.slice(0,120),
+   amount:mo,
+   cat:guessCategory(s.name,'','commitments'),
+   day:s.day||null,
+   recurring:true,
+   note:s.cycle==='yearly'?('اشتراك سنوي ('+fmt(s.amount)+'/سنة)'):'اشتراك شهري'
+  });
+  save();renderAll();
+  toast('تمت إضافة «'+s.name+'» ('+fmt(mo)+'/شهر) إلى الالتزامات 📌✅');
+  return;
+ }
+ const del=e.target.closest('[data-sub-del]');
+ if(del){
+  subsList=subsList.filter(x=>x.id!==del.dataset.subDel);
+  saveSubs();updateMoreCounts();renderSubsModal();
+  toast('تم حذف الاشتراك');
+ }
+});
+document.getElementById('subsCloseBtn').onclick=()=>subsDlg.close();
+subsDlg.addEventListener('click',e=>{if(e.target===subsDlg)subsDlg.close()});
+/* 📊 خطة سداد الديون الذكية (كرة الثلج / الأكبر أولاً / حسب الأولوية) */
+const debtPlanDlg=document.getElementById('debtPlanDlg');
+const dpMonthlyEl=document.getElementById('dp-monthly');
+const dpResultBox=document.getElementById('dpResultBox');
+let dpStrategy='snowball',lastDebtPlanText='';
+function arMonthsSpan(m){
+ const n=Math.max(1,Math.ceil(m));
+ const yrs=Math.floor(n/12),rem=n%12;
+ const yTxt=yrs===0?'':(yrs===1?'سنة':(yrs===2?'سنتان':(yrs<=10?yrs+' سنوات':yrs+' سنة')));
+ const mTxt=rem===0?'':(rem===1?'شهر واحد':(rem===2?'شهران':(rem<=10?rem+' أشهر':rem+' شهرًا')));
+ if(yTxt&&mTxt)return yTxt+' و'+mTxt;
+ return yTxt||mTxt;
+}
+function addMonthsLabel(monthsAhead){
+ const now=new Date();
+ const target=new Date(now.getFullYear(),now.getMonth()+Math.max(0,monthsAhead-1),1);
+ try{return new Intl.DateTimeFormat('ar-SA-u-ca-gregory',{month:'long',year:'numeric'}).format(target)}
+ catch(e){return (target.getMonth()+1)+'/'+target.getFullYear()}
+}
+function calcDebtPayoffPlan(unpaidDebts,monthlyBudget,strategy){
+ const ordered=[...unpaidDebts].map(d=>({id:d.id,title:d.title,amount:Math.round((+d.amount||0)*100)/100,priority:d.priority||999}));
+ if(strategy==='snowball')ordered.sort((a,b)=>a.amount-b.amount);
+ else if(strategy==='avalanche')ordered.sort((a,b)=>b.amount-a.amount);
+ else ordered.sort((a,b)=>a.priority-b.priority||a.amount-b.amount);
+ const totalDebt=Math.round(ordered.reduce((s,d)=>s+d.amount,0)*100)/100;
+ if(!(monthlyBudget>0)||!ordered.length)return {ordered,totalDebt,totalMonths:0,steps:[]};
+ let cum=0;
+ const steps=ordered.map((d,idx)=>{
+  const startFrac=cum/monthlyBudget;
+  cum=Math.round((cum+d.amount)*100)/100;
+  const endFrac=cum/monthlyBudget;
+  const startMonth=Math.floor(startFrac)+1;
+  const endMonth=Math.max(startMonth,Math.ceil(endFrac));
+  return {
+   idx:idx+1,title:d.title,amount:d.amount,
+   startMonth,endMonth,
+   endLabel:addMonthsLabel(endMonth),
+   startPct:Math.min(98,(startFrac/(totalDebt/monthlyBudget))*100),
+   widthPct:Math.max(4,((endFrac-startFrac)/(totalDebt/monthlyBudget))*100)
+  };
+ });
+ const totalMonths=Math.max(1,Math.ceil(totalDebt/monthlyBudget));
+ return {ordered,totalDebt,totalMonths,endLabel:addMonthsLabel(totalMonths),steps};
+}
+function renderDebtPlanModal(){
+ const unpaid=(db.debts||[]).filter(d=>!d.paid&&(+d.amount||0)>0);
+ if(!unpaid.length){
+  lastDebtPlanText='';
+  dpResultBox.innerHTML='<div class="dp-hero"><div class="dp-hero-lbl">وضعك الحالي</div><div class="dp-hero-big">🎉 خالٍ من الديون!</div><div class="dp-hero-sub">لا توجد ديون غير مسدّدة حاليًا — الله يبارك لك في مالك.</div></div>';
+  return;
+ }
+ const monthly=+dpMonthlyEl.value||0;
+ const totalDebt=Math.round(unpaid.reduce((s,d)=>s+(+d.amount||0),0)*100)/100;
+ if(!(monthly>0)){
+  lastDebtPlanText='';
+  dpResultBox.innerHTML=`<div class="empty" style="padding:14px">إجمالي ديونك المتبقية: <b>${fmt(totalDebt)}</b> (${unpaid.length}).<br>أدخل المبلغ الشهري الذي تقدر تخصّصه للسداد بالأعلى لعرض خطة التصفير فورًا.</div>`;
+  return;
+ }
+ const plan=calcDebtPayoffPlan(unpaid,monthly,dpStrategy);
+ const stratName=dpStrategy==='snowball'?'كرة الثلج (الأصغر أولاً)':(dpStrategy==='avalanche'?'الأكبر أولاً':'حسب أولويتك');
+ const lines=[
+  '📊 *خطة سداد الديون — مِحساب*',
+  '━━━━━━━━━━━━━━',
+  '💳 إجمالي الديون: '+fmt(plan.totalDebt)+' ('+unpaid.length+')',
+  '💵 المبلغ الشهري للسداد: '+fmt(monthly),
+  '🎯 الاستراتيجية: '+stratName,
+  '🏁 التخلص الكامل خلال: '+arMonthsSpan(plan.totalMonths)+' ('+plan.endLabel+')',
+  '',
+  '📋 *ترتيب السداد:*',
+  ...plan.steps.map(s=>`${s.idx}. ${s.title} (${fmt(s.amount)}) ← يُصفّر في الشهر ${s.endMonth} (${s.endLabel})`),
+  '━━━━━━━━━━━━━━'
+ ];
+ lastDebtPlanText=lines.join('\n');
+ dpResultBox.innerHTML=`
+  <div class="dp-hero">
+   <div class="dp-hero-lbl">إجمالي الديون: ${fmt(plan.totalDebt)} • المخصّص: ${fmt(monthly)}/شهر</div>
+   <div class="dp-hero-big">🏁 تصفّر كل ديونك خلال ${arMonthsSpan(plan.totalMonths)}</div>
+   <div class="dp-hero-sub">التاريخ المتوقع للحرية من الديون: <b>${esc(plan.endLabel)}</b></div>
+  </div>
+  <div>${plan.steps.map(s=>`
+   <div class="dp-step">
+    <div class="dp-step-top">
+     <span><span class="dp-step-num">${s.idx}</span><b>${esc(s.title)}</b></span>
+     <b class="expense">${fmt(s.amount)}</b>
+    </div>
+    <div class="small" style="margin-top:4px">يُصفّر بالكامل في <b>الشهر ${s.endMonth}</b> (${esc(s.endLabel)})</div>
+    <div class="dp-step-bar" aria-hidden="true"><div class="dp-step-fill" style="inset-inline-start:${s.startPct.toFixed(1)}%;width:${Math.min(100-s.startPct,s.widthPct).toFixed(1)}%"></div></div>
+   </div>`).join('')}
+  </div>`;
+}
+window.openDebtPlanModal=()=>{
+ const unpaid=(db.debts||[]).filter(d=>!d.paid&&(+d.amount||0)>0);
+ const totalDebt=unpaid.reduce((s,d)=>s+(+d.amount||0),0);
+ if(!dpMonthlyEl.value&&totalDebt>0){
+  dpMonthlyEl.value=String(Math.max(500,Math.min(5000,Math.round((totalDebt/10)/100)*100||1000)));
+ }
+ renderDebtPlanModal();
+ if(!debtPlanDlg.open)debtPlanDlg.showModal();
+};
+document.getElementById('dpPresets').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-dpm]');if(!b)return;
+ dpMonthlyEl.value=b.dataset.dpm;
+ renderDebtPlanModal();
+});
+dpMonthlyEl.addEventListener('input',renderDebtPlanModal);
+document.getElementById('dpStrats').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-dps]');if(!b)return;
+ dpStrategy=b.dataset.dps;
+ document.querySelectorAll('#dpStrats button').forEach(x=>x.classList.toggle('active',x===b));
+ renderDebtPlanModal();
+});
+document.getElementById('dpCopyBtn').onclick=async()=>{
+ if(!lastDebtPlanText){toast('أدخل المبلغ الشهري أولًا');return}
+ try{await navigator.clipboard.writeText(lastDebtPlanText);toast('تم نسخ خطة سداد الديون 📋')}
+ catch(e){toast('تعذر النسخ التلقائي')}
+};
+document.getElementById('dpCloseBtn').onclick=()=>debtPlanDlg.close();
+debtPlanDlg.addEventListener('click',e=>{if(e.target===debtPlanDlg)debtPlanDlg.close()});
 /* 🛡️ تذكير لطيف بالنسخ الاحتياطي الشهري (كل 30 يومًا) */
 const FIRST_SEEN_KEY='mihsab-first-seen-v1';
 const LAST_BACKUP_KEY='mihsab-last-backup-v1';
